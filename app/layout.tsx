@@ -1,6 +1,7 @@
 import localFont from "next/font/local"
 import "./globals.css"
 import "./site.css"
+import "./pages.css"
 import "@/components/navigation.css"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
@@ -11,4 +12,5 @@ export const metadata={metadataBase:new URL("https://www.ingenworkspace.com"),ti
 export default function RootLayout({ children }: {children:React.ReactNode}){
 return <html className={[hanken.variable,jet.variable,news.variable].join(" ")} lang="en" data-type="software"><body><a className="skip" href="#content">Skip to content</a><Navbar/><div id="content" tabIndex={-1}>{children}</div><Footer/></body></html>
 }
+
 
