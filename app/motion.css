@@ -68,3 +68,7 @@
 :is(.panel,.question,.features article):hover{border-color:#97979b}
 }
 :is(.btn,.btn-dark,.workflow-action,.hero-buttons a,.search-line button,.book):active{transform:scale(.98)}
+
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
