@@ -1,11 +1,11 @@
 import {share} from "@/data/meta"
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import ArticlePage from "@/components/ArticlePage";
-import { resources } from "@/data/resources";
+import { merged, resources } from "@/data/resources";
 import ResourceGuide from "@/components/ResourceGuide";
-import EditorialCover from "@/components/EditorialCover";
+
 import WorkflowVisual from "@/components/WorkflowVisual";
 import { platformGuides } from "@/data/platformGuides";
 import { studentDocumentation } from "@/data/studentDocumentation";
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ResourcePage({ params }: Props) {
   const { slug } = await params;
+  if(merged.includes(slug)) permanentRedirect(slug==="about"?"/about":"/resources#"+slug);
   if (slug === "docs") return <ResourceGuide />;
   const { title, description, guidance, next } = getResource(
     slug,
@@ -41,7 +42,7 @@ export default async function ResourcePage({ params }: Props) {
   const documentation = studentDocumentation[slug];
 
   return (
-    <ArticlePage category="Resources" title={title} description={description} cover={slug === "ai-audit" ? <EditorialCover photo="audit" /> : undefined}>
+    <ArticlePage category="Resources" title={title} description={description}>
       {slug === "ai-audit" && <>
         <section>
           <h2>What to record in an AI review</h2>

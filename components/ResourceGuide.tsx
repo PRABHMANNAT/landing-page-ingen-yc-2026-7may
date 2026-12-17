@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+
+
 import WorkflowVisual from "./WorkflowVisual";
 
 const chapters = [
@@ -18,13 +18,13 @@ const sectionClass = "scroll-mt-28 border-b border-black/10 pb-10 [&_h2]:mb-5 [&
 export default function ResourceGuide() {
   return (
     <div className="bg-brand-bg text-brand-ink">
-      <Navbar />
+
       <main className="mx-auto max-w-[1200px] px-6 py-12 md:py-16">
         <header className="mb-12 max-w-3xl">
           <p className="label-mono text-brand-muted">Resources &amp; documentation</p>
           <h1 className="font-display mt-4 text-4xl md:text-5xl">A practical guide to iNGEN.</h1>
           <p className="mt-5 text-lg leading-relaxed text-brand-muted">Get oriented, prepare your first role or roadmap, and learn how to organise the evidence behind your work.</p>
-          <div className="mt-6 flex flex-wrap gap-3"><Link className="btn-dark" href="/signup">Join the waitlist</Link><Link className="btn-outline" href="/book-demo">Book a walkthrough</Link></div>
+          <div className="mt-6 flex flex-wrap gap-3"><Link className="btn-dark" href="/signup">Join early access</Link><Link className="btn-outline" href="/book-demo">Book a demo</Link></div>
         </header>
         <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
           <aside>
@@ -36,7 +36,7 @@ export default function ResourceGuide() {
           <div className="space-y-10 rounded-2xl border border-black/5 bg-white p-6 md:p-10 text-[15px] leading-7 text-brand-muted">
             <section id="start" className={sectionClass}>
               <h2>Getting started</h2>
-              <p>Choose <strong>For Recruiters</strong> or <strong>For Students</strong> in the navigation to see the relevant workspace overview. Your browser remembers this preference. Use the <Link href="/features">Features page</Link> to explore the workflows, or <Link href="/demo">open the interactive preview</Link> to look around.</p>
+              <p>See <Link href="/students">FORGE for students</Link> for the student workspace. Use the <Link href="/features">Features page</Link> to explore the workflows, or <Link href="/demo">open the interactive preview</Link> to look around.</p>
               <p>To request access, join the waitlist with an email address you check regularly. If you already have an invitation, use the workspace link in that email. For a guided tour, book a demo and tell the team which workflow you want to discuss.</p>
               <h3>What to bring</h3>
               <ul className="list-disc pl-5"><li>Recruiters can bring a draft job brief, the outcomes expected from the role, and the questions the team needs to resolve.</li><li>Students can bring a target role, a realistic weekly time budget, and one or two work samples they have permission to share.</li></ul>
@@ -56,7 +56,7 @@ export default function ResourceGuide() {
               <p>Keep each claim beside its supporting source. Check whether a project is relevant, what the candidate contributed, and what remains unclear. Record uncertainty as a follow-up question. A missing public work sample may need a conversation about confidential work.</p>
               <h3>Prepare the interview and next step</h3>
               <p>Agree on the competencies you will assess and assign each interviewer an area to cover. Capture observations before the debrief. Keep the decision, its reasons, and the next action together so teammates can follow the process.</p>
-              <p>Continue with the <Link href="/resources/hiring-playbook">hiring playbook</Link>, <Link href="/resources/aristotle">Aristotle guide</Link>, and <Link href="/resources/sherlock">Sherlock guide</Link>.</p>
+              <p>Continue with the <Link href="/resources#hiring-playbook">hiring playbook</Link>, <Link href="/resources/aristotle">Aristotle guide</Link>, and <Link href="/resources/sherlock">Sherlock guide</Link>.</p>
             </section>
             <section id="students" className={sectionClass}>
               <h2>The student workflow</h2>
@@ -66,13 +66,13 @@ export default function ResourceGuide() {
               <p>For every work sample, describe the problem, your contribution, the choices you made, and the result. Link to a repository, demo, presentation, or document where sharing is permitted. Check the link while signed out to make sure a reviewer can open it.</p>
               <h3>Explore jobs and organise Collections</h3>
               <p>Compare opportunities with your goals, location, and eligibility. Check the original employer listing before applying. Keep relevant projects and application notes together in a collection for each target role, and remove expired listings when you review your shortlist.</p>
-              <p>Explore the <Link href="/resources/roadmap-library">roadmap library</Link>, <Link href="/resources/profile">profile guide</Link>, <Link href="/resources/jobs">Columbus guide</Link>, and <Link href="/resources/collections">Collections guide</Link>.</p>
+              <p>Explore the <Link href="/resources/roadmap-library">roadmap library</Link>, <Link href="/resources/profile">profile guide</Link>, <Link href="/resources/jobs">job search guide</Link>, and <Link href="/resources/collections">Collections guide</Link>.</p>
             </section>
             <section id="evidence" className={sectionClass}>
               <h2>Working with evidence</h2>
               <p>A useful work sample helps someone understand both the output and the thinking behind it. Include enough context to explain the constraints, collaborators, and your individual contribution.</p>
               <ul className="list-disc pl-5"><li><strong>Source.</strong> Keep a link to the original work and note any access restrictions.</li><li><strong>Contribution.</strong> Explain the part you personally completed and where others helped.</li><li><strong>Result.</strong> Describe what changed. Use measurements when you can explain how they were obtained.</li><li><strong>Limitations.</strong> State what the sample leaves unanswered and what you would improve.</li></ul>
-              <p>Review AI-generated summaries against their sources before using them. Keep personal information relevant to the task and get permission before sharing someone else’s work. See the <Link href="/resources/proof-scoring">proof scoring guide</Link> and <Link href="/privacy">Privacy Policy</Link>.</p>
+              <p>Review AI-generated summaries against their sources before using them. Keep personal information relevant to the task and get permission before sharing someone else’s work. See the <Link href="/resources#proof-scoring">proof scoring guide</Link> and <Link href="/privacy">Privacy Policy</Link>.</p>
             </section>
             <section id="interviews" className={sectionClass}>
               <h2>Prepare for a useful interview</h2>
@@ -101,7 +101,7 @@ export default function ResourceGuide() {
           </div>
         </div>
       </main>
-      <Footer />
+
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import {share} from "@/data/meta"
-import EditorialCover from "@/components/EditorialCover";
+
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
+
 
 export const metadata: Metadata = {
   openGraph:share("Privacy Policy — iNGEN"),title:"Privacy Policy — iNGEN",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "How iNGEN collects, uses, stores, and protects personal information across recruiter and student workflows.",
 };
 
-const LAST_UPDATED = "June 11, 2026";
+const LAST_UPDATED = "December 18, 2026";
 const EFFECTIVE_DATE = "June 11, 2026";
 const CONTACT_EMAIL = "contact@ingenworkspace.com";
 const ABN = "63 688 809 145";
@@ -57,7 +57,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <p>
         This policy covers personal information we handle through our website, the iNGEN
         recruiter platform (Aristotle, Sherlock), and the FORGE student platform
-        (Aristotle, Columbus). It applies to candidates, students, recruiters, customers,
+        (Aristotle and job search). It applies to candidates, students, recruiters, customers,
         and visitors.
       </p>
     ),
@@ -155,7 +155,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
           <li>
             <span className="font-medium text-brand-ink">Service providers</span> —
             cloud hosting, email delivery, analytics, error reporting, payment
-            processing. Listed in our{" "}
+            processing. For enquiries see our{" "}
             <OrangeLink href="/trust">Trust Center</OrangeLink>.
           </li>
           <li>
@@ -202,8 +202,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "10. Security",
     body: (
       <p>
-        We use encryption in transit and at rest, role-based access control, audit
-        logging, and continuous monitoring. No system is perfectly secure — if you
+        Ask us about current security controls. If you
         believe your account has been compromised, contact{" "}
         <OrangeLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</OrangeLink>{" "}
         immediately.
@@ -274,8 +273,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 export default function PrivacyPage() {
   return (
     <main className="bg-brand-bg">
-      <Navbar />
-      <EditorialCover photo="data" />
+
+
 
       <section className="px-4 pt-10 pb-4">
         <div className="mx-auto max-w-2xl text-center">
@@ -326,7 +325,6 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <Footer />
     </main>
   );
 }

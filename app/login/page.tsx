@@ -1,11 +1,3 @@
-import {share} from "@/data/meta"
-import AuthShell from "@/components/auth/AuthShell";
-
-export const metadata = {
-  robots:{index:false},openGraph:share("Log in — iNGEN"),title:"Log in — iNGEN",
-  description: "Find help accessing your invited iNGEN workspace.",
-};
-
-export default function LoginPage() {
-  return <AuthShell mode="login" />;
-}
+import {pageMeta} from "@/data/meta"
+export const metadata={...pageMeta("Workspace access","Find your invitation or get help accessing iNGEN."),robots:{index:false}}
+export default function Login(){return <main className="wrap section"><h1>Workspace access</h1><p>Open the workspace link in your invitation email. If you can’t find it, contact us from the email address you used to join.</p><a className="btn" href="mailto:contact@ingenworkspace.com">Email us</a></main>}

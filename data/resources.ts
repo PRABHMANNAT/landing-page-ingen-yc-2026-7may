@@ -8,8 +8,8 @@ type Resource = {
 };
 
 const features = { label: "Explore features", href: "/features" };
-const demo = { label: "Open the live preview", href: "/demo" };
-const waitlist = { label: "Join the waitlist", href: "/signup" };
+const demo = { label: "Try the live preview", href: "/demo" };
+const waitlist = { label: "Join early access", href: "/signup" };
 
 function contact(subject: string, label = "Email iNGEN") {
   return { label, href: `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}` };
@@ -119,7 +119,7 @@ export const resources: Record<string, Resource> = {
     next: demo,
   },
   jobs: {
-    title: "Find jobs with Columbus",
+    title: "Find matching jobs",
     description: "Explore job matches based on your profile and target roles in the student workspace.",
     guidance: "Review each listing for location, experience, and eligibility requirements. Use your strongest relevant project when tailoring an application and check the employer’s listing before submitting.",
     next: demo,
@@ -191,3 +191,5 @@ export const resources: Record<string, Resource> = {
     next: { label: "Pick a project from the roadmap library", href: "/resources/roadmap-library" },
   },
 };
+
+export const merged=["hiring-playbook","proof-scoring","partners","about","blog","media","press","status"]

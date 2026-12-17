@@ -1,7 +1,7 @@
 import {share} from "@/data/meta"
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
+
 
 export const metadata: Metadata = {
   openGraph:share("Terms of Service — iNGEN"),title:"Terms of Service — iNGEN",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "The terms that govern your use of iNGEN's products, website, and services.",
 };
 
-const LAST_UPDATED = "November 16, 2026";
+const LAST_UPDATED = "December 18, 2026";
 const EFFECTIVE_DATE = "May 18, 2026";
 const CONTACT_EMAIL = "contact@ingenworkspace.com";
 const ABN = "63 688 809 145";
@@ -375,7 +375,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 export default function TermsPage() {
   return (
     <main className="bg-brand-bg">
-      <Navbar />
+
 
       <section className="px-4 pt-10 pb-4">
         <div className="mx-auto max-w-2xl text-center">
@@ -426,7 +426,6 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <Footer />
     </main>
   );
 }

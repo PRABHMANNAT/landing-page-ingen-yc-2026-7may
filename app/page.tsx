@@ -1,21 +1,4 @@
-import {share} from "@/data/meta"
-export const metadata={title:"iNGEN — Proof-first hiring",description:"Review real work behind resume claims and prepare interview questions with iNGEN.",openGraph:share("Proof-first hiring")}
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import HowItWorks from "@/components/sections/HowItWorks";
-import FAQ from "@/components/FAQ";
-import Footer from "@/components/Footer";
-
-export default function HomePage() {
-  return (
-    <main>
-      <Navbar />
-      <Hero />
-
-      <HowItWorks />
-      <a href="/signup" className="btn-dark">Join early access</a>
-      <FAQ />
-      <Footer />
-    </main>
-  );
-}
+import {pageMeta} from "@/data/meta"
+import FAQ from "@/components/FAQ"
+export const metadata=pageMeta("","Review work samples, trace resume claims to their sources and plan interviews with iNGEN.")
+export default function Page(){return <main><h1>Proof-first hiring.</h1><a href="/signup">Join early access</a><FAQ/></main>}

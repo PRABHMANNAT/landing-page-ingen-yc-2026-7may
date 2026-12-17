@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Footer from "./Footer";
-import Navbar from "./Navbar";
+
+
 
 export default function ArticlePage({ category, title, description, children, cover }: {
   category: string;
@@ -11,7 +11,7 @@ export default function ArticlePage({ category, title, description, children, co
 }) {
   return (
     <div className="bg-brand-bg">
-      <Navbar />
+
       {cover}
       <main className={`mx-auto px-4 pb-16 pt-10 ${cover ? "max-w-3xl" : "max-w-2xl"}`}>
         <header className="mb-7 text-center">
@@ -23,7 +23,7 @@ export default function ArticlePage({ category, title, description, children, co
           {children}
         </article>
       </main>
-      <Footer />
+
     </div>
   );
 }

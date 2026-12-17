@@ -1,8 +1,8 @@
 import {share} from "@/data/meta"
-import EditorialCover from "@/components/EditorialCover";
+
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
+
 import { CookieSettingsButton } from "@/components/PrivacyChoices";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "How iNGEN uses cookies and similar technologies across its website and product.",
 };
 
-const LAST_UPDATED = "November 16, 2026";
+const LAST_UPDATED = "December 18, 2026";
 const EFFECTIVE_DATE = "June 11, 2026";
 const CONTACT_EMAIL = "contact@ingenworkspace.com";
 const ENTITY_NAME = "INGEN LABS PTY LTD";
@@ -98,7 +98,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "3. Public website and product storage",
     body: (
       <>
-        <p>The public site uses browser local storage to remember whether you chose the recruiter or student view (<code>ingen.audience</code>) and to save your cookie choice (<code>ingen.cookie-preferences</code>). Website analytics are currently off. The demo and booking tools are hosted by third parties that may use their own storage.</p>
+        <p>The public site uses browser local storage to save your cookie choice (<code>ingen.cookie-preferences</code>). Website analytics are currently off. Embedded booking tools may use their own storage.</p>
         <p>The product may use the following categories of cookies and similar technologies:</p>
         <div className="mt-2 overflow-x-auto rounded-lg border border-black/5">
           <table className="w-full text-[13px]">
@@ -164,7 +164,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "6. Retention",
     body: (
       <p>
-        The two public website preferences remain in local storage until you clear the site data.
+        Your cookie preference remains in local storage until you clear the site data.
         Session cookies disappear when you close your browser. Persistent cookies last
         from a few minutes (CSRF tokens) up to 13 months (campaign attribution). We
         review retention periods regularly to keep them as short as practical.
@@ -196,8 +196,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 export default function CookiesPage() {
   return (
     <main className="bg-brand-bg">
-      <Navbar />
-      <EditorialCover photo="privacy" />
+
+
 
       <section className="px-4 pt-10 pb-4">
         <div className="mx-auto max-w-2xl text-center">
@@ -240,7 +240,6 @@ export default function CookiesPage() {
         </div>
       </section>
 
-      <Footer />
     </main>
   );
 }

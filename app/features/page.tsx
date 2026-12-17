@@ -1,21 +1,4 @@
-import {share} from "@/data/meta"
-import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import FeaturesShell from "@/components/features/FeaturesShell";
+import {pageMeta} from "@/data/meta"
 
-export const metadata: Metadata = {
-  openGraph:share("Features — iNGEN"),title:"Features — iNGEN",
-  description:
-    "Two AI agents, one proof-first workspace. Aristotle plans the work; Sherlock and Columbus verify the evidence. Built for startup recruiters and FORGE students.",
-};
-
-export default function FeaturesPage() {
-  return (
-    <main>
-      <Navbar />
-      <FeaturesShell />
-      <Footer />
-    </main>
-  );
-}
+export const metadata=pageMeta("Product","See how Aristotle and Sherlock help recruiters check work samples and prepare interview questions.")
+export default function Page(){return <main><h1>From role brief to interview</h1><a href="/demo">Try the live preview</a></main>}
