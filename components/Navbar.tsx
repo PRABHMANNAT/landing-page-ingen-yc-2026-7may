@@ -8,6 +8,22 @@ import Logo from "./Logo"
 const links = [["Features","/features"],["Pricing","/pricing"]]
 export default function Navbar(){
  const path=usePathname()
+ const header=useRef<HTMLElement>(null)
+ useEffect(()=>{
+ const node=header.current!
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)")
+ let last=scrollY,down=0
+ function update(){
+ const y=Math.max(0,scrollY)
+ down=y>last?down+y-last:0
+ node.classList.toggle("scrolled",y>24)
+ node.classList.toggle("hidden-nav",down>200&&!reduced.matches&&!node.matches(":focus-within")&&!sheet.current?.open)
+ last=y
+ }
+ update()
+ window.addEventListener("scroll",update,{passive:true})
+ return ()=>window.removeEventListener("scroll",update)
+ },[path])
  const {audience,setAudience}=useAudience()
  const switcher=path!=="/pricing"&&<div className="audience" role="group" aria-label="Audience">{(["recruiter","student"] as const).map(a=><button key={a} aria-pressed={audience===a} onClick={()=>{setAudience(a);sheet.current?.close()}}>{a==="student"?"For Students":"For Recruiters"}</button>)}</div>
  const sheet=useRef<HTMLDialogElement>(null)
@@ -19,7 +35,7 @@ export default function Navbar(){
   return ()=>wide.removeEventListener("change",close)
  },[])
  const items=links.map(([name,url])=><a key={url} href={url} aria-current={path===url?"page":undefined}>{name}</a>)
- return <header className={"mast "+(path==="/"||path==="/students"?"dark":"")}>
+ return <header ref={header} className={"mast "+(path==="/"||path==="/students"?"dark":"")}>
  <div className="wrap bar">
  <a href="/" className="logo" aria-label="iNGEN home"><Logo/></a>
  <nav aria-label="Main">{items}</nav>

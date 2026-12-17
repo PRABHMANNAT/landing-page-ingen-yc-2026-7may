@@ -1,0 +1,7 @@
+
+.mast{transition:transform var(--ui) var(--ease-out)}
+.mast.hidden-nav:not(:focus-within){transform:translate3d(0,-102%,0)}
+.bar:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#f9f9fbd9;opacity:0;transition:opacity var(--micro)}
+.dark .bar:before{background:#151519bd}
+.scrolled .bar:before{opacity:1}
+@media(prefers-reduced-motion:reduce){.mast.hidden-nav{transform:none}}

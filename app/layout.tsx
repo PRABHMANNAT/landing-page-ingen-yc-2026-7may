@@ -5,6 +5,7 @@ import "./site.css"
 import "./pages.css"
 import "@/components/navigation.css"
 import "./glass.css"
+import "./motion.css"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 const hanken=localFont({src:"../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2",weight:"100 900",variable:"--hanken"})
