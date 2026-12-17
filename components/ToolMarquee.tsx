@@ -32,7 +32,8 @@ export function Track({ items = tools }: { items?: string[] }) {
                     width={34}
                     height={34}
                     alt=""
-                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
                     src={
                       "/brands/" +
                       item.toLowerCase() +

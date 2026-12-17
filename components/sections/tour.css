@@ -26,7 +26,7 @@
 .tour-intro p {
   max-width: 610px;
   margin: 22px auto 0;
-  color: #545459;
+  color: #49494d;
   font-size: clamp(17px, 1.5vw, 21px);
   line-height: 1.48;
   text-wrap: balance;
@@ -91,7 +91,7 @@
   letter-spacing: -0.01em;
 }
 .chapter-label span {
-  color: #888;
+  color: #595960;
 }
 .chapter h3 {
   font-size: clamp(32px, 3.5vw, 54px);
