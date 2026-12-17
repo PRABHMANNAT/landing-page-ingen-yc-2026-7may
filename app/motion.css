@@ -24,3 +24,10 @@
 .word+.word{margin-left:.19em}
 .word>span{display:inline-block;animation:word-up 700ms var(--ease-out) backwards}
 @media(max-width:620px){.word+.word{margin-left:.16em}}
+
+.workflow.pinned{height:350vh;padding:0}
+.pinned .pin{position:sticky;top:0;height:100vh;align-items:center}
+.pinned .frame{grid-area:1/1;opacity:var(--weight);transform:translateY(calc(8px * (1 - var(--weight))))}
+.pinned ol:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--ink);transform-origin:top;transform:scaleY(var(--progress))}
+.pinned li.current h3{font-weight:750;color:var(--ink)}
+@media(max-height:820px){.pinned li{padding-block:8px}.pinned ol{margin-top:20px}.pinned h2{font-size:46px}}

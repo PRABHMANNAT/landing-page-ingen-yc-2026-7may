@@ -5,7 +5,7 @@ const steps=[
  ["Interview pack","Start with the gaps. Give the candidate a chance to explain a decision or correct the record.","Interview questions",["Ownership|Who decided when to ship?","Reliability|What happens after a timeout?","Testing|How did you test retries?"]]
 ] as const
 export default function Workflow(){
-return <section className="workflow section"><div className="wrap pin split">
+return <section className="workflow section" data-workflow><div className="wrap pin split">
 <div><span className="label">§03 — Workflow</span><h2>How it works</h2>
 <ol>{steps.map(([name,copy],i)=><li key={name}><span className="tag">0{i+1}</span><div><h3>{name}</h3><p>{copy}</p></div></li>)}</ol></div>
 <div className="frames">{steps.map(([name,,title,rows],i)=><div key={name} className="panel frame"><span className="label">Sample file / 0{i+1} — {name}</span>

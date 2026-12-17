@@ -1,3 +1,4 @@
+import ScrollEffects from "@/components/ScrollEffects"
 import PrivacyChoices from "@/components/PrivacyChoices"
 import localFont from "next/font/local"
 import "./globals.css"
@@ -13,7 +14,7 @@ const jet=localFont({src:"../node_modules/@fontsource/jetbrains-mono/files/jetbr
 const news=localFont({src:"../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2",weight:"200 800",style:"italic",variable:"--news"})
 export const metadata={metadataBase:new URL("https://www.ingenworkspace.com"),title:"iNGEN — Proof-first hiring",other:{"page-type":"software","site-kind":"software"}}
 export default function RootLayout({ children }: {children:React.ReactNode}){
-return <html className={[hanken.variable,jet.variable,news.variable].join(" ")} lang="en" data-type="software"><body><PrivacyChoices><a className="skip" href="#content">Skip to content</a><Navbar/><div id="content" tabIndex={-1}>{children}</div><Footer/></PrivacyChoices></body></html>
+return <html className={[hanken.variable,jet.variable,news.variable].join(" ")} lang="en" data-type="software"><body><PrivacyChoices><a className="skip" href="#content">Skip to content</a><Navbar/><div id="content" tabIndex={-1}>{children}</div><Footer/><ScrollEffects/></PrivacyChoices></body></html>
 }
 
 
