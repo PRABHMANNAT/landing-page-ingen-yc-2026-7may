@@ -12,7 +12,7 @@ const questions=[
 export default function FAQ(){
  const [active,set]=useState<number|null>(null)
  return <section className="section"><div className="wrap split">
- <div><span className="label">§09 — FAQ</span><h2>Common questions</h2></div>
+ <div><span className="label">§08 — FAQ</span><h2>Common questions</h2></div>
  <div className="questions">{questions.map(([q,a],i)=>{
  const open=active===i
  return <div className="question" key={q}>
@@ -21,3 +21,4 @@ export default function FAQ(){
  </div>})}</div>
  </div></section>
 }
+

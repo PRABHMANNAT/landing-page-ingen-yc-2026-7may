@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
+  reactStrictMode: true, devIndicators: false,
   poweredByHeader: false,
   async headers() {
     return [{ source: "/(.*)", headers: [
@@ -11,3 +11,4 @@ const nextConfig = {
   },
 };
 module.exports = nextConfig;
+
