@@ -18,15 +18,18 @@ const students=[
 ["What does readiness mean?","It highlights skills to practise. A hiring team still reviews your work and makes its own decision."]
 ]
 export default function FAQ({student=false}:{student?:boolean}){
- const [active,set]=useState<number|null>(0)
+
  return <section className="section"><div className="wrap split">
  <div><span className="label">Frequently asked questions</span><h2>{student?"FORGE questions, answered":"Your questions, answered"}</h2><p>{student?"Explore roadmaps, job matches and your proof profile.":"Learn how Aristotle and Sherlock fit into your hiring workflow."}</p><a className="btn primary" style={{marginTop:24}} href={student?"/signup":"/book-demo"}>{student?"Join early access":"Book a demo"}</a></div>
- <div className="questions">{(student?students:questions).map(([q,a],i)=>{
+ <Questions items={student?students:questions}/></div></section>
+}
+export function Questions({items}:{items:string[][]}){
+ const [active,set]=useState<number|null>(0)
+ return <div className="questions">{items.map(([q,a],i)=>{
  const open=active===i
  return <div className="question" key={q}>
  <h3><button id={"q"+i} aria-expanded={open} aria-controls={"a"+i} onClick={()=>set(open?null:i)}>{q}<Plus aria-hidden/></button></h3>
  <div id={"a"+i} role="region" aria-labelledby={"q"+i} className="answer"><div><p>{a}</p></div></div>
  </div>})}</div>
- </div></section>
 }
 

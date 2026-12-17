@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-
+import {Questions} from "../FAQ"
 const FAQS = [
   {
     q: "What's included in the free Explorer plan?",
@@ -49,59 +47,10 @@ export default function PricingFAQ() {
         </div>
 
         <div className="lg:col-span-7 divide-y divide-hairline border-y border-hairline">
-          {FAQS.map((f, i) => (
-            <FaqRow key={f.q} faq={f} index={i} />
-          ))}
+          <Questions items={FAQS.map(({q,a})=>[q,a])}/>
         </div>
       </div>
     </section>
   );
 }
 
-function FaqRow({ faq, index }: { faq: { q: string; a: string }; index: number }) {
-  const [open, setOpen] = useState(index === 0);
-  return (
-    <div className="py-5">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-5 text-left group"
-        aria-expanded={open}
-      >
-        <span className="font-display text-[18px] md:text-[20px] text-brand-ink group-hover:text-brand-purple transition-colors">
-          {faq.q}
-        </span>
-        <motion.span
-          animate={{ rotate: open ? 45 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="shrink-0 w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-brand-ink"
-          aria-hidden
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path
-              d="M7 1.5V12.5M1.5 7H12.5"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-          </svg>
-        </motion.span>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <p className="pt-4 text-[15px] text-brand-muted leading-relaxed max-w-[640px]">
-              {faq.a}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}

@@ -44,3 +44,12 @@
 .track ul[aria-hidden=true]{display:none}.track{animation:none}}
 
 .receipt{display:inline-block;animation:certify 280ms var(--ease-out);overflow-wrap:anywhere}
+
+.question svg{transition:transform var(--ui) var(--ease-out)}
+.question [aria-expanded=true] svg{transform:rotate(45deg)}
+@media(scripting:enabled){
+.answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--ui) var(--ease-out)}
+.answer>div{overflow:hidden}
+.question:has([aria-expanded=true]) .answer{grid-template-rows:1fr}
+.question:has([aria-expanded=false]) .answer>div{visibility:hidden;transition:visibility 0s 280ms}
+}
