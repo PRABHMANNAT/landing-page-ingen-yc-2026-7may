@@ -17,7 +17,7 @@ export default function PricingHero({
 
       <div className="relative isolate overflow-hidden rounded-[28px] border border-[#eadbcf] bg-[#f8eee4] px-5 py-12 text-center sm:px-10 sm:py-16 [background-image:radial-gradient(ellipse_at_top,#ffe0c7,transparent_60%),linear-gradient(120deg,#fcf9f4,#f4e8df)]">
         <motion.span
-          initial={{ opacity: 0, y: 8 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="inline-block bg-brand-tint text-brand-purple label-mono px-3 py-1.5 rounded-md"
@@ -26,7 +26,7 @@ export default function PricingHero({
         </motion.span>
 
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mt-5 font-display text-[40px] sm:text-[56px] md:text-[70px] leading-[1.02] tracking-tightest text-brand-ink max-w-[850px] mx-auto"
@@ -35,7 +35,7 @@ export default function PricingHero({
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
           className="mt-5 text-[17px] md:text-[18px] text-brand-muted max-w-2xl mx-auto"
@@ -80,7 +80,7 @@ function BillingToggle({
               <motion.span
                 aria-hidden
                 layoutId="billing-pill"
-                transition={{ type: "spring", stiffness: 320, damping: 32 }}
+                transition={{duration:.28,ease:[.65,0,.35,1]}}
                 className="absolute inset-0 rounded-full bg-brand-purple shadow-sm"
               />
             )}

@@ -53,3 +53,8 @@
 .question:has([aria-expanded=true]) .answer{grid-template-rows:1fr}
 .question:has([aria-expanded=false]) .answer>div{visibility:hidden;transition:visibility 0s 280ms}
 }
+
+.rolling{display:inline-flex;font-size:38px;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.rolling>span{overflow:hidden}
+.rolling b{display:block;font-weight:inherit;animation:digit 320ms var(--ease-out)}
+@keyframes digit{from{transform:translateY(100%)}}

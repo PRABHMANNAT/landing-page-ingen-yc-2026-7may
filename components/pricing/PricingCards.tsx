@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 type Cycle = "monthly" | "yearly";
 
@@ -128,18 +128,7 @@ function PlanColumn({
           </div>
         ) : (
           <div className="flex items-baseline gap-2">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={`${plan.name}-${cycle}`}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
-                className="font-display text-[34px] text-brand-ink"
-              >
-                ${price}
-              </motion.span>
-            </AnimatePresence>
+            <span className="rolling" aria-label={"$"+price}><span aria-hidden>$</span>{String(price).split("").map((digit,i)=><span aria-hidden key={i}><b key={digit}>{digit}</b></span>)}</span>
             <span className="text-[13px] text-brand-mute">{plan.period}</span>
           </div>
         )}
