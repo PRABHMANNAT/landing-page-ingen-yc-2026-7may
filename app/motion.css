@@ -5,3 +5,16 @@
 .dark .bar:before{background:#151519bd}
 .scrolled .bar:before{opacity:1}
 @media(prefers-reduced-motion:reduce){.mast.hidden-nav{transform:none}}
+
+@keyframes enter-row{from{opacity:0;transform:translate3d(0,16px,0)}}
+@keyframes type-line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes certify{from{opacity:0;transform:scale(1.15) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.replay .brief span{animation:type-line 180ms var(--ease-out) backwards}
+.replay .brief span+span{animation-delay:40ms}
+.replay .candidate{animation:enter-row 320ms var(--ease-out) 200ms backwards}
+.replay .candidate:nth-child(2){animation-delay:290ms}
+.replay .candidate:nth-child(3){animation-delay:380ms}
+.replay .claim .cite,.replay .stamp{animation:certify var(--ui) var(--ease-out) 620ms backwards}
+.replay .claim:nth-child(2) .stamp{animation-delay:710ms}
+.replay .unsupported .stamp{animation-delay:800ms}
+.replay .unsupported>span:after{animation:type-line 400ms var(--ease-in-out) 800ms backwards}
