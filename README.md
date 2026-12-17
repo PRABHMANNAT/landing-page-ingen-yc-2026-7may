@@ -1,28 +1,39 @@
-# Run and deploy iNGEN
+# iNGEN marketing site
 
-Use Node.js 22 or 24.
+This is a Next.js App Router project. Use Node.js 22.13+ or 24 and npm.
 
-    npm ci
-    npm run dev
+## Local preview
 
-For a production check:
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3001
+```
 
-    npm run typecheck
-    npm run build
-    npm start
+Open [Recruiters](http://localhost:3001/) and [Students](http://localhost:3001/students). The audience is part of the route. Pricing is for recruiters.
 
-## Vercel
+Stop the dev server before a production build. Both modes write to `.next`.
 
-Import this GitHub repository as a Next.js project. The root directory is the repository root. Vercel uses npm ci and npm run build from vercel.json.
+```sh
+npm run typecheck
+npm run build
+npm start -- --hostname 127.0.0.1 --port 3001
+```
 
-Set RESEND_API_KEY in Vercel's environment settings to enable waitlist email delivery. Set WAITLIST_TO_EMAIL to the recipient, and RESEND_FROM_EMAIL to an address verified in Resend. Without the API key, the endpoint returns an explicit unavailable response and does not claim a signup was saved.
+With the site running, run `npm run check:links` in a second terminal. Set `SITE_URL` to override the default origin of `http://127.0.0.1:3001`.
 
-For Google signup, set NEXT_PUBLIC_GOOGLE_CLIENT_ID and configure the deployed origin in Google Cloud. Configure preview origins separately when testing OAuth on preview deployments.
+## Configuration
 
-Test an email signup and a Google signup on the deployed URL after configuration. The public site has no checkout. Prices describe the published plans and the calls to action lead to the waitlist or sales team.
+Use `.env.local` for local settings and project environment variables for deployment. Rebuild after changing public settings. Keep secrets and signup data out of Git.
 
-The cookie preference control stores a local choice. No optional analytics are installed.
+- In development without Resend or Redis, signups use a local SQLite file called `.waitlist.sqlite`. For a single production process with a persistent disk, set `WAITLIST_DB_PATH` to a writable file path.
+- For Vercel or other serverless deployments, configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for shared waitlist positions and duplicate detection. Use a separate database for tests.
+- For email notifications set `RESEND_API_KEY`, `WAITLIST_TO_EMAIL` and a verified `RESEND_FROM_EMAIL`. Email-only delivery cannot assign positions or detect duplicates. Without storage or delivery, the production API reports that signup is unavailable.
+- For Google signup configure `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and authorize the site's origins in Google Cloud.
+- For booking set `NEXT_PUBLIC_CAL_LINK` to a full HTTPS Cal.com or Calendly event URL. The default is a two-minute silent tour, text alternative and email link.
+- Keep `SHOW_UNVERIFIED=false`. Confirm permissions and product support before filling the placeholders in the [rebuild report](docs/rebuild-report.md).
 
-## Release checks
+## Release
 
-Check the recruiter and student views on desktop and mobile. Confirm the product tabs, billing switch, FAQ disclosure controls, policy links, and cookie settings. Review resource and policy copy for your current business practices before publishing updates.
+Use the repository root and Next.js preset for Vercel. Review legal copy, storage and email destinations before collecting real data. Test the configured calendar, signup and notification providers on a preview deployment.
+
+See the [original route audit](docs/site-audit.md) and [rebuild report](docs/rebuild-report.md) for coverage, design decisions and remaining work.
