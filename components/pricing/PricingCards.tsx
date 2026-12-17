@@ -64,10 +64,9 @@ export const PLANS = [
     yearly: null,
     period: "tailored to your org",
     cta: "Contact sales",
-    ctaHref: "mailto:contact@ingenworkspace.com?subject=iNGEN%20Business%20plan",
-    features: [
-      "Talk to us about security reviews and SSO",
-    ],
+    ctaHref:
+      "mailto:contact@ingenworkspace.com?subject=iNGEN%20Business%20plan",
+    features: ["Talk to us about security reviews and SSO"],
   },
 ] as const;
 
@@ -124,23 +123,35 @@ function PlanColumn({
       <div className="mt-5 min-h-[60px]">
         {isCustom ? (
           <div className="flex items-baseline gap-2">
-            <span className="font-display text-[34px] text-brand-ink">Custom</span>
+            <span className="font-display text-[34px] text-brand-ink">
+              Custom
+            </span>
           </div>
         ) : (
           <div className="flex items-baseline gap-2">
-            <span className="rolling" aria-label={"$"+price}><span aria-hidden>$</span>{String(price).split("").map((digit,i)=><span aria-hidden key={i}><b key={digit}>{digit}</b></span>)}</span>
+            <span className="rolling" aria-label={"$" + price}>
+              <span aria-hidden>$</span>
+              {String(price)
+                .split("")
+                .map((digit, i) => (
+                  <span aria-hidden key={i}>
+                    <b key={digit}>{digit}</b>
+                  </span>
+                ))}
+            </span>
             <span className="text-[13px] text-brand-mute">{plan.period}</span>
           </div>
         )}
         <p className="mt-1 text-[12px] text-brand-mute">
-          {price===0?null:isCustom ? plan.period : `Billed ${cycle === "monthly" ? "monthly" : "annually"}`}
+          {price === 0
+            ? null
+            : isCustom
+              ? plan.period
+              : `Billed ${cycle === "monthly" ? "monthly" : "annually"}`}
         </p>
       </div>
 
-      <a
-        href={plan.ctaHref}
-        className="mt-5 btn-dark w-full justify-center"
-      >
+      <a href={plan.ctaHref} className="mt-5 btn-dark w-full justify-center">
         {plan.cta}
       </a>
 
@@ -148,7 +159,10 @@ function PlanColumn({
 
       <ul className="mt-5 space-y-3">
         {plan.features.map((f) => (
-          <li key={f} className="flex items-start gap-2.5 text-[14px] text-brand-ink/85">
+          <li
+            key={f}
+            className="flex items-start gap-2.5 text-[14px] text-brand-ink/85"
+          >
             <CheckMark />
             <span>{f}</span>
           </li>

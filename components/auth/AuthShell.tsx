@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {Track} from "../ToolMarquee"
+import { Track } from "../ToolMarquee";
 import Logo from "@/components/Logo";
 import PolicyLinks from "@/components/PolicyLinks";
 import RotatingEarth from "@/components/ui/RotatingEarth";
@@ -21,7 +21,9 @@ declare global {
               error_description?: string;
             }) => void;
             error_callback?: (err: { type?: string; message?: string }) => void;
-          }) => { requestAccessToken: (overrides?: Record<string, unknown>) => void };
+          }) => {
+            requestAccessToken: (overrides?: Record<string, unknown>) => void;
+          };
         };
       };
     };
@@ -66,7 +68,12 @@ function validateEmail(raw: string): { ok: boolean; reason?: string } {
   if (!EMAIL_REGEX.test(email))
     return { ok: false, reason: "Please enter a valid email address." };
   const domain = email.split("@")[1];
-  if (!domain || domain.includes("..") || domain.startsWith("-") || domain.endsWith("-"))
+  if (
+    !domain ||
+    domain.includes("..") ||
+    domain.startsWith("-") ||
+    domain.endsWith("-")
+  )
     return { ok: false, reason: "Please enter a valid email address." };
   if (DISPOSABLE_EMAIL_DOMAINS.has(domain))
     return { ok: false, reason: "Disposable email addresses aren't allowed." };
@@ -83,10 +90,10 @@ type Chip = {
 };
 
 const chips: Chip[] = [
-  { label: "Role brief",            cls: "chip-mint",     top: "10%",    left: "4%"  },
-  { label: "Interview pack",             cls: "chip-amber",    top: "16%",    right: "4%" },
-  { label: "Proof profile",    cls: "chip-lavender", bottom: "18%", right: "4%" },
-  { label: "Learning roadmap", cls: "chip-yellow",   bottom: "8%",  left: "4%"  },
+  { label: "Role brief", cls: "chip-mint", top: "10%", left: "4%" },
+  { label: "Interview pack", cls: "chip-amber", top: "16%", right: "4%" },
+  { label: "Proof profile", cls: "chip-lavender", bottom: "18%", right: "4%" },
+  { label: "Learning roadmap", cls: "chip-yellow", bottom: "8%", left: "4%" },
 ];
 
 function AuthGlobe() {
@@ -113,8 +120,13 @@ function AuthGlobe() {
   );
 }
 
-function IntegrationsMarquee(){
-return <div className="mini-track"><p>Integrations coming soon</p><Track/></div>
+function IntegrationsMarquee() {
+  return (
+    <div className="mini-track">
+      <p>Integrations coming soon</p>
+      <Track />
+    </div>
+  );
 }
 
 function ProviderButton({
@@ -140,7 +152,9 @@ function ProviderButton({
       <span className="inline-flex transition-transform duration-200 ease-out group-hover:scale-110">
         {icon}
       </span>
-      <span className="transition-colors duration-200 group-hover:text-brand-ink">{children}</span>
+      <span className="transition-colors duration-200 group-hover:text-brand-ink">
+        {children}
+      </span>
     </button>
   );
 }
@@ -168,7 +182,15 @@ const GoogleIcon = (
 
 const EmailIcon = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-    <rect x="3" y="5" width="18" height="14" rx="2" stroke="#1d161d" strokeWidth="1.6" />
+    <rect
+      x="3"
+      y="5"
+      width="18"
+      height="14"
+      rx="2"
+      stroke="#1d161d"
+      strokeWidth="1.6"
+    />
     <path
       d="M3.5 6.5L12 13L20.5 6.5"
       stroke="#1d161d"
@@ -182,8 +204,13 @@ function WaitlistPanel() {
   const [view, setView] = useState<"choices" | "email">("choices");
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
-  const [receipt,saveReceipt]=useState<{position?:number;duplicate?:boolean}>({})
+  const [status, setStatus] = useState<"idle" | "submitting" | "success">(
+    "idle",
+  );
+  const [receipt, saveReceipt] = useState<{
+    position?: number;
+    duplicate?: boolean;
+  }>({});
   const [confirmedEmail, setConfirmedEmail] = useState<string | null>(null);
   const googleClientRef = useRef<GoogleTokenClient | null>(null);
   const [googleReady, setGoogleReady] = useState(false);
@@ -191,9 +218,10 @@ function WaitlistPanel() {
   const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
   const submitWaitlist = useCallback(
-    async (payload:
-      | { type: "email"; email: string }
-      | { type: "google"; access_token: string }
+    async (
+      payload:
+        | { type: "email"; email: string }
+        | { type: "google"; access_token: string },
     ) => {
       setError(null);
       setStatus("submitting");
@@ -205,7 +233,9 @@ function WaitlistPanel() {
         });
         const data = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
-          email?: string; position?:number; duplicate?:boolean;
+          email?: string;
+          position?: number;
+          duplicate?: boolean;
           error?: string;
         };
         if (!res.ok || !data.ok) {
@@ -213,15 +243,17 @@ function WaitlistPanel() {
           setStatus("idle");
           return;
         }
-        saveReceipt(data)
-        setConfirmedEmail(data.email || (payload.type === "email" ? payload.email : null));
+        saveReceipt(data);
+        setConfirmedEmail(
+          data.email || (payload.type === "email" ? payload.email : null),
+        );
         setStatus("success");
       } catch {
         setError("Network error. Please try again.");
         setStatus("idle");
       }
     },
-    []
+    [],
   );
 
   useEffect(() => {
@@ -240,7 +272,10 @@ function WaitlistPanel() {
             }
             return;
           }
-          submitWaitlist({ type: "google", access_token: response.access_token });
+          submitWaitlist({
+            type: "google",
+            access_token: response.access_token,
+          });
         },
         error_callback: (err) => {
           setStatus("idle");
@@ -254,7 +289,8 @@ function WaitlistPanel() {
 
     const existing = document.getElementById("google-identity-services");
     if (existing) {
-      if(!window.google?.accounts)existing.addEventListener("load",initialize,{once:true});
+      if (!window.google?.accounts)
+        existing.addEventListener("load", initialize, { once: true });
       initialize();
       return;
     }
@@ -281,9 +317,7 @@ function WaitlistPanel() {
   const handleGoogleClick = () => {
     if (status === "submitting") return;
     if (!googleClientId) {
-      setError(
-        "Google sign-in is unavailable. Please continue with email."
-      );
+      setError("Google sign-in is unavailable. Please continue with email.");
       return;
     }
     if (!googleClientRef.current) {
@@ -298,7 +332,13 @@ function WaitlistPanel() {
     return (
       <div className="mx-auto w-full max-w-[380px] text-center">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-purple/10">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden
+          >
             <path
               d="M5 12.5l4.5 4.5L19 7"
               stroke="#6c5ce7"
@@ -308,7 +348,12 @@ function WaitlistPanel() {
             />
           </svg>
         </div>
-        <h3 className="font-display text-[20px] text-brand-ink"><span role="status" className="receipt">{receipt.duplicate?"Already on the list":"On the list"}{receipt.position?" — #"+receipt.position:""}</span></h3>
+        <h3 className="font-display text-[20px] text-brand-ink">
+          <span role="status" className="receipt">
+            {receipt.duplicate ? "Already on the list" : "On the list"}
+            {receipt.position ? " — #" + receipt.position : ""}
+          </span>
+        </h3>
         <p className="mt-2 text-[14px] text-brand-ink/70">
           We&apos;ll email{" "}
           <span className="font-medium text-brand-ink">
@@ -362,8 +407,15 @@ function WaitlistPanel() {
       )}
 
       {view === "email" && (
-        <form onSubmit={handleEmailSubmit} className="flex flex-col gap-2.5" noValidate>
-          <label htmlFor="waitlist-email" className="label-mono text-brand-ink/70">
+        <form
+          onSubmit={handleEmailSubmit}
+          className="flex flex-col gap-2.5"
+          noValidate
+        >
+          <label
+            htmlFor="waitlist-email"
+            className="label-mono text-brand-ink/70"
+          >
             Work email
           </label>
           <input
@@ -425,17 +477,15 @@ export default function AuthShell({ mode }: { mode: Mode }) {
   const isWaitlist = mode === "waitlist";
   const isLogin = mode === "login";
 
-  const leftHeadline = isLogin
-    ? "Welcome back to iNGEN"
-    : "Welcome to iNGEN";
+  const leftHeadline = isLogin ? "Welcome back to iNGEN" : "Welcome to iNGEN";
   const leftSubhead = isLogin
     ? "Access for invited iNGEN users"
     : "Proof-first hiring for teams. Career mapping for talent.";
   const rightHeadline = isLogin
     ? "Access your workspace"
     : isWaitlist
-    ? "Join early access"
-    : "Join early access";
+      ? "Join early access"
+      : "Join early access";
 
   return (
     <main className="auth-page relative min-h-screen w-full bg-brand-bg flex items-center justify-center px-3 sm:px-4 pt-16 sm:pt-6 pb-4 sm:pb-6">
@@ -534,9 +584,15 @@ export default function AuthShell({ mode }: { mode: Mode }) {
             ) : (
               <div className="mx-auto w-full max-w-[380px] flex flex-col gap-2.5">
                 <p className="text-center text-sm leading-relaxed text-brand-ink/75">
-                  Use the workspace link in your invitation email. If you need help finding it, contact support.
+                  Use the workspace link in your invitation email. If you need
+                  help finding it, contact support.
                 </p>
-                <Link href="/resources/help" className="btn-outline mx-auto mt-2">Get access help</Link>
+                <Link
+                  href="/resources/help"
+                  className="btn-outline mx-auto mt-2"
+                >
+                  Get access help
+                </Link>
 
                 <div className="mt-4 text-center text-[13px] text-brand-ink/70">
                   New to iNGEN?{" "}
@@ -550,7 +606,9 @@ export default function AuthShell({ mode }: { mode: Mode }) {
               </div>
             )}
           </div>
-          {!isWaitlist && <PolicyLinks className="mt-6 justify-center text-brand-ink/75" />}
+          {!isWaitlist && (
+            <PolicyLinks className="mt-6 justify-center text-brand-ink/75" />
+          )}
         </div>
       </div>
     </main>

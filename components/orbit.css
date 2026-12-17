@@ -1,0 +1,330 @@
+.waitlist {
+  padding: 0 clamp(18px, 4vw, 70px);
+  background: var(--paper);
+  color: white;
+}
+.orbit-panel {
+  max-width: 1376px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3%;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(30px, 4vw, 56px);
+  padding: clamp(50px, 5vw, 92px) 6% clamp(64px, 6vw, 108px) 3%;
+  background:
+    radial-gradient(
+      ellipse at 20% 35%,
+      #253241 0%,
+      #121821 29%,
+      transparent 59%
+    ),
+    linear-gradient(132deg, #161b23, #0a0c10 58%, #1a1717);
+  box-shadow:
+    inset 0 1px #ffffff26,
+    0 28px 50px -36px #17233273;
+}
+.orbit-panel:before,
+.orbit-panel:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.orbit-panel:before {
+  inset: -14%;
+  background: url("/glass.webp") center bottom/100% 85% no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.54;
+  transform: translate3d(0, calc(var(--travel, 0) * -60px), 0);
+}
+.orbit-panel:after {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 27% 66%, #e16c3929, transparent 28%),
+    radial-gradient(ellipse at 96% 95%, #f7844538, transparent 34%);
+}
+.earth {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 1;
+}
+.earth img {
+  position: absolute;
+  inset: 7.5%;
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  filter: grayscale(0.88);
+}
+.earth canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.earth.rotatable:before {
+  content: "";
+  position: absolute;
+  inset: 70% 15% -3%;
+  background: radial-gradient(ellipse, #ff98552b, transparent 65%);
+  pointer-events: none;
+}
+.earth.rotatable {
+  max-width: 560px;
+  margin: -9% auto -5%;
+  transform: translate3d(0, calc(var(--travel, 0) * -26px), 0);
+}
+.rotatable canvas {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.rotatable canvas:active {
+  cursor: grabbing;
+}
+.rotatable button {
+  position: absolute;
+  right: 4%;
+  bottom: 13%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+  background: #ffffff10;
+  backdrop-filter: blur(16px);
+  color: white;
+}
+.rotatable button:hover {
+  background: #ffffff26;
+}
+.world-text {
+  text-align: center;
+  position: relative;
+  padding-inline: 14px;
+  text-wrap: balance;
+}
+.world-text h3 {
+  font-size: clamp(22px, 2.25vw, 35px);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  font-weight: 570;
+}
+.world-text p {
+  color: #e1e1e6;
+  margin-top: 12px;
+  font-size: 16px;
+  text-shadow: 0 1px 4px #0008;
+}
+.world-text a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  border-radius: 100px;
+  border: 1px solid #ffffff50;
+  padding: 8px 20px;
+  background: #ffffff12;
+  backdrop-filter: blur(15px);
+}
+.world-text a span {
+  font-size: 20px;
+}
+.invite {
+  color: white;
+  isolation: isolate;
+  border: 1px solid #ffffff36;
+  border-radius: clamp(24px, 2.5vw, 40px);
+  padding: clamp(28px, 3.4vw, 56px);
+  background: linear-gradient(125deg, #ffffff1f, #ffffff0a), #12151a61;
+  backdrop-filter: blur(32px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 #ffffff2b,
+    0 26px 54px #0003;
+  overflow-wrap: anywhere;
+}
+.invite h2 {
+  font-size: clamp(34px, 3.7vw, 58px);
+  letter-spacing: -0.045em;
+  color: white;
+  line-height: 1.04;
+  font-weight: 580;
+  text-wrap: balance;
+}
+.invite > div > p {
+  color: #e2e3e8;
+  line-height: 1.56;
+}
+.invite > div > p:first-of-type {
+  font-size: 17px;
+}
+.invite > div > span:first-child {
+  font: 550 14px/1.3 var(--sans);
+  letter-spacing: 0;
+  color: #ffb593;
+  text-transform: none;
+  background: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.invite > div > span:first-child span {
+  background: var(--signal);
+  box-shadow: none;
+}
+.invite button {
+  font-family: var(--sans);
+  box-shadow: none;
+}
+.invite input {
+  min-width: 0;
+  font-size: 16px;
+}
+.invite input::placeholder {
+  color: #d6d7dc;
+}
+.invite .text-white\/55,
+.invite .text-white\/45,
+.invite .text-white\/75 {
+  color: #e0e1e7;
+}
+.invite .text-brand-lavender {
+  color: #ffcdb8;
+}
+.invite .forge-form form {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: 12px;
+  max-width: none;
+  margin-top: 30px;
+}
+.forge-form input,
+.invite button[type="button"].group,
+.forge-form button {
+  border-radius: 14px;
+  font-weight: 500;
+  min-height: 54px;
+  border: 1px solid #ffffff40;
+  background: #ffffff12;
+  color: #fff;
+  padding: 12px 18px;
+  font-size: 16px;
+}
+.invite button[type="button"].group {
+  background: #ffffff12;
+}
+.invite .forge-form button {
+  justify-content: center;
+  color: #211009;
+  background: linear-gradient(#ffac81, #ff804d);
+  border-color: #ffaf88;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-weight: 620;
+}
+.invite .forge-form button:hover {
+  filter: brightness(0.96);
+}
+.invite button[type="button"].group:hover {
+  background: #ffffff22;
+}
+.waitlist :focus-visible {
+  outline: 2px solid white !important;
+  outline-offset: 3px;
+}
+.waitlist + .section {
+  border-top: none;
+  background: var(--paper);
+}
+@media (max-width: 1050px) {
+  .waitlist {
+    padding: 0 3%;
+  }
+  .orbit-panel {
+    padding: 58px 4% 62px 2%;
+    gap: 2%;
+  }
+  .invite {
+    padding: 28px;
+  }
+  .invite > div > p:first-of-type {
+    font-size: 16px;
+  }
+  .world-text p {
+    font-size: 14px;
+  }
+  .invite .space-y-7 > * + * {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .waitlist {
+    padding: 0 18px;
+  }
+  .orbit-panel {
+    max-width: 580px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 26px 18px 24px;
+  }
+  .earth.rotatable {
+    max-width: 420px;
+  }
+  .orbit-panel:before {
+    background-size: 130% 80%;
+  }
+  .invite {
+    padding: 25px;
+  }
+  .invite > div > p:first-of-type {
+    font-size: 16px;
+  }
+  .world-text {
+    padding-inline: 4px;
+  }
+  .world-text p {
+    margin-top: 8px;
+  }
+  .rotatable button {
+    right: 0;
+    bottom: 12%;
+  }
+  .invite .max-w-md {
+    max-width: none;
+  }
+}
+@media (max-width: 420px) {
+  .invite {
+    padding: 20px;
+  }
+  .invite h2 {
+    font-size: 31px;
+  }
+  .invite .forge-form button,
+  .invite button[type="button"].group {
+    padding: 10px;
+    font-size: 15px;
+  }
+  .orbit-panel {
+    padding-inline: 12px;
+  }
+  .world-text h3 {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-panel:before,
+  .earth.rotatable {
+    transform: none;
+  }
+}

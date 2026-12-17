@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "check:links":"node scripts/check-links.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -1,42 +1,96 @@
-import {createRequire} from "node:module"
-const {parse}=createRequire(import.meta.url)("next/dist/compiled/node-html-parser")
-const origin=new URL(process.env.SITE_URL||"http://127.0.0.1:3001")
-const sitemap=await fetch(new URL("/sitemap.xml",origin))
-if(!sitemap.ok) throw Error("Start iNGEN locally or set SITE_URL before checking links")
-const queue=new Set(["/","/login",...Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g),m=>new URL(m[1]).pathname)])
-const documents=new Map(),anchors=[],errors=[],titles=new Set(),descriptions=new Set(),images=new Set()
-for(const page of queue){
- try{
- const response=await fetch(new URL(page,origin),{signal:AbortSignal.timeout(30000)})
- if(!response.ok){errors.push(page+" HTTP "+response.status);continue}
- if(!response.headers.get("content-type")?.includes("text/html"))continue
- const dom=parse(await response.text())
- documents.set(page,dom)
- if(!response.redirected&&!page.includes("?")){
- for(const [value,seen,label] of [[dom.querySelector("title")?.text,titles,"title"],[dom.querySelector('meta[name="description"]')?.getAttribute("content"),descriptions,"description"],[dom.querySelector('meta[property="og:image"]')?.getAttribute("content"),images,"OG image"]]){
- if(!value||seen.has(value))errors.push(page+" missing or duplicate "+label)
- seen.add(value)
- }
- }
- for(const link of dom.querySelectorAll("a[href]")){
- const url=new URL(link.getAttribute("href"),response.url)
- if(![origin.origin,"https://www.ingenworkspace.com"].includes(url.origin))continue
- const target=url.pathname+url.search
- queue.add(target)
- if(url.hash)anchors.push([page,target,decodeURIComponent(url.hash.slice(1))])
- }
- }catch(error){errors.push(page+" "+error.message)}
+import { createRequire } from "node:module";
+const { parse } = createRequire(import.meta.url)(
+  "next/dist/compiled/node-html-parser",
+);
+const origin = new URL(process.env.SITE_URL || "http://127.0.0.1:3001");
+const sitemap = await fetch(new URL("/sitemap.xml", origin));
+if (!sitemap.ok)
+  throw Error("Start iNGEN locally or set SITE_URL before checking links");
+const queue = new Set([
+  "/",
+  "/login",
+  ...Array.from(
+    (await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g),
+    (m) => new URL(m[1]).pathname,
+  ),
+]);
+const documents = new Map(),
+  anchors = [],
+  errors = [],
+  titles = new Set(),
+  descriptions = new Set(),
+  images = new Set();
+for (const page of queue) {
+  try {
+    const response = await fetch(new URL(page, origin), {
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok) {
+      errors.push(page + " HTTP " + response.status);
+      continue;
+    }
+    if (!response.headers.get("content-type")?.includes("text/html")) continue;
+    const dom = parse(await response.text());
+    documents.set(page, dom);
+    if (!response.redirected && !page.includes("?")) {
+      for (const [value, seen, label] of [
+        [dom.querySelector("title")?.text, titles, "title"],
+        [
+          dom
+            .querySelector('meta[name="description"]')
+            ?.getAttribute("content"),
+          descriptions,
+          "description",
+        ],
+        [
+          dom
+            .querySelector('meta[property="og:image"]')
+            ?.getAttribute("content"),
+          images,
+          "OG image",
+        ],
+      ]) {
+        if (!value || seen.has(value))
+          errors.push(page + " missing or duplicate " + label);
+        seen.add(value);
+      }
+    }
+    for (const link of dom.querySelectorAll("a[href]")) {
+      const url = new URL(link.getAttribute("href"), response.url);
+      if (
+        ![origin.origin, "https://www.ingenworkspace.com"].includes(url.origin)
+      )
+        continue;
+      const target = url.pathname + url.search;
+      queue.add(target);
+      if (url.hash)
+        anchors.push([page, target, decodeURIComponent(url.hash.slice(1))]);
+    }
+  } catch (error) {
+    errors.push(page + " " + error.message);
+  }
 }
-for(const [from,path,id] of anchors){
- if(!documents.get(path)?.getElementById(id))errors.push(from+" → "+path+"#"+id)
+for (const [from, path, id] of anchors) {
+  if (!documents.get(path)?.getElementById(id))
+    errors.push(from + " → " + path + "#" + id);
 }
-for(const src of images){
- if(!src)continue
- const url=new URL(src,origin)
- const res=await fetch(new URL(url.pathname+url.search,origin))
- if(!res.ok||!res.headers.get("content-type")?.startsWith("image/"))errors.push(src+" invalid OG image")
- await res.arrayBuffer()
+for (const src of images) {
+  if (!src) continue;
+  const url = new URL(src, origin);
+  const res = await fetch(new URL(url.pathname + url.search, origin));
+  if (!res.ok || !res.headers.get("content-type")?.startsWith("image/"))
+    errors.push(src + " invalid OG image");
+  await res.arrayBuffer();
 }
-console.log(queue.size+" URLs, "+anchors.length+" fragments, "+images.size+" share images")
-if(errors.length){console.error(errors);process.exitCode=1}
-else console.log("All internal links and metadata passed.")
+console.log(
+  queue.size +
+    " URLs, " +
+    anchors.length +
+    " fragments, " +
+    images.size +
+    " share images",
+);
+if (errors.length) {
+  console.error(errors);
+  process.exitCode = 1;
+} else console.log("All internal links and metadata passed.");

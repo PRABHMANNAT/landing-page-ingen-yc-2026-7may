@@ -15,11 +15,26 @@ type Page = {
 const BASE = "https://ingen-hrandstudent.vercel.app";
 
 const PAGES: Page[] = [
-  { key: "sherlock",   label: "Sherlock",   path: "/analyse-profile", accent: "#753f2b" },
-  { key: "aristotle",  label: "Aristotle",  path: "/job-brief",       accent: "#F5A623" },
-  { key: "chat",       label: "Chat",       path: "/chat",            accent: "#2E7DAF" },
-  { key: "interviews", label: "Interviews", path: "/interviews",      accent: "#0E8F6E" },
-  { key: "settings",   label: "Settings",   path: "/settings",        accent: "#C24A4A" },
+  {
+    key: "sherlock",
+    label: "Sherlock",
+    path: "/analyse-profile",
+    accent: "#753f2b",
+  },
+  {
+    key: "aristotle",
+    label: "Aristotle",
+    path: "/job-brief",
+    accent: "#F5A623",
+  },
+  { key: "chat", label: "Chat", path: "/chat", accent: "#2E7DAF" },
+  {
+    key: "interviews",
+    label: "Interviews",
+    path: "/interviews",
+    accent: "#0E8F6E",
+  },
+  { key: "settings", label: "Settings", path: "/settings", accent: "#C24A4A" },
 ];
 
 const STUDENT_PAGE: Page = {
@@ -94,7 +109,8 @@ function ScaledIframe({
       >
         <iframe
           key={iframeKey}
-          src={url} loading="lazy"
+          src={url}
+          loading="lazy"
           title={`${label} live preview`}
           onLoad={onLoad}
           referrerPolicy="no-referrer-when-downgrade"
@@ -104,9 +120,7 @@ function ScaledIframe({
         />
       </div>
       {!loaded && (
-        <div
-          className="absolute inset-0 flex items-center justify-center text-[12px] font-mono uppercase tracking-[0.18em] text-ink/40 z-20 bg-[#FBFAF8]/85 backdrop-blur-sm pointer-events-none"
-        >
+        <div className="absolute inset-0 flex items-center justify-center text-[12px] font-mono uppercase tracking-[0.18em] text-ink/40 z-20 bg-[#FBFAF8]/85 backdrop-blur-sm pointer-events-none">
           <span className="inline-flex items-center gap-2">
             <span
               className="inline-block w-2 h-2 rounded-full animate-pulse"
@@ -132,7 +146,7 @@ export default function LiveDemo() {
       isStudent
         ? STUDENT_PAGE
         : (PAGES.find((p) => p.key === activeKey) ?? PAGES[0]),
-    [activeKey, isStudent]
+    [activeKey, isStudent],
   );
 
   const liveUrl = `${BASE}${active.path}`;
@@ -163,9 +177,7 @@ export default function LiveDemo() {
             </div>
           )}
           <h1 className="font-display text-[40px] lg:text-[56px] leading-[1.02] tracking-[-0.02em] text-ink mb-4">
-            {isStudent
-              ? "Step into the FORGE workspace."
-              : "Live preview."}
+            {isStudent ? "Step into the FORGE workspace." : "Live preview."}
           </h1>
           <p className="text-[17px] leading-[1.5] text-ink/70 max-w-[52ch] mx-auto">
             {isStudent

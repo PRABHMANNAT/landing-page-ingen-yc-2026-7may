@@ -1,13 +1,13 @@
-import EditorialCover from "@/components/EditorialCover"
-import {share} from "@/data/meta"
+import EditorialCover from "@/components/EditorialCover";
+import { share } from "@/data/meta";
 
 import type { Metadata } from "next";
-
 
 import { CookieSettingsButton } from "@/components/PrivacyChoices";
 
 export const metadata: Metadata = {
-  openGraph:share("Cookie Policy — iNGEN"),title:"Cookie Policy — iNGEN",
+  openGraph: share("Cookie Policy — iNGEN"),
+  title: "Cookie Policy — iNGEN",
   description:
     "How iNGEN uses cookies and similar technologies across its website and product.",
 };
@@ -76,9 +76,10 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "1. What cookies are",
     body: (
       <p>
-        Cookies are small text files stored on your device when you visit a website.
-        Similar technologies include local storage, session storage, pixels, and SDKs in
-        mobile apps. In this policy, &ldquo;cookies&rdquo; covers all of these.
+        Cookies are small text files stored on your device when you visit a
+        website. Similar technologies include local storage, session storage,
+        pixels, and SDKs in mobile apps. In this policy, &ldquo;cookies&rdquo;
+        covers all of these.
       </p>
     ),
   },
@@ -86,11 +87,11 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "2. Who sets them",
     body: (
       <p>
-        <span className="font-medium text-brand-ink">First-party cookies</span> are set
-        by iNGEN ({ENTITY_NAME}).{" "}
-        <span className="font-medium text-brand-ink">Third-party cookies</span> are set
-        by partners we use for analytics, payments, support chat, or campaign
-        measurement. Our subprocessor list is in the{" "}
+        <span className="font-medium text-brand-ink">First-party cookies</span>{" "}
+        are set by iNGEN ({ENTITY_NAME}).{" "}
+        <span className="font-medium text-brand-ink">Third-party cookies</span>{" "}
+        are set by partners we use for analytics, payments, support chat, or
+        campaign measurement. Our subprocessor list is in the{" "}
         <OrangeLink href="/trust">Trust Center</OrangeLink>.
       </p>
     ),
@@ -99,15 +100,28 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "3. Public website and product storage",
     body: (
       <>
-        <p>The public site uses browser local storage to save your cookie choice (<code>ingen.cookie-preferences</code>). Website analytics are currently off. Embedded booking tools may use their own storage.</p>
-        <p>The product may use the following categories of cookies and similar technologies:</p>
+        <p>
+          The public site uses browser local storage to save your cookie choice
+          (<code>ingen.cookie-preferences</code>). Website analytics are
+          currently off. Embedded booking tools may use their own storage.
+        </p>
+        <p>
+          The product may use the following categories of cookies and similar
+          technologies:
+        </p>
         <div className="mt-2 overflow-x-auto rounded-lg border border-black/5">
           <table className="w-full text-[13px]">
             <thead className="bg-brand-bg/60 text-left">
               <tr>
-                <th className="px-3 py-2 font-medium text-brand-ink">Category</th>
-                <th className="px-3 py-2 font-medium text-brand-ink">Purpose</th>
-                <th className="px-3 py-2 font-medium text-brand-ink">Optional?</th>
+                <th className="px-3 py-2 font-medium text-brand-ink">
+                  Category
+                </th>
+                <th className="px-3 py-2 font-medium text-brand-ink">
+                  Purpose
+                </th>
+                <th className="px-3 py-2 font-medium text-brand-ink">
+                  Optional?
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -139,14 +153,14 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <>
         <p>
           You can change your website analytics preference at any time in{" "}
-          <a href="#preferences">Cookie settings</a>.
-          You can also clear this site&apos;s browser data to reset your preference.
+          <a href="#preferences">Cookie settings</a>. You can also clear this
+          site&apos;s browser data to reset your preference.
         </p>
         <p>
-          Most browsers also let you block or delete cookies (Chrome, Safari, Firefox,
-          Edge). Blocking strictly necessary cookies will break parts of the site —
-          you&apos;ll be signed out and your role toggle, theme, and tour state will
-          reset.
+          Most browsers also let you block or delete cookies (Chrome, Safari,
+          Firefox, Edge). Blocking strictly necessary cookies will break parts
+          of the site — you&apos;ll be signed out and your role toggle, theme,
+          and tour state will reset.
         </p>
       </>
     ),
@@ -155,9 +169,10 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "5. Do Not Track",
     body: (
       <p>
-        Browsers send a &ldquo;Do Not Track&rdquo; signal that isn&apos;t consistently
-        defined across the industry. We honour explicit cookie choices made in our
-        banner, and the Global Privacy Control (GPC) where supported.
+        Browsers send a &ldquo;Do Not Track&rdquo; signal that isn&apos;t
+        consistently defined across the industry. We honour explicit cookie
+        choices made in our banner, and the Global Privacy Control (GPC) where
+        supported.
       </p>
     ),
   },
@@ -165,10 +180,11 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "6. Retention",
     body: (
       <p>
-        Your cookie preference remains in local storage until you clear the site data.
-        Session cookies disappear when you close your browser. Persistent cookies last
-        from a few minutes (CSRF tokens) up to 13 months (campaign attribution). We
-        review retention periods regularly to keep them as short as practical.
+        Your cookie preference remains in local storage until you clear the site
+        data. Session cookies disappear when you close your browser. Persistent
+        cookies last from a few minutes (CSRF tokens) up to 13 months (campaign
+        attribution). We review retention periods regularly to keep them as
+        short as practical.
       </p>
     ),
   },
@@ -186,8 +202,10 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Questions about cookies? Email{" "}
-        <OrangeLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</OrangeLink>. For
-        broader privacy questions, see our{" "}
+        <OrangeLink href={`mailto:${CONTACT_EMAIL}`}>
+          {CONTACT_EMAIL}
+        </OrangeLink>
+        . For broader privacy questions, see our{" "}
         <OrangeLink href="/privacy">Privacy Policy</OrangeLink>.
       </p>
     ),
@@ -196,9 +214,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function CookiesPage() {
   return (
-    <main className="legal"><EditorialCover photo="privacy"/>
-
-
+    <main className="legal">
+      <EditorialCover photo="privacy" />
 
       <section className="px-4 pt-10 pb-4">
         <div className="mx-auto max-w-2xl text-center">
@@ -215,15 +232,22 @@ export default function CookiesPage() {
       <section className="px-4 pb-16">
         <div className="mx-auto max-w-3xl rounded-2xl border border-black/5 bg-white px-5 py-7 md:px-8 md:py-10 shadow-sm">
           <p className="text-[16px] leading-8 text-brand-ink/80">
-            This page explains the cookies and similar technologies iNGEN uses on our
-            website and in the product, why we use them, and how you can control them.
+            This page explains the cookies and similar technologies iNGEN uses
+            on our website and in the product, why we use them, and how you can
+            control them.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-forge-line bg-brand-bg p-4 sm:p-5">
             <div>
-              <p className="font-semibold text-brand-ink">Your cookie preferences</p>
-              <p className="mt-1 text-sm text-brand-muted">Review or change the choice saved on this browser.</p>
+              <p className="font-semibold text-brand-ink">
+                Your cookie preferences
+              </p>
+              <p className="mt-1 text-sm text-brand-muted">
+                Review or change the choice saved on this browser.
+              </p>
             </div>
-            <div id="preferences"><CookieSettingsButton/></div>
+            <div id="preferences">
+              <CookieSettingsButton />
+            </div>
           </div>
 
           <div className="mt-8 space-y-10">
@@ -240,7 +264,6 @@ export default function CookiesPage() {
           </div>
         </div>
       </section>
-
     </main>
   );
 }

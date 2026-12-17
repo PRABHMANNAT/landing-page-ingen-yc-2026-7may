@@ -27,7 +27,10 @@ export default function AgentsAddOn() {
 function PromoPanel() {
   return (
     <div className="relative promo p-10 md:p-14 min-h-[440px] overflow-hidden">
-      <div className="absolute inset-0 opacity-30  bg-[length:18px_18px]" aria-hidden />
+      <div
+        className="absolute inset-0 opacity-30  bg-[length:18px_18px]"
+        aria-hidden
+      />
       <div className="absolute inset-0 diag-pattern opacity-25" aria-hidden />
 
       <span className="relative z-10 inline-block label-mono bg-white/15 text-white px-2.5 py-1 rounded-md">
@@ -35,8 +38,8 @@ function PromoPanel() {
       </span>
 
       <p className="relative z-10 mt-3 text-white/75 text-[14px] max-w-sm">
-        Drop autonomous Sherlock agents into any role. They prove, score, and hand off
-        directly to your team.
+        Drop autonomous Sherlock agents into any role. They prove, score, and
+        hand off directly to your team.
       </p>
 
       <div className="relative z-10 mt-6 h-[280px] md:h-[300px]">
@@ -103,9 +106,13 @@ function FloatingCard({
             accent ? "bg-brand-purple" : "bg-brand-lavender"
           }`}
         />
-        <span className="text-[12px] font-semibold text-brand-ink truncate">{title}</span>
+        <span className="text-[12px] font-semibold text-brand-ink truncate">
+          {title}
+        </span>
       </div>
-      <p className="mt-1 text-[11px] text-brand-muted leading-snug">{subtitle}</p>
+      <p className="mt-1 text-[11px] text-brand-muted leading-snug">
+        {subtitle}
+      </p>
     </motion.div>
   );
 }
@@ -122,8 +129,9 @@ function DetailPanel() {
       </h2>
 
       <p className="mt-3 text-[16px] text-brand-muted max-w-md">
-        Stack autonomous agents on top of any seat. Each agent runs proof workflows in
-        parallel — so your team only sees candidates that are already cleared.
+        Stack autonomous agents on top of any seat. Each agent runs proof
+        workflows in parallel — so your team only sees candidates that are
+        already cleared.
       </p>
 
       <div className="mt-6 flex items-baseline gap-2">

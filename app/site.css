@@ -1,110 +1,488 @@
-.hero{align-items:center;min-height:calc(100svh - 80px);padding-block:clamp(60px,8vh,110px) clamp(92px,12vh,162px)}
-.intro{grid-column:span 6}
-.hero .demo{grid-column:7/-1}
-.access-label{margin-bottom:34px;letter-spacing:.1em}
-.access-label>span{height:8px;width:8px;background:var(--signal);border-radius:50%}
-.intro h1{font-size:clamp(78px,8.3vw,122px);line-height:.97;font-weight:560;letter-spacing:-.053em}
-.mask,.mask>span{display:block;width:fit-content}
-.mask em{position:relative;letter-spacing:-.065em;font-weight:440}
-.mask svg{position:absolute;bottom:.02em;left:-.01em;width:105%;height:.15em;fill:none;stroke:var(--signal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.intro p,.lead{font-size:clamp(20px,1.55vw,24px);line-height:1.5;max-width:37ch;letter-spacing:-.012em;margin-top:28px}
-.intro .ctas{margin-top:36px}
-.three,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:60px}
-.pair{grid-template-columns:repeat(2,1fr)}
-.problems article{border-top:1px solid var(--ink);padding:24px 22px 0 0}
-.problems h3{margin-top:32px}
-.problems p{max-width:33ch}
-.more,.pair a{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:28px;font-weight:600}
-.more svg,.pair svg{width:18px}
-.band,.frame,.file{background:var(--paper-2)}
-.band h2{font-size:clamp(60px,9vw,138px)}
-.ledger{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--rule)}
-.ledger>*{border-bottom:1px solid var(--rule);padding-block:20px}
-.ledger dt{font:12px/2 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding-right:24px}
-.ledger dd{color:var(--ink-2)}
-.ledger a{text-decoration:underline}
-.closing{background:var(--ink);color:var(--paper)}
-.closing h2{font-size:clamp(56px,8vw,124px)}
-.closing .btn:focus-visible{outline-color:var(--paper)}
-.comparison{border:1px solid var(--rule);border-radius:6px;margin-top:60px}
-.comparehead,.side>div,.layers,.sources{border-bottom:1px solid var(--rule)}
-.comparehead{display:flex;justify-content:space-between;padding:20px 32px;gap:10px}
-.comparehead .label{margin:0}
-.layers{position:relative;display:grid}
-.side{grid-area:1/1;display:grid;grid-template-rows:auto repeat(4,minmax(84px,1fr));padding:40px 5%;background:var(--paper)}
-.resume{clip-path:inset(0 calc(100% - var(--divide)) 0 0);color:var(--ink-2)}
-.proof{clip-path:inset(0 0 0 var(--divide));background:var(--paper-2);text-align:right}
-.side h3{margin-bottom:24px}
-.side>div{display:flex;flex-direction:column;justify-content:center;font-size:clamp(19px,1.8vw,28px);letter-spacing:-.02em;line-height:1.25}
-.side a{font:12px/1.8 var(--mono);color:var(--ok);width:fit-content;align-self:flex-end;text-decoration:underline}
-.layers{touch-action:pan-y;cursor:ew-resize}.layers input{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.layers:focus-within{outline:2px solid;outline-offset:2px}
-.proof a{position:relative;z-index:2}
-.divider{position:absolute;left:var(--divide);height:100%;width:1px;background:var(--ink);pointer-events:none}
-.divider svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--paper);background:var(--ink);padding:12px;width:48px;height:48px;border-radius:50%}
-.sources{padding:16px 28px;border:none}
-summary{cursor:pointer;font-weight:550}
-.sources p:target{outline:1px solid var(--ink);outline-offset:3px}
-.pin ol{margin-top:40px;position:relative}
-.pin li{display:flex;gap:24px;border-left:1px solid var(--rule);padding:14px 0 14px 24px}
-.pin li h3{font-size:24px}
-.pin li p{margin-top:6px;line-height:1.4}
-.frames{align-self:center;display:grid;gap:16px}
-.frame>div{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-.frame h3{margin-bottom:44px}
-.verified{color:var(--ok)}
-.plan{display:flex;flex-direction:column;align-items:stretch}
-.plan.popular{border-color:var(--ink);box-shadow:inset 0 3px var(--ink)}
-.plan h3,.amount{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.plan h3{justify-content:space-between}
-.amount{margin-top:32px;font-size:15px}
-.amount strong{font-size:56px;line-height:1;font-weight:550;letter-spacing:-.04em}
-.plan ul{margin-top:28px;flex:1;border-top:1px solid var(--rule);padding-top:12px}
-.plan li{padding-block:6px}
-.plan p{font-size:15px}
-.plan .btn{margin-top:28px}
-.questions{border-top:1px solid var(--rule)}
-.question{border-bottom:1px solid var(--rule)}
-.question button{padding:24px 0;display:flex;align-items:center;text-align:left;justify-content:space-between;font:550 22px/1.25 var(--sans);letter-spacing:-.015em;gap:24px;width:100%}
-.question svg{flex:none}
-.answer p{margin:0 32px 24px 0}
+.hero {
+  align-items: center;
+  min-height: calc(100svh - 80px);
+  padding-block: clamp(60px, 8vh, 110px) clamp(92px, 12vh, 162px);
+}
+.intro {
+  grid-column: span 6;
+}
+.hero .demo {
+  grid-column: 7/-1;
+}
+.access-label {
+  margin-bottom: 34px;
+  letter-spacing: 0.1em;
+}
+.access-label > span {
+  height: 8px;
+  width: 8px;
+  background: var(--signal);
+  border-radius: 50%;
+}
+.intro h1 {
+  font-size: clamp(78px, 8.3vw, 122px);
+  line-height: 0.97;
+  font-weight: 560;
+  letter-spacing: -0.053em;
+}
+.mask,
+.mask > span {
+  display: block;
+  width: fit-content;
+}
+.mask em {
+  position: relative;
+  letter-spacing: -0.065em;
+  font-weight: 440;
+}
+.mask svg {
+  position: absolute;
+  bottom: 0.02em;
+  left: -0.01em;
+  width: 105%;
+  height: 0.15em;
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.intro p,
+.lead {
+  font-size: clamp(20px, 1.55vw, 24px);
+  line-height: 1.5;
+  max-width: 37ch;
+  letter-spacing: -0.012em;
+  margin-top: 28px;
+}
+.intro .ctas {
+  margin-top: 36px;
+}
+.three,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+.pair {
+  grid-template-columns: repeat(2, 1fr);
+}
+.problems article {
+  border-top: 1px solid var(--ink);
+  padding: 24px 22px 0 0;
+}
+.problems h3 {
+  margin-top: 32px;
+}
+.problems p {
+  max-width: 33ch;
+}
+.more,
+.pair a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 28px;
+  font-weight: 600;
+}
+.more svg,
+.pair svg {
+  width: 18px;
+}
+.band,
+.frame,
+.file {
+  background: var(--paper-2);
+}
+.band h2 {
+  font-size: clamp(60px, 9vw, 138px);
+}
+.ledger {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  border-top: 1px solid var(--rule);
+}
+.ledger > * {
+  border-bottom: 1px solid var(--rule);
+  padding-block: 20px;
+}
+.ledger dt {
+  font: 12px/2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-right: 24px;
+}
+.ledger dd {
+  color: var(--ink-2);
+}
+.ledger a {
+  text-decoration: underline;
+}
+.closing {
+  background: var(--ink);
+  color: var(--paper);
+}
+.closing h2 {
+  font-size: clamp(56px, 8vw, 124px);
+}
+.closing .btn:focus-visible {
+  outline-color: var(--paper);
+}
+.comparison {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  margin-top: 60px;
+}
+.comparehead,
+.side > div,
+.layers,
+.sources {
+  border-bottom: 1px solid var(--rule);
+}
+.comparehead {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 32px;
+  gap: 10px;
+}
+.comparehead .label {
+  margin: 0;
+}
+.layers {
+  position: relative;
+  display: grid;
+}
+.side {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-rows: auto repeat(4, minmax(84px, 1fr));
+  padding: 40px 5%;
+  background: var(--paper);
+}
+.resume {
+  clip-path: inset(0 calc(100% - var(--divide)) 0 0);
+  color: var(--ink-2);
+}
+.proof {
+  clip-path: inset(0 0 0 var(--divide));
+  background: var(--paper-2);
+  text-align: right;
+}
+.side h3 {
+  margin-bottom: 24px;
+}
+.side > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: clamp(19px, 1.8vw, 28px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.side a {
+  font: 12px/1.8 var(--mono);
+  color: var(--ok);
+  width: fit-content;
+  align-self: flex-end;
+  text-decoration: underline;
+}
+.layers {
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.layers input {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.layers:focus-within {
+  outline: 2px solid;
+  outline-offset: 2px;
+}
+.proof a {
+  position: relative;
+  z-index: 2;
+}
+.divider {
+  position: absolute;
+  left: var(--divide);
+  height: 100%;
+  width: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.divider svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--paper);
+  background: var(--ink);
+  padding: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.sources {
+  padding: 16px 28px;
+  border: none;
+}
+summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.sources p:target {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+.pin ol {
+  margin-top: 40px;
+  position: relative;
+}
+.pin li {
+  display: flex;
+  gap: 24px;
+  border-left: 1px solid var(--rule);
+  padding: 14px 0 14px 24px;
+}
+.pin li h3 {
+  font-size: 24px;
+}
+.pin li p {
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.frames {
+  align-self: center;
+  display: grid;
+  gap: 16px;
+}
+.frame > div {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.frame h3 {
+  margin-bottom: 44px;
+}
+.verified {
+  color: var(--ok);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.plan.popular {
+  border-color: var(--ink);
+  box-shadow: inset 0 3px var(--ink);
+}
+.plan h3,
+.amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.plan h3 {
+  justify-content: space-between;
+}
+.amount {
+  margin-top: 32px;
+  font-size: 15px;
+}
+.amount strong {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.plan ul {
+  margin-top: 28px;
+  flex: 1;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.plan li {
+  padding-block: 6px;
+}
+.plan p {
+  font-size: 15px;
+}
+.plan .btn {
+  margin-top: 28px;
+}
+.questions {
+  border-top: 1px solid var(--rule);
+}
+.question {
+  border-bottom: 1px solid var(--rule);
+}
+.question button {
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  font: 550 22px/1.25 var(--sans);
+  letter-spacing: -0.015em;
+  gap: 24px;
+  width: 100%;
+}
+.question svg {
+  flex: none;
+}
+.answer p {
+  margin: 0 32px 24px 0;
+}
 
-@media(max-width:1100px){.plan{padding:22px}.bar nav{gap:18px;margin-left:0}.intro .btn{padding-inline:15px}}
-@media(max-width:900px){
-.hero{padding-block:64px 80px;gap:54px}
-.intro,.hero .demo{grid-column:1/-1}
-.intro{width:min(660px,100%);margin:auto}
-.intro h1{font-size:clamp(64px,14vw,108px)}
-.three{grid-template-columns:1fr;gap:32px;margin-top:40px}
-.problems p{max-width:60ch}
-.problems h3{margin-top:14px}
-.plan{padding:28px}
-.side{padding:28px 4%}
-.side>div{max-width:44%}
-.proof>div{align-items:flex-end;justify-self:end;width:44%}
-.side a{font-size:11px}
-.divider svg{width:36px;height:36px;padding:8px}
+@media (max-width: 1100px) {
+  .plan {
+    padding: 22px;
+  }
+  .bar nav {
+    gap: 18px;
+    margin-left: 0;
+  }
+  .intro .btn {
+    padding-inline: 15px;
+  }
 }
-@media(max-width:620px){
- .wrap,.bar.wrap{width:calc(100% - 36px)}
- .hero{padding-top:48px;gap:42px}
- .access-label{margin-bottom:24px}
- .intro p{font-size:19px;margin-top:22px}
- .intro .ctas{gap:8px;margin-top:26px}
- .intro .btn{padding:12px 10px;gap:6px;font-size:15px}
- .pair{grid-template-columns:1fr}
- .ledger dt{padding-right:12px;font-size:11px}
- .comparehead{flex-direction:column;padding:16px}
- .comparison{margin-top:32px}
- .side>div{font-size:16px;padding:8px 0}
- .side h3{font-size:21px}
- .sources{padding:14px;font-size:15px}
- .pin li{gap:12px;padding-left:16px}
- .question button{font-size:20px}
+@media (max-width: 900px) {
+  .hero {
+    padding-block: 64px 80px;
+    gap: 54px;
+  }
+  .intro,
+  .hero .demo {
+    grid-column: 1/-1;
+  }
+  .intro {
+    width: min(660px, 100%);
+    margin: auto;
+  }
+  .intro h1 {
+    font-size: clamp(64px, 14vw, 108px);
+  }
+  .three {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .problems p {
+    max-width: 60ch;
+  }
+  .problems h3 {
+    margin-top: 14px;
+  }
+  .plan {
+    padding: 28px;
+  }
+  .side {
+    padding: 28px 4%;
+  }
+  .side > div {
+    max-width: 44%;
+  }
+  .proof > div {
+    align-items: flex-end;
+    justify-self: end;
+    width: 44%;
+  }
+  .side a {
+    font-size: 11px;
+  }
+  .divider svg {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+  }
 }
-@media(prefers-reduced-motion:reduce),(scripting:none){
- .divider,.layers input{display:none}
- .layers{grid-template-columns:1fr 1fr}
- .side{grid-area:auto;clip-path:none;padding:16px}
- .side>div{width:100%;max-width:none}
+@media (max-width: 620px) {
+  .wrap,
+  .bar.wrap {
+    width: calc(100% - 36px);
+  }
+  .hero {
+    padding-top: 48px;
+    gap: 42px;
+  }
+  .access-label {
+    margin-bottom: 24px;
+  }
+  .intro p {
+    font-size: 19px;
+    margin-top: 22px;
+  }
+  .intro .ctas {
+    gap: 8px;
+    margin-top: 26px;
+  }
+  .intro .btn {
+    padding: 12px 10px;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .ledger dt {
+    padding-right: 12px;
+    font-size: 11px;
+  }
+  .comparehead {
+    flex-direction: column;
+    padding: 16px;
+  }
+  .comparison {
+    margin-top: 32px;
+  }
+  .side > div {
+    font-size: 16px;
+    padding: 8px 0;
+  }
+  .side h3 {
+    font-size: 21px;
+  }
+  .sources {
+    padding: 14px;
+    font-size: 15px;
+  }
+  .pin li {
+    gap: 12px;
+    padding-left: 16px;
+  }
+  .question button {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .divider,
+  .layers input {
+    display: none;
+  }
+  .layers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .side {
+    grid-area: auto;
+    clip-path: none;
+    padding: 16px;
+  }
+  .side > div {
+    width: 100%;
+    max-width: none;
+  }
 }

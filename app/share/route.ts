@@ -1,1 +1,1 @@
-export {GET} from "./image"
+export { GET } from "./image";

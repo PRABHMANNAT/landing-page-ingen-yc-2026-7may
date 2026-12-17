@@ -12,7 +12,10 @@ const GROUPS: Group[] = [
   {
     title: "Workspace",
     rows: [
-      { label: "Active roles", cells: ["1", "5 / seat", "Unlimited", "Unlimited"] },
+      {
+        label: "Active roles",
+        cells: ["1", "5 / seat", "Unlimited", "Unlimited"],
+      },
       { label: "Seats included", cells: ["1", "1", "Up to 25", "Custom"] },
       { label: "Shared collections", cells: [false, true, true, true] },
       { label: "Workspace branding", cells: [false, false, true, true] },
@@ -34,7 +37,10 @@ const GROUPS: Group[] = [
   {
     title: "Proof data (Sherlock)",
     rows: [
-      { label: "GitHub depth", cells: ["Basic", "Standard", "Deep", "Deep + custom"] },
+      {
+        label: "GitHub depth",
+        cells: ["Basic", "Standard", "Deep", "Deep + custom"],
+      },
       {
         label: "University + club agents",
         tooltip: "Verifies affiliations and leadership history.",
@@ -48,27 +54,30 @@ const GROUPS: Group[] = [
     title: "ATS, CRM & exports",
     rows: [
       { label: "CSV export", cells: [true, true, true, true] },
-      { label: "ATS connections", cells: ["—","—","—","Discuss"] },
-      { label: "Custom CRM", cells: ["—","—","—","Discuss"] },
-      { label: "API access", cells: ["—","—","—","Discuss"] },
+      { label: "ATS connections", cells: ["—", "—", "—", "Discuss"] },
+      { label: "Custom CRM", cells: ["—", "—", "—", "Discuss"] },
+      { label: "API access", cells: ["—", "—", "—", "Discuss"] },
     ],
   },
   {
     title: "Outreach",
     rows: [
-      { label: "Email sequencing", cells: [false, "100 / month", "Unlimited", "Unlimited"] },
+      {
+        label: "Email sequencing",
+        cells: [false, "100 / month", "Unlimited", "Unlimited"],
+      },
       { label: "Reply detection", cells: [false, true, true, true] },
-      { label: "Outreach channels", cells: ["—","—","—","Discuss"] },
+      { label: "Outreach channels", cells: ["—", "—", "—", "Discuss"] },
       { label: "AI-drafted follow-ups", cells: [false, false, true, true] },
     ],
   },
   {
     title: "Security & reporting",
     rows: [
-      { label: "Security review", cells: ["—","—","—","Discuss"] },
-      { label: "SSO", cells: ["—","—","—","Discuss"] },
-      { label: "Provisioning", cells: ["—","—","—","Discuss"] },
-      { label: "Audit log", cells: ["—","—","—","Discuss"] },
+      { label: "Security review", cells: ["—", "—", "—", "Discuss"] },
+      { label: "SSO", cells: ["—", "—", "—", "Discuss"] },
+      { label: "Provisioning", cells: ["—", "—", "—", "Discuss"] },
+      { label: "Audit log", cells: ["—", "—", "—", "Discuss"] },
     ],
   },
   {
@@ -76,8 +85,8 @@ const GROUPS: Group[] = [
     rows: [
       { label: "Community + docs", cells: [true, true, true, true] },
       { label: "Email support", cells: [false, true, true, true] },
-      { label: "Slack channel", cells: ["—","—","—","Discuss"] },
-      { label: "Account support", cells: ["—","—","—","Discuss"] },
+      { label: "Slack channel", cells: ["—", "—", "—", "Discuss"] },
+      { label: "Account support", cells: ["—", "—", "—", "Discuss"] },
     ],
   },
 ];
@@ -94,8 +103,8 @@ export default function CompareTable() {
             </h2>
           </div>
           <p className="text-[15px] text-brand-muted max-w-md">
-            Every plan ships with proof-first defaults. Upgrade only when you need
-            deeper signals or org-wide controls.
+            Every plan ships with proof-first defaults. Upgrade only when you
+            need deeper signals or org-wide controls.
           </p>
         </div>
 
@@ -107,17 +116,29 @@ export default function CompareTable() {
                   <span className="label-mono text-brand-mute">Feature</span>
                 </th>
                 {PLAN_NAMES.map((p, i) => (
-                  <th key={p} className={`p-5 text-left ${i === 2 ? "bg-brand-tint/40" : ""}`}>
+                  <th
+                    key={p}
+                    className={`p-5 text-left ${i === 2 ? "bg-brand-tint/40" : ""}`}
+                  >
                     <div className="flex flex-col gap-3">
                       <div className="flex items-center gap-2">
-                        <span className="font-display text-[20px] text-brand-ink">{p}</span>
+                        <span className="font-display text-[20px] text-brand-ink">
+                          {p}
+                        </span>
                         {i === 2 && (
                           <span className="label-mono bg-brand-purple text-white px-2 py-0.5 rounded">
                             Popular
                           </span>
                         )}
                       </div>
-                      <a href={i === 3 ? "mailto:contact@ingenworkspace.com?subject=iNGEN%20Business%20plan" : "/signup"} className="btn-dark !py-2 !text-[11px] w-fit">
+                      <a
+                        href={
+                          i === 3
+                            ? "mailto:contact@ingenworkspace.com?subject=iNGEN%20Business%20plan"
+                            : "/signup"
+                        }
+                        className="btn-dark !py-2 !text-[11px] w-fit"
+                      >
                         {i === 3 ? "Contact us" : "Join early access"}
                       </a>
                     </div>

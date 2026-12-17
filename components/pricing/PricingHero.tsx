@@ -13,8 +13,6 @@ export default function PricingHero({
 }) {
   return (
     <section className="relative mx-auto max-w-[1320px] px-5 pt-8 pb-9 sm:px-8 sm:pt-12">
-
-
       <div className="relative isolate overflow-hidden rounded-[28px] border border-[#eadbcf] bg-[#f8eee4] px-5 py-12 text-center sm:px-10 sm:py-16 [background-image:radial-gradient(ellipse_at_top,#ffe0c7,transparent_60%),linear-gradient(120deg,#fcf9f4,#f4e8df)]">
         <motion.span
           initial={false}
@@ -40,7 +38,8 @@ export default function PricingHero({
           transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
           className="mt-5 text-[17px] md:text-[18px] text-brand-muted max-w-2xl mx-auto"
         >
-          Compare plans for your first role or a growing hiring team. Choose monthly or yearly billing to see the price per seat.
+          Compare plans for your first role or a growing hiring team. Choose
+          monthly or yearly billing to see the price per seat.
         </motion.p>
 
         <div className="mt-10 flex justify-center">
@@ -80,27 +79,27 @@ function BillingToggle({
               <motion.span
                 aria-hidden
                 layoutId="billing-pill"
-                transition={{duration:.28,ease:[.65,0,.35,1]}}
+                transition={{ duration: 0.28, ease: [0.65, 0, 0.35, 1] }}
                 className="absolute inset-0 rounded-full bg-brand-purple shadow-sm"
               />
             )}
             <span className="relative z-10">
-            {c === "monthly" ? (
-              "Monthly"
-            ) : (
-              <span className="inline-flex items-center gap-2">
-                Yearly
-                <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                    active
-                      ? "bg-white/20 text-white"
-                      : "bg-brand-tint text-brand-purple"
-                  }`}
-                >
-                  15% OFF
+              {c === "monthly" ? (
+                "Monthly"
+              ) : (
+                <span className="inline-flex items-center gap-2">
+                  Yearly
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-brand-tint text-brand-purple"
+                    }`}
+                  >
+                    15% OFF
+                  </span>
                 </span>
-              </span>
-            )}
+              )}
             </span>
           </button>
         );

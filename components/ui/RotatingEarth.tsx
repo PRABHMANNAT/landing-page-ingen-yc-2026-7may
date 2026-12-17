@@ -1,168 +1,125 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
-
-type Point = [number, number, number];
-const radians = Math.PI / 180;
-const size = 620;
-const center = size / 2;
-const radius = 274;
-const tilt = 18 * radians;
-const cosTilt = Math.cos(tilt);
-const sinTilt = Math.sin(tilt);
-
-function unitPoint(latitude: number, longitude: number): Point {
-  const lat = latitude * radians;
-  const lng = longitude * radians;
-  return [Math.cos(lat) * Math.sin(lng), Math.sin(lat), Math.cos(lat) * Math.cos(lng)];
-}
-
-const routes = [
-  [[51.5, 0], [28.6, 77.2]],
-  [[28.6, 77.2], [1.3, 103.8]],
-  [[1.3, 103.8], [-33.9, 151.2]],
-  [[40.7, -74], [51.5, 0]],
-].map(([from, to]) => {
-  const a = unitPoint(from[0], from[1]);
-  const b = unitPoint(to[0], to[1]);
-  return Array.from({ length: 32 }, (_, i) => {
-    const t = i / 31;
-    const [x, y, z] = a.map((value, j) => value * (1 - t) + b[j] * t);
-    const scale = (1 + 0.14 * Math.sin(Math.PI * t)) / Math.hypot(x, y, z);
-    return [x * scale, y * scale, z * scale] as Point;
-  });
-});
-
-export default function RotatingEarth({ tone }: { tone: "dark" | "light" }) {
+import { Pause, Play } from "lucide-react";
+import type { createEarth } from "./earth";
+export default function RotatingEarth({
+  tone,
+  interactive = false,
+}: {
+  tone: "dark" | "light";
+  interactive?: boolean;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<ReturnType<typeof createEarth>>(undefined);
   const [ready, setReady] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const longitude = useRef(0.9);
+  const [paused, pause] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const start = useRef<number | null>(null);
   const student = tone === "light";
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(preference.matches);
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
-
   useEffect(() => {
     const element = canvas.current;
-    const context = element?.getContext("2d");
-    if (!element || !context || reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+    if (!element) return;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => setReduced(media.matches);
+    change();
+    media.addEventListener("change", change);
     const request = new AbortController();
-    const dark = student ? "#241911" : "#0c1116";
-    const light = student ? "#864c22" : "#525e6a";
-    const ink = student ? "#ffcf81" : "#f6e5d2";
-    const ocean = context.createRadialGradient(215, 170, 12, center, center, radius);
-    ocean.addColorStop(0, light);
-    ocean.addColorStop(1, dark);
-    let frame = 0;
-    let last = 0;
-    let visible = false;
-    let started = false;
-    let land: Point[] = [];
-
-    function draw(angle: number) {
-      if (!context) return;
-      const sin = Math.sin(angle);
-      const cos = Math.cos(angle);
-      function project([x, y, z]: Point): Point {
-        const front = z * cos + x * sin;
-        return [
-          center + radius * (x * cos - z * sin),
-          center - radius * (y * cosTilt - front * sinTilt),
-          front * cosTilt + y * sinTilt,
-        ];
-      }
-      context.clearRect(0, 0, size, size);
-      context.beginPath();
-      context.arc(center, center, radius, 0, 2 * Math.PI);
-      context.fillStyle = ocean;
-      context.fill();
-      context.strokeStyle = ink;
-      context.globalAlpha = 0.35;
-      context.stroke();
-
-      context.fillStyle = ink;
-      for (const point of land) {
-        const [x, y, depth] = project(point);
-        if (depth <= 0) continue;
-        context.globalAlpha = 0.32 + depth * 0.68;
-        context.beginPath();
-        context.arc(x, y, 0.8 + depth * 1.1, 0, 2 * Math.PI);
-        context.fill();
-      }
-
-      context.globalAlpha = 0.76;
-      context.lineWidth = 1.5;
-      for (const route of routes) {
-        context.beginPath();
-        let visibleSegment = false;
-        for (const point of route) {
-          const [x, y, depth] = project(point);
-          if (depth < 0) {
-            visibleSegment = false;
-          } else {
-            if (visibleSegment) context.lineTo(x, y);
-            else context.moveTo(x, y);
-            visibleSegment = true;
-          }
-        }
-        context.stroke();
-      }
-      context.globalAlpha = 1;
-    }
-
-    function animate(now: number) {
-      if (now - last >= 32) {
-        longitude.current += Math.min(now - last, 50) * 0.00023;
-        draw(longitude.current);
-        last = now;
-      }
-      frame = requestAnimationFrame(animate);
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !started) { started=true; loadLand(); }
-      cancelAnimationFrame(frame);
-      if (visible && land.length) frame = requestAnimationFrame(animate);
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        Promise.all([
+          import("./earth"),
+          fetch("/editorial/globe-land.json", { signal: request.signal }).then(
+            (r) => r.json(),
+          ),
+        ])
+          .then(([{ createEarth }, coords]) => {
+            if (request.signal.aborted) return;
+            scene.current = createEarth(element, coords, student);
+            scene.current?.draw();
+            setReady(!!scene.current);
+          })
+          .catch(() => {
+            /* Keep the original globe image if canvas or the map is unavailable. */
+          });
+      },
+      { rootMargin: "340px" },
+    );
     observer.observe(element);
-    function loadLand(){
-    fetch("/editorial/globe-land.json", { signal: request.signal })
-      .then(response => {
-        if (!response.ok) throw new Error("Land data unavailable");
-        return response.json() as Promise<[number, number][]>;
-      })
-      .then(points => {
-        if (request.signal.aborted) return;
-        land = points.map(([latitude, lng]) => unitPoint(latitude, lng));
-        draw(longitude.current);
-        setReady(true);
-        if (visible) frame = requestAnimationFrame(animate);
-      })
-      .catch(() => { /* The prerendered globe remains visible if land data fails. */ });
-
-    }
     return () => {
       request.abort();
       observer.disconnect();
+      media.removeEventListener("change", change);
+      scene.current = undefined;
+    };
+  }, [student]);
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el || !ready || reduced || paused) return;
+    let frame = 0;
+    const tick = (now: number) => {
+      scene.current?.tick(now);
+      frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(frame);
+      if (e.isIntersecting) frame = requestAnimationFrame(tick);
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [reducedMotion, student]);
-
-  const showCanvas = ready && !reducedMotion;
+  }, [paused, reduced, ready]);
+  const release = () => {
+    start.current = null;
+    scene.current?.hold(false);
+  };
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-[340px] md:max-w-[440px] lg:max-w-[500px]">
-      <img src={`/editorial/globe-${student ? "student" : "recruiter"}.webp`} alt=""
-        loading="lazy" width={size} height={size} className={showCanvas ? "invisible" : undefined} />
-      <canvas ref={canvas} width={size} height={size} aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 h-full w-full ${showCanvas ? "" : "invisible"}`} />
+    <div className={"earth " + (interactive ? "rotatable" : "")}>
+      <img
+        src={
+          "/editorial/globe-" + (student ? "student" : "recruiter") + ".webp"
+        }
+        width="620"
+        height="620"
+        loading="lazy"
+        alt=""
+        className={ready ? "invisible" : ""}
+      />
+      <canvas
+        width="820"
+        height="820"
+        ref={canvas}
+        className={ready ? "" : "invisible"}
+        aria-hidden="true"
+        onPointerDown={(e) => {
+          if (!interactive) return;
+          start.current = e.clientX;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          scene.current?.hold(true);
+        }}
+        onPointerMove={(e) => {
+          if (start.current === null) return;
+          scene.current?.turn(
+            ((start.current - e.clientX) * 4) / e.currentTarget.clientWidth,
+          );
+          start.current = e.clientX;
+        }}
+        onLostPointerCapture={release}
+        onPointerUp={release}
+        onPointerCancel={release}
+      />
+      {interactive && ready && !reduced && (
+        <button
+          type="button"
+          aria-label={paused ? "Play globe" : "Pause globe"}
+          onClick={() => pause(!paused)}
+        >
+          {paused ? <Play size={16} /> : <Pause size={16} />}
+        </button>
+      )}
     </div>
   );
 }
