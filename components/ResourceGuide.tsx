@@ -19,7 +19,7 @@ export default function ResourceGuide() {
   return (
     <div className="bg-brand-bg text-brand-ink">
 
-      <main className="mx-auto max-w-[1200px] px-6 py-12 md:py-16">
+      <main className="guide mx-auto max-w-[1200px] px-6 py-12 md:py-16">
         <header className="mb-12 max-w-3xl">
           <p className="label-mono text-brand-muted">Resources &amp; documentation</p>
           <h1 className="font-display mt-4 text-4xl md:text-5xl">A practical guide to iNGEN.</h1>
@@ -83,9 +83,9 @@ export default function ResourceGuide() {
             <section id="examples" className={sectionClass}>
               <h2>Templates and examples</h2>
               <h3>A starting prompt for a role brief</h3>
-              <blockquote className="rounded-lg border-l-4 border-brand-purple bg-brand-bg p-5">We are hiring a junior frontend developer to improve our customer dashboard. The first project is an accessible search and filtering interface. Help us define the outcomes, essential skills, and work samples we should discuss.</blockquote>
+              <blockquote className="rounded-lg border-l-4 border-brand-ink bg-brand-bg p-5">We are hiring a junior frontend developer to improve our customer dashboard. The first project is an accessible search and filtering interface. Help us define the outcomes, essential skills, and work samples we should discuss.</blockquote>
               <h3>A starting prompt for a roadmap</h3>
-              <blockquote className="rounded-lg border-l-4 border-brand-purple bg-brand-bg p-5">I know HTML and basic JavaScript and can study six hours a week. I want to apply for frontend internships. Help me plan a small project that demonstrates responsive layout, forms, and keyboard navigation.</blockquote>
+              <blockquote className="rounded-lg border-l-4 border-brand-ink bg-brand-bg p-5">I know HTML and basic JavaScript and can study six hours a week. I want to apply for frontend internships. Help me plan a small project that demonstrates responsive layout, forms, and keyboard navigation.</blockquote>
               <h3>A project note you can reuse</h3>
               <p>Use these headings when documenting a project. Keep each answer specific enough that a reviewer can ask a follow-up question.</p>
               <ul className="list-disc pl-5"><li>Problem and intended users</li><li>My contribution and collaborators</li><li>Approach and tradeoffs</li><li>Result and supporting source</li><li>What I would improve next</li></ul>

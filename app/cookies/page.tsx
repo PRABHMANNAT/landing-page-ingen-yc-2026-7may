@@ -27,7 +27,7 @@ const OrangeLink = ({
 }) => (
   <a
     href={href}
-    className="text-brand-purple hover:underline font-medium"
+    className="text-brand-ink hover:underline font-medium"
     {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
   >
     {children}
@@ -138,7 +138,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <>
         <p>
           You can change your website analytics preference at any time in{" "}
-          <CookieSettingsButton className="font-medium text-brand-ink underline decoration-brand-purple underline-offset-4" />.
+          <a href="#preferences">Cookie settings</a>.
           You can also clear this site&apos;s browser data to reset both saved preferences.
         </p>
         <p>
@@ -195,7 +195,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function CookiesPage() {
   return (
-    <main className="bg-brand-bg">
+    <main className="legal">
 
 
 
@@ -222,7 +222,7 @@ export default function CookiesPage() {
               <p className="font-semibold text-brand-ink">Your cookie preferences</p>
               <p className="mt-1 text-sm text-brand-muted">Review or change the choice saved on this browser.</p>
             </div>
-            <CookieSettingsButton className="workflow-action workflow-action-primary" />
+            <div id="preferences"><CookieSettingsButton/></div>
           </div>
 
           <div className="mt-8 space-y-10">

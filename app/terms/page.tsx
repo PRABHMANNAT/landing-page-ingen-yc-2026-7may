@@ -27,7 +27,7 @@ const OrangeLink = ({
 }) => (
   <a
     href={href}
-    className="text-brand-purple hover:underline font-medium"
+    className="text-brand-ink hover:underline font-medium"
     {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
   >
     {children}
@@ -47,7 +47,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         <p>
           Verify our registration on the Australian Business Register:{" "}
           <OrangeLink href={ABN_LINK} external>
-            click here
+            Check registration
           </OrangeLink>
           .
         </p>
@@ -374,7 +374,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function TermsPage() {
   return (
-    <main className="bg-brand-bg">
+    <main className="legal">
 
 
       <section className="px-4 pt-10 pb-4">
