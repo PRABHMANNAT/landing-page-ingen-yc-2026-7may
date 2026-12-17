@@ -94,6 +94,28 @@ export function createEarth(
     ctx.moveTo(x + r, y);
     ctx.arc(x, y, r, 0, TAU);
   }
+  // Only the projected points and routes change during rotation.
+  const background = document.createElement("canvas");
+  background.width = canvas.width;
+  background.height = canvas.height;
+  const base = background.getContext("2d");
+  if (!base) return;
+  base.fillStyle = haze;
+  base.beginPath();
+  base.arc(origin, origin, R + 92, 0, TAU);
+  base.fill();
+  base.beginPath();
+  base.arc(origin, origin, R, 0, TAU);
+  base.fillStyle = sphere;
+  base.fill();
+  base.strokeStyle = edge;
+  base.lineWidth = 2.4;
+  base.stroke();
+  base.save();
+  base.clip();
+  base.fillStyle = aura;
+  base.fillRect(0, 0, 820, 820);
+  base.restore();
   let angle = 1.12,
     spin = 0,
     clock = 0,
@@ -126,22 +148,7 @@ export function createEarth(
       ctx.stroke();
     }
     ctx.clearRect(0, 0, 820, 820);
-    ctx.fillStyle = haze;
-    ctx.beginPath();
-    dot(origin, origin, R + 92);
-    ctx.fill();
-    ctx.beginPath();
-    dot(origin, origin, R);
-    ctx.fillStyle = sphere;
-    ctx.fill();
-    ctx.strokeStyle = edge;
-    ctx.lineWidth = 2.4;
-    ctx.stroke();
-    ctx.save();
-    ctx.clip();
-    ctx.fillStyle = aura;
-    ctx.fillRect(0, 0, 820, 820);
-    ctx.restore();
+    ctx.drawImage(background, 0, 0);
     ctx.lineWidth = 0.74;
     ctx.strokeStyle = "#c6d6ef30";
     mesh.forEach(stroke);
@@ -201,10 +208,10 @@ export function createEarth(
     }
     draw();
   }
-  function turn(delta: number) {
+  function turn(delta: number, redraw: boolean) {
     angle += delta;
     spin = Math.min(0.002, Math.max(-0.002, delta * 0.045));
-    draw();
+    if (redraw) draw();
   }
   return {
     tick,

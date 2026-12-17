@@ -104,6 +104,7 @@ export default function RotatingEarth({
           if (start.current === null) return;
           scene.current?.turn(
             ((start.current - e.clientX) * 4) / e.currentTarget.clientWidth,
+            paused || reduced,
           );
           start.current = e.clientX;
         }}
