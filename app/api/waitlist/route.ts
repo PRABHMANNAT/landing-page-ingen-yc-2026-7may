@@ -1,3 +1,4 @@
+import {reserve} from "./store"
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
@@ -56,197 +57,38 @@ function validateEmail(raw: string): {
   return { ok: true, email };
 }
 
-async function fetchGoogleUserInfo(
-  accessToken: string
-): Promise<{ email: string; email_verified: boolean; name?: string } | null> {
-  try {
-    const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
-      headers: { Authorization: `Bearer ${accessToken}` },
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      email?: string;
-      email_verified?: boolean;
-      name?: string;
-    };
-    if (!data.email) return null;
-    return {
-      email: data.email,
-      email_verified: !!data.email_verified,
-      name: data.name,
-    };
-  } catch {
-    return null;
-  }
+
+export async function POST(req:NextRequest){
+ const form=req.headers.get("content-type")?.includes("application/x-www-form-urlencoded")
+ function respond(status:number,error?:string,entry?:{position:number;duplicate:boolean}|null){
+ if(form){
+ const note=error||(entry?.duplicate?"This email is already on the list.":"You’re on the list.")+(entry?" Position #"+entry.position:"")
+ return new NextResponse('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Early access — iNGEN</title><main><h1>iNGEN</h1><p>'+note+'</p><a href="/signup">Back to early access</a></main></html>',{status,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}})
+ }
+ return NextResponse.json({ok:status===200,error,...entry},{status})
+ }
+ let email:string
+ try{
+ const body=form?Object.fromEntries(await req.formData()):await req.json()
+ const checked=validateEmail(typeof body?.email==="string"?body.email:"")
+ if(!checked.email)return respond(400,checked.reason)
+ email=checked.email
+ }catch{return respond(400,"Please enter a valid email address.")}
+ const unavailable="We couldn’t save your request. Try again or email contact@ingenworkspace.com."
+ let entry
+ try{entry=await reserve(email)}catch{return respond(503,unavailable)}
+ const apiKey=process.env.RESEND_API_KEY
+ if(entry?.duplicate)return respond(200,undefined,entry)
+ if(!apiKey)return entry?respond(200,undefined,entry):respond(503,unavailable)
+ try{
+ const {error}=await new Resend(apiKey).emails.send({
+ from:FROM_EMAIL,to:TO_EMAIL,replyTo:email,subject:"iNGEN early access request",text:"New waitlist signup: "+email
+ })
+ if(error)throw new Error("Delivery failed")
+ }catch{
+ // A durable reservation still succeeds if the optional notification fails.
+ if(!entry)return respond(502,unavailable)
+ console.warn("Waitlist saved. Notification failed.")
+ }
+ return respond(200,undefined,entry)
 }
-
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => {
-    switch (c) {
-      case "&":
-        return "&amp;";
-      case "<":
-        return "&lt;";
-      case ">":
-        return "&gt;";
-      case '"':
-        return "&quot;";
-      case "'":
-        return "&#39;";
-      default:
-        return c;
-    }
-  });
-}
-
-export async function POST(req: NextRequest) {
-  let body: unknown;
-  try {
-    body=req.headers.get("content-type")?.includes("application/x-www-form-urlencoded")? Object.fromEntries(await req.formData()):await req.json();
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "Invalid JSON body." },
-      { status: 400 }
-    );
-  }
-
-  const payload = (body || {}) as {
-    type?: string;
-    email?: string;
-    access_token?: string;
-  };
-
-  let email: string | null = null;
-  let source: "email" | "google" = "email";
-  let displayName: string | undefined;
-
-  if (payload.type === "google") {
-    if (!payload.access_token || typeof payload.access_token !== "string") {
-      return NextResponse.json(
-        { ok: false, error: "Missing Google access token." },
-        { status: 400 }
-      );
-    }
-    const info = await fetchGoogleUserInfo(payload.access_token);
-    if (!info) {
-      return NextResponse.json(
-        { ok: false, error: "Couldn't verify your Google sign-in." },
-        { status: 400 }
-      );
-    }
-    if (!info.email_verified) {
-      return NextResponse.json(
-        { ok: false, error: "Your Google email isn't verified." },
-        { status: 400 }
-      );
-    }
-    email = info.email.toLowerCase();
-    displayName = info.name;
-    source = "google";
-  } else {
-    if (!payload.email || typeof payload.email !== "string") {
-      return NextResponse.json(
-        { ok: false, error: "Please provide an email address." },
-        { status: 400 }
-      );
-    }
-    const v = validateEmail(payload.email);
-    if (!v.ok || !v.email) {
-      return NextResponse.json(
-        { ok: false, error: v.reason ?? "Invalid email." },
-        { status: 400 }
-      );
-    }
-    email = v.email;
-  }
-
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.warn(
-      "[waitlist] Email service is not configured."
-    );
-    return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "We couldn’t save your request right now. Please try again later or contact contact@ingenworkspace.com.",
-      },
-      { status: 503 }
-    );
-  }
-
-  const resend = new Resend(apiKey);
-  const safeEmail = escapeHtml(email);
-  const safeName = displayName ? escapeHtml(displayName) : null;
-  const sourceLabel =
-    source === "google" ? "Continue with Google" : "Continue with Email";
-  const timestamp = new Date().toISOString();
-
-  const subject = `[iNGEN Waitlist] New ${source} signup: ${email}`;
-  const html = `<!doctype html>
-<html>
-<body style="margin:0;padding:24px;background:#FCF9F4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1D161D;">
-  <div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:14px;padding:24px;">
-    <h2 style="margin:0 0 6px;font-size:18px;">New iNGEN waitlist signup</h2>
-    <p style="margin:0 0 18px;color:#5A5A5A;font-size:13px;">Forwarded from ingen.</p>
-    <table style="border-collapse:collapse;font-size:14px;width:100%;">
-      <tr>
-        <td style="padding:6px 14px 6px 0;color:#666;width:90px;">Email</td>
-        <td><a href="mailto:${safeEmail}" style="color:#EA7659;text-decoration:none;">${safeEmail}</a></td>
-      </tr>
-      <tr>
-        <td style="padding:6px 14px 6px 0;color:#666;">Source</td>
-        <td>${sourceLabel}</td>
-      </tr>
-      ${
-        safeName
-          ? `<tr><td style="padding:6px 14px 6px 0;color:#666;">Name</td><td>${safeName}</td></tr>`
-          : ""
-      }
-      <tr>
-        <td style="padding:6px 14px 6px 0;color:#666;">Time</td>
-        <td>${timestamp}</td>
-      </tr>
-    </table>
-  </div>
-</body>
-</html>`;
-
-  const text = [
-    "New iNGEN waitlist signup",
-    `Email: ${email}`,
-    `Source: ${sourceLabel}`,
-    displayName ? `Name: ${displayName}` : null,
-    `Time: ${timestamp}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  try {
-    const result = await resend.emails.send({
-      from: FROM_EMAIL,
-      to: TO_EMAIL,
-      replyTo: email,
-      subject,
-      html,
-      text,
-    });
-    if ((result as { error?: unknown }).error) {
-      console.error("[waitlist] Resend returned error:", result);
-      return NextResponse.json(
-        { ok: false, error: "Couldn't send the notification email." },
-        { status: 502 }
-      );
-    }
-  } catch (err) {
-    console.error("[waitlist] Resend send failed:", err);
-    return NextResponse.json(
-      { ok: false, error: "Couldn't send the notification email." },
-      { status: 502 }
-    );
-  }
-
-  return NextResponse.json({ ok: true, email, source });
-}
-
