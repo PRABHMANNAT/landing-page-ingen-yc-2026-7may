@@ -5,6 +5,15 @@ export function mount(){
  const media=matchMedia("(min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion:no-preference)")
  const frames=workflow?.querySelectorAll<HTMLElement>(".frame")
  const steps=workflow?.querySelectorAll<HTMLElement>("li")
+ const observer=new IntersectionObserver(entries=>{
+ let delay=0
+ for(const entry of entries){
+ if(entry.intersectionRatio<.15)continue
+ observer.unobserve(entry.target)
+ if(!reduce.matches)entry.target.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],{duration:640,delay:delay++*60,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"})
+ }
+ },{threshold:.15})
+ document.querySelectorAll(".tools h2,.tour article,.waitlist .order-1,.question,.features article,.workflow:not(.pinned) .frame").forEach(el=>observer.observe(el))
  let raf=0
  function update(){
  raf=0
@@ -29,5 +38,5 @@ export function mount(){
  window.addEventListener("scroll",schedule,{passive:true})
  window.addEventListener("resize",schedule)
  media.addEventListener("change",schedule)
- return ()=>{cancelAnimationFrame(raf);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);media.removeEventListener("change",schedule)}
+ return ()=>{observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);media.removeEventListener("change",schedule)}
 }
