@@ -1,0 +1,487 @@
+.signup-page {
+  padding: clamp(16px, 3.8vh, 48px) 0 52px;
+  width: 100%;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--paper), transparent 100px),
+    radial-gradient(ellipse at 81% 25%, #fcece3 0%, transparent 46%),
+    radial-gradient(ellipse at 15% 66%, #e2e6ec 0%, transparent 55%),
+    var(--paper);
+}
+.signup-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: stretch;
+  width: min(89%, 1072px);
+  margin: auto;
+  background: linear-gradient(124deg, #ffffffbc, #ffffff8c);
+  border: 1px solid #fff;
+  border-radius: 40px;
+  padding: 10px;
+  box-shadow:
+    inset 0 1px 1px white,
+    0 20px 60px -18px #20253220,
+    0 2px 6px #20253205;
+}
+.signup-welcome {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: clamp(26px, 4.6vh, 48px) clamp(20px, 2.4vw, 36px)
+    clamp(22px, 3.4vh, 36px);
+  text-align: center;
+  color: #fcfcfd;
+  background: #0c1016;
+}
+.signup-welcome:before,
+.signup-welcome:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.signup-welcome:before {
+  background: url("/glass.webp") 55% bottom / 117% 95% no-repeat;
+  opacity: 0.79;
+  mix-blend-mode: screen;
+}
+.signup-welcome:after {
+  background:
+    linear-gradient(
+      180deg,
+      #090b0ff5,
+      transparent 40%,
+      transparent 63%,
+      #080a0fc7 91%
+    ),
+    radial-gradient(ellipse at 50% 36%, #4f5a7055, transparent 60%);
+}
+.signup-welcome h2,
+.signup-side h1 {
+  font-weight: 615;
+  font-size: clamp(32px, 3.35vw, 45px);
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.signup-welcome header p {
+  font-size: clamp(16px, 1.35vw, 18px);
+  color: #d1d2d9;
+  margin-top: 9px;
+}
+.signup-orbit {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-width: 0;
+  height: clamp(260px, 38vh, 372px);
+}
+.signup-orbit .earth {
+  position: absolute;
+  width: min(100%, clamp(315px, 46vh, 442px));
+}
+.signup-orbit canvas,
+.signup-orbit img {
+  transition: opacity 420ms var(--ease-out);
+}
+.signup-orbit .invisible {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+}
+.signup-preview {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  background: #191c21ac;
+  border: 1px solid #ffffff29;
+  border-radius: 21px;
+  box-shadow:
+    inset 0 1px #ffffff13,
+    0 8px 28px #0001;
+  backdrop-filter: blur(22px) saturate(130%);
+  padding: 17px 14px;
+}
+.signup-preview button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #f8f8fa;
+  border: 1px solid #ffffff38;
+  background: #ffffff07;
+}
+.signup-preview button:hover {
+  background: #ffffff21;
+  border-color: #ffffff85;
+}
+.signup-preview button:focus-visible {
+  outline-color: white;
+}
+.signup-captions {
+  display: grid;
+  align-items: center;
+}
+.feature-caption {
+  grid-area: 1/1;
+}
+.feature-caption[aria-hidden="true"] {
+  visibility: hidden;
+}
+.signup-preview h3 {
+  font-weight: 590;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.feature-caption p {
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 2.8em;
+  max-width: 38ch;
+  margin: 6px auto 0;
+  color: #e0e0e4;
+  text-wrap: balance;
+}
+.signup-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 40px clamp(36px, 4vw, 68px);
+}
+.signup-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #16161a;
+  margin-bottom: 13px;
+}
+.signup-home span {
+  font-weight: 680;
+  font-size: 23px;
+  letter-spacing: -0.045em !important;
+}
+.signup-home svg {
+  width: 24px;
+  height: 24px;
+}
+.signup-side h1 {
+  font-size: clamp(35px, 3.5vw, 49px);
+}
+.signup-intro {
+  font-size: 17px;
+  line-height: 1.52;
+  color: #53535a;
+  margin: 14px auto 27px;
+  max-width: 36ch;
+  text-wrap: balance;
+}
+.signup-controls {
+  width: 100%;
+}
+.signup-controls > div {
+  gap: 12px;
+}
+.signup-provider,
+.signup-side input,
+.signup-side button[type="submit"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 52px;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 555;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #14141b27;
+  border-radius: 14px;
+  box-shadow: 0 2px 5px #15151b05;
+}
+.signup-provider + .signup-provider,
+.signup-side button[type="submit"] {
+  background: #1c1c20;
+  color: white;
+  border-color: #1b1b20;
+  box-shadow: 0 3px 8px #15151e10;
+}
+.signup-provider:hover {
+  border-color: #17171d88;
+}
+.signup-provider + .signup-provider:hover,
+.signup-side button[type="submit"]:hover {
+  background: #303036;
+}
+.signup-provider:disabled,
+.signup-side button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.signup-controls > div > p:last-child,
+.signup-side noscript p {
+  margin-top: 13px;
+  font-size: 13px;
+  color: #58585f;
+}
+.signup-side a:not(.signup-home) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 530;
+  color: #24242a;
+}
+.signup-side input {
+  font-weight: 440;
+}
+.signup-side input::placeholder {
+  color: #696970;
+}
+.signup-side label {
+  font: 550 15px/1.4 var(--sans);
+  display: block;
+  text-align: left;
+  letter-spacing: 0;
+  color: #343438;
+  text-transform: none;
+}
+.signup-side input[aria-invalid="true"] {
+  border-color: var(--flag);
+}
+.signup-side [role="alert"] {
+  font-size: 14px;
+  color: var(--flag);
+}
+.signup-side input:focus-visible,
+.signup-side button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.signup-side form button[type="button"] {
+  min-height: 44px;
+  font-size: 14px;
+  color: #55555c;
+}
+.signup-controls [role="status"] {
+  font-size: 22px;
+}
+.signup-side noscript form {
+  display: grid;
+  gap: 14px;
+}
+.signup-side noscript input {
+  margin-top: 6px;
+}
+.signup-partners {
+  width: min(88%, 1000px);
+  margin: 42px auto 0;
+  text-align: center;
+}
+.signup-partners p {
+  font-size: 15px;
+  color: #57575f;
+  font-weight: 520;
+}
+.signup-partners .track-mask {
+  margin-top: 17px;
+}
+.signup-partners .branded li {
+  font-size: 20px;
+  padding: 6px 16px;
+  gap: 9px;
+  font-weight: 610;
+}
+.signup-partners .branded img {
+  height: 26px;
+  width: 26px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signup-welcome header,
+  .feature-caption[aria-hidden="false"],
+  .signup-controls form {
+    animation: signup-in 460ms var(--ease-out) backwards;
+  }
+  .signup-orbit .earth {
+    animation: globe-in 780ms var(--ease-out) backwards;
+  }
+  .signup-preview button svg,
+  .signup-provider {
+    transition: transform 160ms var(--ease-out);
+  }
+  .signup-preview button:first-child:hover svg {
+    transform: translateX(-3px);
+  }
+  .signup-preview button:last-of-type:hover svg {
+    transform: translateX(3px);
+  }
+  .signup-provider:hover {
+    transform: translateY(-1px);
+  }
+  .signup-provider:active,
+  .signup-preview button:active svg {
+    transform: scale(0.98);
+  }
+  @keyframes signup-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 9px, 0);
+    }
+  }
+  @keyframes globe-in {
+    from {
+      opacity: 0.2;
+      transform: translate3d(0, 20px, 0) scale(0.93);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .signup-orbit canvas,
+  .signup-orbit img {
+    transition: none;
+  }
+  .signup-partners .track,
+  .signup-partners .track ul {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .signup-partners .track-mask {
+    mask-image: none;
+  }
+}
+@media (scripting: none) {
+  .signup-controls,
+  .signup-preview button {
+    display: none;
+  }
+  .signup-preview {
+    display: block;
+  }
+  .signup-preview noscript p {
+    font-size: 14px;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 1100px) {
+  .signup-frame {
+    width: 94%;
+  }
+  .signup-welcome {
+    padding-inline: 18px;
+  }
+  .signup-preview {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .signup-side {
+    padding-inline: 30px;
+  }
+  .feature-caption p {
+    min-height: 4.2em;
+  }
+}
+@media (max-width: 900px) {
+  .signup-frame {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(calc(100% - 32px), 590px);
+    border-radius: 33px;
+  }
+  .signup-side {
+    order: -1;
+    padding: 20px 18px 40px;
+  }
+  .signup-welcome {
+    border-radius: 24px;
+    padding: 34px 18px 22px;
+  }
+  .signup-page {
+    padding-top: 19px;
+  }
+  .signup-orbit {
+    height: clamp(230px, 60vw, 310px);
+  }
+  .signup-orbit .earth {
+    width: min(100%, clamp(284px, 74vw, 380px));
+  }
+  .signup-welcome h2 {
+    font-size: clamp(30px, 6.5vw, 38px);
+  }
+  .signup-preview {
+    gap: 10px;
+  }
+  .feature-caption p {
+    min-height: 2.8em;
+  }
+  .signup-side h1 {
+    font-size: clamp(33px, 7.8vw, 42px);
+  }
+  .signup-intro {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 540px) {
+  .signup-frame {
+    width: calc(100% - 24px);
+    padding: 7px;
+  }
+  .signup-page {
+    padding-top: 12px;
+  }
+  .signup-home {
+    margin-bottom: 8px;
+  }
+  .signup-welcome {
+    padding-inline: 12px;
+  }
+  .signup-side {
+    padding-inline: 13px;
+    padding-bottom: 32px;
+  }
+  .signup-preview {
+    gap: 6px;
+    padding: 14px 8px;
+    border-radius: 18px;
+  }
+  .feature-caption h3 {
+    font-size: 18px;
+  }
+  .feature-caption p {
+    min-height: 4.2em;
+    font-size: 13px;
+  }
+  .signup-partners {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 385px) {
+  .signup-preview {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .signup-preview > div {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .signup-preview button:first-child {
+    justify-self: end;
+  }
+  .feature-caption p {
+    max-width: 32ch;
+    min-height: 2.8em;
+  }
+}

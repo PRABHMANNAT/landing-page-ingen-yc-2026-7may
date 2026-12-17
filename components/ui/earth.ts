@@ -119,7 +119,7 @@ export function createEarth(
   let angle = 1.12,
     drag = 0,
     previous = 0;
-  function draw() {
+  function draw(sweep?: number) {
     const sin = Math.sin(angle),
       cos = Math.cos(angle);
     function project([x, y, z]: Point): Point {
@@ -161,6 +161,12 @@ export function createEarth(
       ctx.lineWidth = 1.5;
       ctx.strokeStyle = "#ffc19787";
       stroke(arc);
+      if (sweep !== undefined && sweep < 1) {
+        const head = Math.floor((arc.length + 20) * sweep);
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = "#ffbc91";
+        stroke(arc.slice(Math.max(0, head - 20), head));
+      }
     }
   }
   function tick(now: number) {
@@ -170,9 +176,9 @@ export function createEarth(
     draw();
   }
 
-  function seek(progress: number) {
+  function seek(progress: number, sweep?: number) {
     angle = 1.12 + drag + (progress - 0.5) * 1.65;
-    draw();
+    draw(sweep);
   }
   function turn(delta: number) {
     drag += delta;

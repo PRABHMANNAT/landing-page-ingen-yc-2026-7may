@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import SignupWelcome from "./SignupWelcome";
 import { Track } from "../ToolMarquee";
 import Logo from "@/components/Logo";
 import PolicyLinks from "@/components/PolicyLinks";
@@ -34,7 +35,7 @@ type GoogleTokenClient = {
   requestAccessToken: (overrides?: Record<string, unknown>) => void;
 };
 
-type Mode = "signup" | "login" | "waitlist";
+type Mode = "login" | "waitlist";
 
 const DISPOSABLE_EMAIL_DOMAINS = new Set([
   "mailinator.com",
@@ -147,14 +148,10 @@ function ProviderButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className="group relative w-full flex items-center justify-center gap-3 h-11 rounded-md border border-black/10 bg-white text-[14px] font-medium text-brand-ink shadow-[0_1px_0_rgba(0,0,0,0.02)] transition-all duration-200 ease-out hover:-translate-y-[1px] hover:border-brand-ink/40 hover:bg-black/[0.02] hover:shadow-[0_6px_16px_-8px_rgba(29,22,29,0.25)] active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none"
+      className="signup-provider"
     >
-      <span className="inline-flex transition-transform duration-200 ease-out group-hover:scale-110">
-        {icon}
-      </span>
-      <span className="transition-colors duration-200 group-hover:text-brand-ink">
-        {children}
-      </span>
+      <span className="inline-flex">{icon}</span>
+      <span>{children}</span>
     </button>
   );
 }
@@ -188,12 +185,12 @@ const EmailIcon = (
       width="18"
       height="14"
       rx="2"
-      stroke="#1d161d"
+      stroke="currentColor"
       strokeWidth="1.6"
     />
     <path
       d="M3.5 6.5L12 13L20.5 6.5"
-      stroke="#1d161d"
+      stroke="currentColor"
       strokeWidth="1.6"
       strokeLinecap="round"
     />
@@ -341,7 +338,7 @@ function WaitlistPanel() {
           >
             <path
               d="M5 12.5l4.5 4.5L19 7"
-              stroke="#6c5ce7"
+              stroke="#244d39"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -390,13 +387,21 @@ function WaitlistPanel() {
           </ProviderButton>
           <ProviderButton
             icon={EmailIcon}
-            onClick={() => setView("email")}
+            onClick={() => {
+              setError(null);
+              setView("email");
+            }}
             disabled={status === "submitting"}
           >
             Continue with Email
           </ProviderButton>
           {error && (
-            <p className="text-center text-[12px] text-red-600 mt-1">{error}</p>
+            <p
+              role="alert"
+              className="text-center text-[12px] text-red-600 mt-1"
+            >
+              {error}
+            </p>
           )}
           {googleClientId && !googleReady && (
             <p className="text-center text-[11px] text-brand-ink/50 mt-1">
@@ -416,7 +421,7 @@ function WaitlistPanel() {
             htmlFor="waitlist-email"
             className="label-mono text-brand-ink/70"
           >
-            Work email
+            Email address
           </label>
           <input
             id="waitlist-email"
@@ -429,7 +434,7 @@ function WaitlistPanel() {
               setEmail(e.target.value);
               if (error) setError(null);
             }}
-            placeholder="you@company.com"
+            placeholder="you@example.com"
             aria-invalid={error ? "true" : "false"}
             aria-describedby={error ? "waitlist-email-error" : undefined}
             className={`h-11 w-full rounded-md border bg-white px-3 text-[14px] text-brand-ink outline-none transition-colors placeholder:text-brand-ink/35 ${
@@ -439,7 +444,11 @@ function WaitlistPanel() {
             }`}
           />
           {error && (
-            <p id="waitlist-email-error" className="text-[12px] text-red-600">
+            <p
+              role="alert"
+              id="waitlist-email-error"
+              className="text-[12px] text-red-600"
+            >
               {error}
             </p>
           )}
@@ -474,18 +483,16 @@ function WaitlistPanel() {
 }
 
 export default function AuthShell({ mode }: { mode: Mode }) {
-  const isWaitlist = mode === "waitlist";
-  const isLogin = mode === "login";
+  if (mode === "waitlist")
+    return (
+      <SignupWelcome>
+        <WaitlistPanel />
+      </SignupWelcome>
+    );
 
-  const leftHeadline = isLogin ? "Welcome back to iNGEN" : "Welcome to iNGEN";
-  const leftSubhead = isLogin
-    ? "Access for invited iNGEN users"
-    : "Proof-first hiring for teams. Career mapping for talent.";
-  const rightHeadline = isLogin
-    ? "Access your workspace"
-    : isWaitlist
-      ? "Join early access"
-      : "Join early access";
+  const leftHeadline = "Welcome back to iNGEN";
+  const leftSubhead = "Access for invited iNGEN users";
+  const rightHeadline = "Access your workspace";
 
   return (
     <main className="auth-page relative min-h-screen w-full bg-brand-bg flex items-center justify-center px-3 sm:px-4 pt-16 sm:pt-6 pb-4 sm:pb-6">
@@ -579,36 +586,27 @@ export default function AuthShell({ mode }: { mode: Mode }) {
               {rightHeadline}
             </h2>
 
-            {isWaitlist ? (
-              <WaitlistPanel />
-            ) : (
-              <div className="mx-auto w-full max-w-[380px] flex flex-col gap-2.5">
-                <p className="text-center text-sm leading-relaxed text-brand-ink/75">
-                  Use the workspace link in your invitation email. If you need
-                  help finding it, contact support.
-                </p>
-                <Link
-                  href="/resources/help"
-                  className="btn-outline mx-auto mt-2"
-                >
-                  Get access help
-                </Link>
+            <div className="mx-auto w-full max-w-[380px] flex flex-col gap-2.5">
+              <p className="text-center text-sm leading-relaxed text-brand-ink/75">
+                Use the workspace link in your invitation email. If you need
+                help finding it, contact support.
+              </p>
+              <Link href="/resources/help" className="btn-outline mx-auto mt-2">
+                Get access help
+              </Link>
 
-                <div className="mt-4 text-center text-[13px] text-brand-ink/70">
-                  New to iNGEN?{" "}
-                  <Link
-                    href="/signup"
-                    className="font-medium text-brand-purple hover:underline"
-                  >
-                    Join early access
-                  </Link>
-                </div>
+              <div className="mt-4 text-center text-[13px] text-brand-ink/70">
+                New to iNGEN?{" "}
+                <Link
+                  href="/signup"
+                  className="font-medium text-brand-purple hover:underline"
+                >
+                  Join early access
+                </Link>
               </div>
-            )}
+            </div>
           </div>
-          {!isWaitlist && (
-            <PolicyLinks className="mt-6 justify-center text-brand-ink/75" />
-          )}
+          <PolicyLinks className="mt-6 justify-center text-brand-ink/75" />
         </div>
       </div>
     </main>
