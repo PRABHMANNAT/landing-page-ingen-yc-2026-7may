@@ -6,7 +6,7 @@ export default function Hero({student}:{student:boolean}){
  return <section className="landing" data-enter>
  <div className="hero-content">
  <div className="status-pill glass"><span/>Early access <i/> Aristotle + {student?"Columbus":"Sherlock"}</div>
- <h1>{student?"Get placed faster, with proof.":"Proof-first hiring."}</h1>
+ <h1>{(student?"Get placed faster, with proof.":"Proof-first hiring.").split(" ").map((word,i)=><span className="word" key={word}><span style={{animationDelay:i*70+"ms"}}>{word}</span>{" "}</span>)}</h1>
  <p>{student?"Aristotle maps your path, Columbus scouts matching jobs, and FORGE helps you show what you built.":"iNGEN checks the work behind each resume, builds your shortlist and prepares interview questions tied to real projects."}</p>
  <div className="hero-buttons">
  <a className="btn primary" href={student?"/resources/roadmap":"/signup"}>{student?"Build my roadmap":"Join early access"}<ArrowUpRight aria-hidden/></a>

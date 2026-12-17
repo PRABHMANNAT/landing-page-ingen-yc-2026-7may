@@ -18,3 +18,9 @@
 .replay .claim:nth-child(2) .stamp{animation-delay:710ms}
 .replay .unsupported .stamp{animation-delay:800ms}
 .replay .unsupported>span:after{animation:type-line 400ms var(--ease-in-out) 800ms backwards}
+
+@keyframes word-up{from{transform:translateY(115%);opacity:0}}
+.word{display:inline-block;clip-path:inset(-10% -10% -18% -10%)}
+.word+.word{margin-left:.19em}
+.word>span{display:inline-block;animation:word-up 700ms var(--ease-out) backwards}
+@media(max-width:620px){.word+.word{margin-left:.16em}}
