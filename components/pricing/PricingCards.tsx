@@ -149,7 +149,7 @@ function PlanColumn({
           </div>
         )}
         <p className="mt-1 text-[12px] text-brand-mute">
-          {isCustom ? plan.period : `Billed ${cycle === "monthly" ? "monthly" : "annually"}`}
+          {price===0?null:isCustom ? plan.period : `Billed ${cycle === "monthly" ? "monthly" : "annually"}`}
         </p>
       </div>
 

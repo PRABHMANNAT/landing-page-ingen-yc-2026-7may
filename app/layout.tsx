@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AudienceProvider } from "@/components/AudienceContext";
+import "@/components/navigation.css"
 import PrivacyChoices from "@/components/PrivacyChoices";
 
 export const metadata: Metadata = {
-  title: "Ingen — Talent, reimagined",
+  metadataBase:new URL("https://www.ingenworkspace.com"),title:"iNGEN — Proof-first hiring",
   description:
-    "Ingen connects recruiters with the right talent and students with the right opportunities.",
+    "iNGEN connects recruiters with the right talent and students with the right opportunities.",
   icons: {
     icon: "/icon.svg",
   },
@@ -28,7 +28,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <AudienceProvider><PrivacyChoices>{children}</PrivacyChoices></AudienceProvider>
+        <PrivacyChoices>{children}</PrivacyChoices>
       </body>
     </html>
   );

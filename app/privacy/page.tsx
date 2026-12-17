@@ -1,12 +1,13 @@
+import {share} from "@/data/meta"
 import EditorialCover from "@/components/EditorialCover";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — iNGen",
+  openGraph:share("Privacy Policy — iNGEN"),title:"Privacy Policy — iNGEN",
   description:
-    "How iNGen collects, uses, stores, and protects personal information across recruiter and student workflows.",
+    "How iNGEN collects, uses, stores, and protects personal information across recruiter and student workflows.",
 };
 
 const LAST_UPDATED = "June 11, 2026";
@@ -39,7 +40,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "1. Who we are",
     body: (
       <p>
-        iNGen (&ldquo;iNGen&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is operated by{" "}
+        iNGEN (&ldquo;iNGEN&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is operated by{" "}
         {ENTITY_NAME}, an Australian registered company with ABN {ABN}. We&apos;re the
         controller of personal information described in this policy. Verify our
         registration on the Australian Business Register:{" "}
@@ -54,7 +55,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "2. Scope",
     body: (
       <p>
-        This policy covers personal information we handle through our website, the iNGen
+        This policy covers personal information we handle through our website, the iNGEN
         recruiter platform (Aristotle, Sherlock), and the FORGE student platform
         (Aristotle, Columbus). It applies to candidates, students, recruiters, customers,
         and visitors.
@@ -65,7 +66,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "3. What we collect",
     body: (
       <>
-        <p>Depending on how you use iNGen, we may collect:</p>
+        <p>Depending on how you use iNGEN, we may collect:</p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
             <span className="font-medium text-brand-ink">Account data</span> — name,
@@ -159,7 +160,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
           </li>
           <li>
             <span className="font-medium text-brand-ink">Your organisation</span> — if
-            you use iNGen through an employer or campus account, your usage and outputs
+            you use iNGEN through an employer or campus account, your usage and outputs
             may be visible to that organisation.
           </li>
           <li>
@@ -232,7 +233,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "12. Children",
     body: (
       <p>
-        iNGen is not directed to children under 16. We don&apos;t knowingly collect
+        iNGEN is not directed to children under 16. We don&apos;t knowingly collect
         personal information from anyone under 16. If you believe a child has provided
         us personal information, contact us and we&apos;ll delete it.
       </p>
@@ -242,7 +243,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "13. Candidate data (recruiter customers)",
     body: (
       <p>
-        When recruiters import or paste candidate information into iNGen, the recruiter
+        When recruiters import or paste candidate information into iNGEN, the recruiter
         is the controller of that data. We process it as a processor on their behalf in
         line with our terms. Candidates may contact the recruiter directly to exercise
         their rights, or email us and we&apos;ll route the request.
@@ -305,7 +306,7 @@ export default function PrivacyPage() {
           </div>
 
           <p className="mt-6 text-[16px] leading-8 text-brand-ink/80">
-            This policy explains what personal information iNGen handles, why, who we
+            This policy explains what personal information iNGEN handles, why, who we
             share it with, and the choices you have. We&apos;ve aimed for plain language;
             specifics are in the sections below.
           </p>

@@ -1,3 +1,4 @@
+import {share} from "@/data/meta"
 import EditorialCover from "@/components/EditorialCover";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
@@ -5,9 +6,9 @@ import Footer from "@/components/Footer";
 import { CookieSettingsButton } from "@/components/PrivacyChoices";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy — iNGen",
+  openGraph:share("Cookie Policy — iNGEN"),title:"Cookie Policy — iNGEN",
   description:
-    "How iNGen uses cookies and similar technologies across its website and product.",
+    "How iNGEN uses cookies and similar technologies across its website and product.",
 };
 
 const LAST_UPDATED = "November 16, 2026";
@@ -63,7 +64,7 @@ const COOKIE_CATEGORIES: {
   {
     name: "Marketing",
     purpose:
-      "Measure the effectiveness of campaigns that bring people to iNGen, and avoid showing the same content twice. We don't sell this data.",
+      "Measure the effectiveness of campaigns that bring people to iNGEN, and avoid showing the same content twice. We don't sell this data.",
     examples: "campaign attribution, conversion pixels",
     optional: true,
   },
@@ -85,7 +86,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         <span className="font-medium text-brand-ink">First-party cookies</span> are set
-        by iNGen ({ENTITY_NAME}).{" "}
+        by iNGEN ({ENTITY_NAME}).{" "}
         <span className="font-medium text-brand-ink">Third-party cookies</span> are set
         by partners we use for analytics, payments, support chat, or campaign
         measurement. Our subprocessor list is in the{" "}
@@ -213,7 +214,7 @@ export default function CookiesPage() {
       <section className="px-4 pb-16">
         <div className="mx-auto max-w-3xl rounded-2xl border border-black/5 bg-white px-5 py-7 md:px-8 md:py-10 shadow-sm">
           <p className="text-[16px] leading-8 text-brand-ink/80">
-            This page explains the cookies and similar technologies iNGen uses on our
+            This page explains the cookies and similar technologies iNGEN uses on our
             website and in the product, why we use them, and how you can control them.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-forge-line bg-brand-bg p-4 sm:p-5">

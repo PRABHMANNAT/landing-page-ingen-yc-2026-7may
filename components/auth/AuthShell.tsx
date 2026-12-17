@@ -603,7 +603,7 @@ export default function AuthShell({ mode }: { mode: Mode }) {
                 <Link href="/resources/help" className="btn-outline mx-auto mt-2">Get access help</Link>
 
                 <div className="mt-4 text-center text-[13px] text-brand-ink/70">
-                  New to iNGen?{" "}
+                  New to iNGEN?{" "}
                   <Link
                     href="/signup"
                     className="font-medium text-brand-purple hover:underline"

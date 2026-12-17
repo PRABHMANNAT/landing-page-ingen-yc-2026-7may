@@ -1,61 +1,15 @@
-import Link from "next/link";
-import Logo from "@/components/Logo";
-import DemoCalendar from "@/components/DemoCalendar";
-
-export default function BookDemoPage() {
-  return (
-    <main className="relative min-h-screen w-full bg-brand-bg flex items-center justify-center px-3 sm:px-6 pt-16 sm:pt-10 pb-6 sm:pb-10">
-      <Link
-        href="/"
-        aria-label="Go back to home"
-        title="Go back to home"
-        className="group fixed top-4 left-4 sm:top-5 sm:left-5 z-30 inline-flex items-center h-10 rounded-full border border-black/[0.08] bg-white/85 text-brand-ink shadow-[0_2px_8px_-2px_rgba(0,0,0,0.08)] backdrop-blur-md pl-[11px] pr-[11px] hover:pr-4 transition-all duration-300 ease-out hover:bg-white hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40"
-      >
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden
-          className="shrink-0 transition-transform duration-300 ease-out group-hover:-translate-x-[2px]"
-        >
-          <path
-            d="M15 6l-6 6 6 6"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <span className="overflow-hidden whitespace-nowrap text-[13px] font-medium max-w-0 opacity-0 group-hover:max-w-[80px] group-hover:opacity-100 group-hover:ml-1.5 transition-[max-width,opacity,margin] duration-300 ease-out">
-          Go back
-        </span>
-      </Link>
-
-      {/* Booking card — full width, centered */}
-      <div className="relative flex w-full max-w-[1080px] flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.08),0_2px_6px_-2px_rgba(0,0,0,0.04)] lg:flex-row">
-        {/* LEFT: existing event info column */}
-        <div className="border-b border-black/[0.07] px-8 py-9 lg:w-[38%] lg:border-b-0 lg:border-r lg:px-10 lg:py-12">
-          <Link href="/" aria-label="iNGen home" className="inline-flex">
-            <Logo />
-          </Link>
-
-          <h1 className="mt-8 font-display text-[28px] leading-tight text-brand-ink">
-            iNGen Product Demo
-          </h1>
-
-          <p className="mt-6 text-[14.5px] leading-relaxed text-brand-ink/70">
-            A live walkthrough of Aristotle, Sherlock, and the full
-            proof-first hiring pipeline. Bring your toughest hiring questions and
-            we&apos;ll show you exactly how the workspace handles them.
-          </p>
-          <p className="mt-5 text-sm font-medium text-brand-muted">30 minutes · Online</p>
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <DemoCalendar />
-        </div>
-      </div>
-    </main>
-  );
+import {share} from "@/data/meta"
+export const metadata={openGraph:share("Book a demo — iNGEN"),title:"Book a demo — iNGEN",description:"Schedule an iNGEN walkthrough or watch a two-minute sample review from role brief to interview."}
+export default function Book(){
+ const raw=process.env.NEXT_PUBLIC_CAL_LINK?.trim()
+ const url=raw&&/^https:\/\/(?:www\.)?(?:cal\.com|calendly\.com)\/[^/]/i.test(raw)?raw:null
+ return <main className="wrap booking split">
+ <div><span className="label">iNGEN / Product tour</span>
+ <h1>Book a demo</h1>
+ <p>{url?"Choose a time to walk through a role with our team.":"Watch a two-minute review of a sample candidate. Email us to arrange a walkthrough for your team."}</p>
+ <a className="btn primary" href="mailto:contact@ingenworkspace.com?subject=iNGEN%20demo">Email us</a></div>
+ {url?<iframe src={url} title="Schedule your iNGEN demo" height="720" width="100%"/>:<div>
+ <video controls playsInline preload="metadata" width="1280" height="720" aria-label="Two-minute silent walkthrough with on-screen text" src="/walkthrough.mp4"/>
+ <details><summary>Read the walkthrough</summary><p>Aristotle turns a Sydney engineering role into a brief for a checkout service. Look for API work and tests. Compare two samples. Open A. Rao’s merged payment change, GH-1432. Sherlock links the endpoint and retry test to the author. Rollout ownership is unclear. Ask how the code handles a timeout and who decided when to ship. Let the candidate correct the record before your team decides.</p></details>
+ </div>}</main>
 }

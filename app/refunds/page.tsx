@@ -1,9 +1,10 @@
+import {share} from "@/data/meta"
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticlePage from "@/components/ArticlePage";
 
 export const metadata: Metadata = {
-  title: "Refunds — iNGEN",
+  openGraph:share("Refunds — iNGEN"),title:"Refunds — iNGEN",
   description: "How to request a refund or get help with a charge from iNGEN.",
 };
 

@@ -1,12 +1,13 @@
+import {share} from "@/data/meta"
 import EditorialCover from "@/components/EditorialCover";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Trust Center — iNGen",
+  openGraph:share("Trust Center — iNGEN"),title:"Trust Center — iNGEN",
   description:
-    "Security, privacy, compliance, and AI safety practices at iNGen — for recruiters, students, and the data they trust us with.",
+    "Security, privacy, compliance, and AI safety practices at iNGEN — for recruiters, students, and the data they trust us with.",
 };
 
 const LAST_UPDATED = "June 11, 2026";
@@ -108,7 +109,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          iNGen&apos;s AI outputs are aids, not decisions. We design every surface so a
+          iNGEN&apos;s AI outputs are aids, not decisions. We design every surface so a
           human can verify the evidence.
         </p>
         <ul className="list-disc pl-5 space-y-1.5">

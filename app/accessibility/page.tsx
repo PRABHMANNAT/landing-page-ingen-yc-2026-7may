@@ -1,8 +1,9 @@
+import {share} from "@/data/meta"
 import type { Metadata } from "next";
 import ArticlePage from "@/components/ArticlePage";
 
 export const metadata: Metadata = {
-  title: "Accessibility — iNGEN",
+  openGraph:share("Accessibility — iNGEN"),title:"Accessibility — iNGEN",
   description: "Report an accessibility barrier or request help using the iNGEN website.",
 };
 

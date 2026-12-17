@@ -103,7 +103,7 @@ function escapeHtml(s: string): string {
 export async function POST(req: NextRequest) {
   let body: unknown;
   try {
-    body = await req.json();
+    body=req.headers.get("content-type")?.includes("application/x-www-form-urlencoded")? Object.fromEntries(await req.formData()):await req.json();
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid JSON body." },

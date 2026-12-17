@@ -1,11 +1,12 @@
+import {share} from "@/data/meta"
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — iNGen",
+  openGraph:share("Terms of Service — iNGEN"),title:"Terms of Service — iNGEN",
   description:
-    "The terms that govern your use of iNGen's products, website, and services.",
+    "The terms that govern your use of iNGEN's products, website, and services.",
 };
 
 const LAST_UPDATED = "November 16, 2026";
@@ -39,7 +40,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          iNGen (&ldquo;iNGen&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
+          iNGEN (&ldquo;iNGEN&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
           is operated by {ENTITY_NAME}, an Australian registered company with ABN {ABN}. Our
           registered office is in Australia.
         </p>
@@ -59,7 +60,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <>
         <p>
           These Terms of Service (&ldquo;Terms&rdquo;) form a binding agreement between you
-          and iNGen. By creating an account, joining our waiting list, or using any part of
+          and iNGEN. By creating an account, joining our waiting list, or using any part of
           our website, products, or services (the &ldquo;Service&rdquo;), you confirm that
           you have read, understood, and agree to be bound by these Terms.
         </p>
@@ -154,7 +155,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <>
         <p>
           You retain ownership of all content, candidate information, and other data you
-          submit to the Service (&ldquo;Your Content&rdquo;). You grant iNGen a worldwide,
+          submit to the Service (&ldquo;Your Content&rdquo;). You grant iNGEN a worldwide,
           non-exclusive, royalty-free licence to host, store, process, transmit, and display
           Your Content solely to provide, secure, and improve the Service.
         </p>
@@ -171,7 +172,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         The Service — including software, models, designs, interfaces, text, graphics, and
-        logos — is owned by iNGen or its licensors and is protected by intellectual property
+        logos — is owned by iNGEN or its licensors and is protected by intellectual property
         laws. These Terms don&apos;t transfer any ownership rights to you. You may not use
         our brand, trademarks, or logos without our prior written consent.
       </p>
@@ -262,7 +263,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         law, the Service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;,
         without warranties of any kind, whether express or implied, including warranties of
         merchantability, fitness for a particular purpose, non-infringement, and accuracy of
-        outputs. iNGen&apos;s outputs are aids — final hiring decisions remain yours.
+        outputs. iNGEN&apos;s outputs are aids — final hiring decisions remain yours.
       </p>
     ),
   },
@@ -295,7 +296,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "19. Indemnity",
     body: (
       <p>
-        You agree to indemnify and hold harmless iNGen, its affiliates, and their personnel
+        You agree to indemnify and hold harmless iNGEN, its affiliates, and their personnel
         from any third-party claims, losses, or expenses (including reasonable legal fees)
         arising from your breach of these Terms, your misuse of the Service, or your
         violation of any law or third-party right.
@@ -355,7 +356,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         <p>
           <span className="font-medium text-brand-ink">Entire agreement.</span> These Terms
           (together with any order forms or policies we reference) are the entire agreement
-          between you and iNGen about the Service and supersede earlier agreements.
+          between you and iNGEN about the Service and supersede earlier agreements.
         </p>
       </>
     ),
@@ -405,7 +406,7 @@ export default function TermsPage() {
           </div>
 
           <p className="mt-6 text-[14px] leading-7 text-brand-ink/80">
-            These Terms explain how iNGen works and what we expect from each other.
+            These Terms explain how iNGEN works and what we expect from each other.
             We&apos;ve aimed for plain language while covering the essentials. Please read
             them carefully — they include important information about your rights and ours.
           </p>

@@ -1,8 +1,8 @@
+import {share} from "@/data/meta"
+export const metadata={title:"iNGEN — Proof-first hiring",description:"Review real work behind resume claims and prepare interview questions with iNGEN.",openGraph:share("Proof-first hiring")}
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import ToolMarquee from "@/components/ToolMarquee";
 import HowItWorks from "@/components/sections/HowItWorks";
-import GlobeWaitlist from "@/components/GlobeWaitlist";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 
@@ -11,9 +11,9 @@ export default function HomePage() {
     <main>
       <Navbar />
       <Hero />
-      <ToolMarquee />
+
       <HowItWorks />
-      <GlobeWaitlist />
+      <a href="/signup" className="btn-dark">Join early access</a>
       <FAQ />
       <Footer />
     </main>

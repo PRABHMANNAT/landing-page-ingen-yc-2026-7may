@@ -51,7 +51,7 @@ export default function Footer() {
     ...(audience === "student" ? studentGroups : recruiterGroups),
     { title: "Get Started", links: [
       ["Join the waitlist", "/signup"], ["Sign up", "/signup"],
-      ["Book a Demo", "/signup"], ["Try the live preview", "/signup"],
+      ["Book a demo", "/book-demo"], ["Try the live preview", "/demo"],
     ] } satisfies FooterGroup,
   ];
 

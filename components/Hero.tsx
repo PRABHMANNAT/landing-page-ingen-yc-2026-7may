@@ -216,7 +216,7 @@ function StudentHero() {
             <a href="/signup" className="btn-dark !bg-white !text-brand-ink hover:!bg-white/90">
               Build my roadmap
             </a>
-            <a href="/book-demo" className="btn-outline btn-outline-light">
+            <a href="/resources/jobs" className="btn-outline btn-outline-light">
               Scout matching jobs
             </a>
           </div>

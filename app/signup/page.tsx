@@ -1,11 +1,4 @@
-import AuthShell from "@/components/auth/AuthShell";
-
-export const metadata = {
-  title: "Join the waiting list — iNGen",
-  description:
-    "Reserve your spot for iNGen — proof-first hiring built for teams who care about signal over noise.",
-};
-
-export default function WaitlistPage() {
-  return <AuthShell mode="waitlist" />;
-}
+import {share} from "@/data/meta"
+import Access from "@/components/Access"
+export const metadata={openGraph:share("Join early access — iNGEN"),title:"Join early access — iNGEN",description:"Join the iNGEN waitlist for recruiter and FORGE student access updates."}
+export default function Signup(){return <main className="section"><Access/></main>}

@@ -189,7 +189,7 @@ function RoleBriefCard({
 }) {
   return (
     <div>
-      <MockHeader agent="Aristotle" label="Role Brief" status="Generated" />
+      <MockHeader agent="Aristotle" label={title.startsWith("Target role")?"Learning roadmap":"Role brief"} status="Generated" />
       <div className="relative pl-3">
         <span
           className="absolute left-0 top-0.5 bottom-0.5 w-[3px] rounded-full"
@@ -202,7 +202,7 @@ function RoleBriefCard({
       </div>
       <div className="mt-4">
         <div className="text-[9px] font-mono uppercase tracking-[0.18em] text-ink/45 mb-2">
-          Search criteria
+          {title.startsWith("Target role")?"Skills to practise":"Search criteria"}
         </div>
         <ChipRow chips={chips} accent />
       </div>
@@ -963,12 +963,12 @@ export default function HowItWorks({
                   setActiveIndex(next);
                   tabRefs.current[next]?.focus();
                 }}
-                className={`relative flex items-center gap-2 px-4 flex-1 min-w-[180px] max-w-[240px] border-r border-ink/15 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ink ${
+                className={`relative flex items-center gap-2 px-4 flex-1 min-w-[216px] max-w-[240px] border-r border-ink/15 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ink ${
                   isActive ? "text-ink" : "text-ink/40 hover:text-ink/70"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span className="text-[11px] font-mono tracking-[0.1em] truncate">
+                <span className="text-[11px] font-mono tracking-[0.1em] whitespace-normal">
                   {step.tabLabel}
                 </span>
               </button>

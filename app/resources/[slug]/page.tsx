@@ -1,3 +1,4 @@
+import {share} from "@/data/meta"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +26,7 @@ function getResource(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resource = getResource((await params).slug);
   return {
-    title: `${resource.title} — iNGEN`,
+    openGraph: share(resource.title),title: `${resource.title} — iNGEN`,
     description: resource.description,
   };
 }
