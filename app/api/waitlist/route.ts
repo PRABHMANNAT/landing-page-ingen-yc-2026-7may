@@ -58,6 +58,31 @@ function validateEmail(raw: string): {
 }
 
 
+async function fetchGoogleUserInfo(
+  accessToken: string
+): Promise<{ email: string; email_verified: boolean; name?: string } | null> {
+  try {
+    const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      email?: string;
+      email_verified?: boolean;
+      name?: string;
+    };
+    if (!data.email) return null;
+    return {
+      email: data.email,
+      email_verified: !!data.email_verified,
+      name: data.name,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function POST(req:NextRequest){
  const form=req.headers.get("content-type")?.includes("application/x-www-form-urlencoded")
  function respond(status:number,error?:string,entry?:{position:number;duplicate:boolean}|null){
@@ -70,6 +95,12 @@ export async function POST(req:NextRequest){
  let email:string
  try{
  const body=form?Object.fromEntries(await req.formData()):await req.json()
+ if(body?.type==="google"){
+ if(typeof body.access_token!=="string")return respond(400,"Missing Google access token.")
+ const info=await fetchGoogleUserInfo(body.access_token)
+ if(!info?.email_verified)return respond(400,"Couldn’t verify Google sign-in. Try using your email.")
+ body.email=info.email
+ }
  const checked=validateEmail(typeof body?.email==="string"?body.email:"")
  if(!checked.email)return respond(400,checked.reason)
  email=checked.email

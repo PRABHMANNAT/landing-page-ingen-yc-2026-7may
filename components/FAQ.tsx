@@ -9,11 +9,19 @@ const questions=[
 ["Can I correct a report?","Yes. Email contact@ingenworkspace.com with the role and the item you want to review. Leave private files out of the message."],
 ["How do I get early access?","Join the waitlist with your email. We’ll contact you about access. Joining is free and requires no payment details."]
 ]
-export default function FAQ(){
- const [active,set]=useState<number|null>(null)
+const students=[
+["What is FORGE?","A workspace for students to plan a project, keep work samples and prepare applications."],
+["How does the roadmap work?","Tell Aristotle your target role and weekly study time. Use the suggested milestones to plan a small project."],
+["How does job discovery work?","Columbus suggests jobs based on your target and work samples. Check each opening with the employer."],
+["What should I put in my profile?","Explain what you built, your contribution and one decision you made. Link to a sample you have permission to share."],
+["Can I keep different applications separate?","Yes. Use Collections to group jobs, notes and work samples by target role."],
+["What does readiness mean?","It highlights skills to practise. A hiring team still reviews your work and makes its own decision."]
+]
+export default function FAQ({student=false}:{student?:boolean}){
+ const [active,set]=useState<number|null>(0)
  return <section className="section"><div className="wrap split">
- <div><span className="label">§08 — FAQ</span><h2>Common questions</h2></div>
- <div className="questions">{questions.map(([q,a],i)=>{
+ <div><span className="label">Frequently asked questions</span><h2>{student?"FORGE questions, answered":"Your questions, answered"}</h2><p>{student?"Explore roadmaps, job matches and your proof profile.":"Learn how Aristotle and Sherlock fit into your hiring workflow."}</p><a className="btn primary" style={{marginTop:24}} href={student?"/signup":"/book-demo"}>{student?"Join early access":"Book a demo"}</a></div>
+ <div className="questions">{(student?students:questions).map(([q,a],i)=>{
  const open=active===i
  return <div className="question" key={q}>
  <h3><button id={"q"+i} aria-expanded={open} aria-controls={"a"+i} onClick={()=>set(open?null:i)}>{q}<Plus aria-hidden/></button></h3>

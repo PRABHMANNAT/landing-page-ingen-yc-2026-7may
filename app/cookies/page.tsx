@@ -1,3 +1,4 @@
+import EditorialCover from "@/components/EditorialCover"
 import {share} from "@/data/meta"
 
 import type { Metadata } from "next";
@@ -139,7 +140,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         <p>
           You can change your website analytics preference at any time in{" "}
           <a href="#preferences">Cookie settings</a>.
-          You can also clear this site&apos;s browser data to reset both saved preferences.
+          You can also clear this site&apos;s browser data to reset your preference.
         </p>
         <p>
           Most browsers also let you block or delete cookies (Chrome, Safari, Firefox,
@@ -195,7 +196,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function CookiesPage() {
   return (
-    <main className="legal">
+    <main className="legal"><EditorialCover photo="privacy"/>
 
 
 

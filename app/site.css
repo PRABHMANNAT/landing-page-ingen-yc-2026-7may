@@ -37,7 +37,7 @@
 .side h3{margin-bottom:24px}
 .side>div{display:flex;flex-direction:column;justify-content:center;font-size:clamp(19px,1.8vw,28px);letter-spacing:-.02em;line-height:1.25}
 .side a{font:12px/1.8 var(--mono);color:var(--ok);width:fit-content;align-self:flex-end;text-decoration:underline}
-.layers input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.layers{touch-action:pan-y;cursor:ew-resize}.layers input{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .layers:focus-within{outline:2px solid;outline-offset:2px}
 .proof a{position:relative;z-index:2}
 .divider{position:absolute;left:var(--divide);height:100%;width:1px;background:var(--ink);pointer-events:none}

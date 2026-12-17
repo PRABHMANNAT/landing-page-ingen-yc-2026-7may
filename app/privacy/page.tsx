@@ -1,3 +1,4 @@
+import EditorialCover from "@/components/EditorialCover"
 import {share} from "@/data/meta"
 
 import type { Metadata } from "next";
@@ -272,7 +273,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function PrivacyPage() {
   return (
-    <main className="legal">
+    <main className="legal"><EditorialCover photo="data"/>
 
 
 

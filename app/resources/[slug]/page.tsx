@@ -1,3 +1,4 @@
+import EditorialCover from "@/components/EditorialCover"
 import {share} from "@/data/meta"
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -42,7 +43,7 @@ export default async function ResourcePage({ params }: Props) {
   const documentation = studentDocumentation[slug];
 
   return (
-    <ArticlePage category="Resources" title={title} description={description}>
+    <><div>{slug==="ai-audit"&&<EditorialCover photo="audit"/>}</div><ArticlePage category="Resources" title={title} description={description}>
       {slug === "ai-audit" && <>
         <section>
           <h2>What to record in an AI review</h2>
@@ -97,6 +98,6 @@ export default async function ResourcePage({ params }: Props) {
           <Link href="/resources/help">contact the iNGEN team</Link>.
         </p>
       </section>
-    </ArticlePage>
+    </ArticlePage></>
   );
 }

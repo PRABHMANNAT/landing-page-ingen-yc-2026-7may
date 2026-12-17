@@ -2,11 +2,14 @@
 import {useRef,useState,useEffect} from "react"
 import {usePathname} from "next/navigation"
 import {Menu,X} from "lucide-react"
+import {useAudience} from "./AudienceContext"
 import Logo from "./Logo"
 
-const links = [["Product","/features"],["Pricing","/pricing"],["Students","/students"],["Docs","/resources"]]
+const links = [["Features","/features"],["Pricing","/pricing"]]
 export default function Navbar(){
  const path=usePathname()
+ const {audience,setAudience}=useAudience()
+ const switcher=path!=="/pricing"&&<div className="audience" role="group" aria-label="Audience">{(["recruiter","student"] as const).map(a=><button key={a} aria-pressed={audience===a} onClick={()=>{setAudience(a);sheet.current?.close()}}>{a==="student"?"For Students":"For Recruiters"}</button>)}</div>
  const sheet=useRef<HTMLDialogElement>(null)
  const [open,setOpen]=useState(false)
  useEffect(()=>{
@@ -16,11 +19,11 @@ export default function Navbar(){
   return ()=>wide.removeEventListener("change",close)
  },[])
  const items=links.map(([name,url])=><a key={url} href={url} aria-current={path===url?"page":undefined}>{name}</a>)
- return <header className="mast">
+ return <header className={"mast "+(path==="/"||path==="/students"?"dark":"")}>
  <div className="wrap bar">
  <a href="/" className="logo" aria-label="iNGEN home"><Logo/></a>
  <nav aria-label="Main">{items}</nav>
- <div className="actions">
+ {switcher}<div className="actions">
  <a className="book" href="/book-demo">Book a demo</a>
  <a className="btn primary" href="/signup">Join early access</a>
  <button className="menu" aria-label="Open menu" aria-controls="mobile" aria-expanded={open} onClick={()=>{sheet.current?.showModal();setOpen(true)}}><Menu/></button>
@@ -34,8 +37,9 @@ export default function Navbar(){
  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  }}>
  <button aria-label="Close menu" onClick={()=>sheet.current?.close()}><X/></button>
- <nav aria-label="Mobile" onClick={()=>sheet.current?.close()}>{items}<a href="/book-demo">Book a demo</a><a href="/signup">Join early access</a></nav>
+ <a className="logo" href="/"><Logo/></a>
+ <nav aria-label="Mobile" onClick={()=>sheet.current?.close()}>{items}<a href="/book-demo">Book a demo</a><a href="/signup">Join early access</a></nav>{switcher}
  </dialog>
- <noscript><nav className="fallback">{items}<a href="/book-demo">Book a demo</a></nav></noscript>
+ <noscript><nav className="fallback">{items}<a href="/students">For students</a><a href="/book-demo">Book a demo</a></nav></noscript>
  </header>
 }

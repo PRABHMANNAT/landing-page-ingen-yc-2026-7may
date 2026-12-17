@@ -33,7 +33,7 @@ export default function Demo(){
  const [source,show]=useState<string[]|null>(null)
  const dialog=useRef<HTMLDialogElement>(null)
  const timer=useRef<ReturnType<typeof setTimeout>>()
- useEffect(()=>()=>clearTimeout(timer.current),[])
+ useEffect(()=>{try{const prompt=sessionStorage.getItem("ingen.preview");if(prompt){change(prompt);search(prompt);sessionStorage.removeItem("ingen.preview")}}catch{}return ()=>clearTimeout(timer.current)},[])
  function search(text:string){
  clearTimeout(timer.current)
  if(!text.trim())return
