@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 const questions = [
   [
     "Who is iNGEN for?",
@@ -30,7 +30,7 @@ const questions = [
 const students = [
   [
     "What is FORGE?",
-    "A workspace for students to plan a project, keep work samples and prepare applications.",
+    "FORGE is a student workspace for planning projects and preparing applications. Save the work you want to share, then choose the examples that fit each role.",
   ],
   [
     "How does the roadmap work?",
@@ -38,7 +38,7 @@ const students = [
   ],
   [
     "How does job discovery work?",
-    "Columbus suggests jobs based on your target and work samples. Check each opening with the employer.",
+    "Columbus suggests jobs based on your target role and work samples. Open the employer’s listing to check requirements, location and application dates.",
   ],
   [
     "What should I put in my profile?",
@@ -46,7 +46,7 @@ const students = [
   ],
   [
     "Can I keep different applications separate?",
-    "Yes. Use Collections to group jobs, notes and work samples by target role.",
+    "Yes. Use Collections to group jobs, notes and work samples by role. You can keep a different version of your profile with each application.",
   ],
   [
     "What does readiness mean?",
@@ -54,8 +54,19 @@ const students = [
   ],
 ];
 export default function FAQ({ student = false }: { student?: boolean }) {
+  const resources = student
+    ? [
+        ["Plan your first project", "/resources/roadmap"],
+        ["Prepare a work sample", "/resources/profile"],
+        ["Ask about student access", "/resources/student-access"],
+      ]
+    : [
+        ["Read the hiring playbook", "/resources#hiring-playbook"],
+        ["See how proof is reviewed", "/trust"],
+        ["Contact the team", "mailto:contact@ingenworkspace.com"],
+      ];
   return (
-    <section className="section">
+    <section className="section home-faq">
       <div className="wrap split">
         <div>
           <span className="label">Frequently asked questions</span>
@@ -74,6 +85,17 @@ export default function FAQ({ student = false }: { student?: boolean }) {
           >
             {student ? "Join early access" : "Book a demo"}
           </a>
+          <nav
+            className="faq-resources"
+            aria-label="Further reading and support"
+          >
+            {resources.map(([text, url]) => (
+              <a href={url} key={url}>
+                {text}
+                <ArrowUpRight aria-hidden />
+              </a>
+            ))}
+          </nav>
         </div>
         <Questions items={student ? students : questions} />
       </div>

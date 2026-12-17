@@ -9,7 +9,7 @@ The final design follows the request to preserve the original sections and contr
 - The recruiter view at `/` and FORGE at `/students` share a glass header, hero prompt, integration strip, product tour, globe signup, FAQ and footer. The URL selects the audience. Recruiter pricing omits the switch. The student prompt opens the roadmap guide. The recruiter prompt opens the local sample on `/demo`.
 - The marquee contains 12 local brand marks. One masked track carries a second, accessibility-hidden copy. Hover or keyboard focus pauses the track. Reduced motion and disabled scripting show a static list. Asset credits are in `public/brands/icons-credits.json`.
 - Ten product views use real HTML and sample content. A brief, ranked results, evidence, interview questions and dashboard show recruiter tasks. The student workspace shows a roadmap, job discovery, proof profile, interview prep and collections. Keyboard tabs switch previews on wide screens. Narrower layouts expose every example in reading order.
-- The early access section has a glass panel, an interactive canvas globe with animated routes, drag rotation, pause and play, and a fallback image. It loads near the viewport, stops animating offscreen and respects reduced motion. Signup receipts use the stored position, including on a duplicate submission.
+- The early access section has a glass panel, an interactive canvas globe with scroll and drag rotation and a fallback image. It loads near the viewport, stops animating offscreen and respects reduced motion. Signup receipts use the stored position, including on a duplicate submission.
 - The mobile menu uses a modal dialog with focus containment, Escape and scroll lock. Header motion is isolated from section reveals. FAQ content remains visible without scripting. The booking fallback includes a two-minute silent sample walkthrough and an email action.
 - The scripted role search, draggable comparison and four-step walkthrough live on `/demo` alongside the original workspace preview. This keeps the homepage search and tour intact. The practice controls and all four recruiter pricing options remain. The plan switch changes the paid prices and the free plan has no billing line.
 - Added About, Changelog, Students and a Resources hub. Thin links redirect to fuller destinations. The pricing strip lists tasks instead of unverified customers. Titles, descriptions and share images are route-specific. The site uses early access language throughout.
@@ -27,7 +27,21 @@ The final design follows the request to preserve the original sections and contr
 | `components/pricing/TrustBar.tsx` | real data | Real pilots or customers and written logo permission |
 | `app/trust/page.tsx` | confirm with legal | Confirm retention periods, consent and dispute handling across jurisdictions. This review is independent of the feature flag. |
 
-## Checks
+## Landing page follow-up
+
+Both landing pages now explain each tour step with an example. A library search simulation shows how a late reply can overwrite the current result. A second section offers three interview questions. Recruiters get evaluation guidance and students get sample answers. The globe follows scroll or drag and stops at rest. Signup badges, pulsing markers and the pause control have been removed. Both FAQs include additional reading and support links. The footer has curved top corners and larger touch targets.
+
+The production build passed. The link checker verified 40 URLs, 236 fragments and 38 share images. Headless Chrome checked the two pages at 360, 390, 768, 954, 1024, 1215, 1440 and 1920 pixels. No page overflow, browser errors or automated axe violations were reported. Replay, keyboard question navigation, dragging, reduced motion and no-script access to the questions and answers were checked. No live signup or provider delivery was tested.
+
+| Review at 1215 × 686 | Recruiters | Students |
+| --- | --- | --- |
+| Project walkthrough | [Review a claim](review/recruiter-sample1215.jpg) | [Show the fix](review/student-sample1215.jpg) |
+| Interview | [Review prompts](review/recruiter-talk1215.jpg) | [Practise answers](review/student-talk1215.jpg) |
+| Early access | [Recruiter signup](review/recruiter-globe1215.jpg) | [FORGE signup](review/student-globe1215.jpg) |
+| FAQ | [Hiring resources](review/recruiter-faq1215.jpg) | [Student resources](review/student-faq1215.jpg) |
+| Footer | [Recruiter links](review/recruiter-end1215.jpg) | [Student links](review/student-end1215.jpg) |
+
+## Original rebuild checks
 
 - The production build prerendered 53 pages. TypeScript and `npm run check:links` passed. The crawler checked 39 URLs, 229 fragments and 38 share images. It checks local links and metadata. External services need separate testing.
 - Headless Chrome tested 18 routes at 360, 390, 768, 1024, 1440 and 1920 CSS pixels with no horizontal page overflow or console errors. Both landing pages were also reviewed at the annotated 954 × 686 size. Both tracks loaded all logo assets.
@@ -35,7 +49,7 @@ The final design follows the request to preserve the original sections and contr
 - A separate test SQLite database verified a first signup and a duplicate with the same position. No real signup or email was sent. The local production preview uses a separate `.waitlist.sqlite`. Live Google login, hosted Redis, notification delivery and live scheduling remain untested without provider settings. The [README](../README.md) lists the configuration.
 - Next reports 120 kB first-load JS on each landing page, including 103 kB of shared framework code. The dedicated demo page chunk is 7,490 bytes gzipped. Its 147 kB first load includes shared dependencies. The globe drawing code and coordinates load on demand.
 
-## Mobile measurements
+## Earlier mobile measurements before the landing page follow-up
 
 Lighthouse on localhost, simulated mobile settings in Chrome. The first run preceded the final contrast, logo loading and globe rendering changes. The second run used the final production build.
 
@@ -52,7 +66,7 @@ A separate browser test used 4× CPU throttling, 150 ms latency and approximatel
 
 The [visual checker log](design-review.md) records the remaining automated layout and copy findings, including rules that conflict with keeping the requested motion and navigation.
 
-## Review at the annotated size
+## Original review before the follow-up
 
 Captured in Chrome at 954 × 686 CSS pixels. The animated marquee and globe are shown at a single moment.
 

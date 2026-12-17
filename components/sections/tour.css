@@ -24,12 +24,18 @@
   text-wrap: balance;
 }
 .tour-intro p {
-  max-width: 610px;
+  max-width: 715px;
   margin: 22px auto 0;
   color: #49494d;
   font-size: clamp(17px, 1.5vw, 21px);
   line-height: 1.48;
   text-wrap: balance;
+}
+.tour-intro p + p {
+  margin-top: 14px;
+}
+.chapter p + p {
+  margin-top: 13px;
 }
 .tour-tabs {
   display: flex;

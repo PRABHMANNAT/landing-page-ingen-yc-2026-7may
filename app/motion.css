@@ -310,17 +310,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .guide-actions a,
-  .rotatable button,
   .tour-tabs button {
     transition: transform 160ms var(--ease-out);
   }
-  .guide-actions a:hover,
-  .rotatable button:hover {
+  .guide-actions a:hover {
     transform: translateY(-1px);
   }
   .guide-actions a:active,
-  .tour-tabs button:active,
-  .rotatable button:active {
+  .tour-tabs button:active {
     transform: scale(0.98);
   }
   .tour

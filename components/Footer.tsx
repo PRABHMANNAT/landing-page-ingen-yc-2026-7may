@@ -87,19 +87,22 @@ export default function Footer() {
         ["Changelog", "/changelog"],
         ["Contact", "mailto:contact@ingenworkspace.com"],
         ["Book a demo", "/book-demo"],
-        ["Try the live preview", "/demo"],
+        [
+          "Try the live preview",
+          audience === "student" ? "/demo?view=student" : "/demo",
+        ],
       ],
     } satisfies FooterGroup,
   ];
 
   return (
     <footer className="relative overflow-hidden bg-brand-deep text-white">
-      <div className="mx-auto max-w-[1320px] px-6 pb-10 pt-16">
-        <div className="grid grid-cols-2 gap-8 border-b border-white/10 pb-12 md:grid-cols-4">
+      <div className="footer-inner">
+        <div className="footer-links">
           {groups.map(({ title, links }) => (
             <div key={title}>
-              <h2 className="label-mono mb-4 text-white/65">{title}</h2>
-              <ul className="space-y-2.5 text-[13px]">
+              <h2 className="mb-4">{title}</h2>
+              <ul className="text-[15px]">
                 {links.map(([label, href]) => (
                   <li key={label}>
                     <Link

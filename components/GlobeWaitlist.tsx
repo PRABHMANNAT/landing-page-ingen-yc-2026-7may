@@ -3,7 +3,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 
 import Link from "next/link";
-import { useAudience } from "./AudienceContext";
 import "./orbit.css";
 import RotatingEarth from "./ui/RotatingEarth";
 
@@ -223,17 +222,10 @@ function RecruiterWaitlistForm() {
   // Shared glassmorphism button shell
   const glassBtn =
     "group w-full inline-flex items-center justify-center gap-3 disabled:opacity-60";
-  const Eyebrow = (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-medium tracking-[0.18em] uppercase text-brand-lavender backdrop-blur-md">
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand-lavender shadow-[0_0_10px_2px_rgba(176,84,231,0.7)]" />
-      iNGEN
-    </span>
-  );
 
   if (status === "success") {
     return (
       <div className="space-y-6">
-        {Eyebrow}
         <h2 className="font-display text-[40px] md:text-[52px] leading-[1.02] tracking-tightest text-white">
           <span role="status" className="receipt">
             {receipt.duplicate ? "Already on the list" : "On the list"}
@@ -248,26 +240,8 @@ function RecruiterWaitlistForm() {
           when your spot is ready.
         </p>
         <div className="pt-2">
-          <Link
-            href={SIGNUP_URL}
-            className="inline-flex items-center gap-2 rounded-full border border-brand-lavender/40 bg-brand-lavender/[0.12] px-4 py-2 text-[13px] font-medium text-brand-lavender backdrop-blur-md transition-all duration-300 hover:bg-brand-lavender/20 hover:border-brand-lavender/70 hover:shadow-[0_8px_24px_-10px_rgba(176,84,231,0.55)]"
-          >
-            Continue to waitlist page
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden
-            >
-              <path
-                d="M5 12h14M13 6l6 6-6 6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+          <Link href={SIGNUP_URL} className="inline-signup">
+            View the signup page
           </Link>
         </div>
       </div>
@@ -276,15 +250,13 @@ function RecruiterWaitlistForm() {
 
   return (
     <div className="space-y-7">
-      {Eyebrow}
-
       <h2 className="font-display text-[40px] md:text-[52px] leading-[1.02] tracking-tightest text-white">
         Join early access
       </h2>
 
       <p className="text-[16px] leading-relaxed max-w-md text-white/75">
-        Start with a role brief. Review the work behind each application and
-        plan your first interview.
+        Join the recruiter waitlist. We’ll email you when you can bring your
+        first role into iNGEN.
       </p>
 
       <div className="flex flex-col gap-3 max-w-md pt-1">
@@ -331,7 +303,7 @@ function RecruiterWaitlistForm() {
               className={`flex items-center gap-2 rounded-xl border bg-white/[0.06] p-1.5 backdrop-blur-xl transition-all duration-300 ${
                 error
                   ? "border-red-400/60 shadow-[0_0_0_3px_rgba(239,68,68,0.12)]"
-                  : "border-white/15 focus-within:border-brand-lavender/70 focus-within:shadow-[0_0_0_3px_rgba(176,84,231,0.18)]"
+                  : "border-white/15 focus-within:border-white"
               }`}
             >
               <input
@@ -353,7 +325,7 @@ function RecruiterWaitlistForm() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-white px-4 text-[13px] font-semibold text-brand-ink transition-all duration-200 hover:bg-brand-lavender hover:text-white hover:shadow-[0_8px_24px_-10px_rgba(176,84,231,0.7)] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-white px-4 text-[13px] font-semibold text-brand-ink transition-all duration-200 hover:bg-white/90 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === "submitting" ? "Joining…" : "Join"}
               </button>
@@ -383,37 +355,7 @@ function RecruiterWaitlistForm() {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4 text-sm text-white/75">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand-lavender shadow-[0_0_8px_1px_rgba(176,84,231,0.6)]" />
-          We’ll email you when access opens.
-        </span>
-
-        <Link
-          href={SIGNUP_URL}
-          className="group inline-flex items-center gap-1.5 rounded-full border border-brand-lavender/40 bg-brand-lavender/[0.12] px-3 py-1 text-[12px] font-medium text-brand-lavender backdrop-blur-md transition-all duration-300 hover:bg-brand-lavender/25 hover:border-brand-lavender/80 hover:text-white hover:shadow-[0_8px_24px_-10px_rgba(176,84,231,0.6)]"
-        >
-          Open signup
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden
-            className="transition-transform duration-300 group-hover:translate-x-0.5"
-          >
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Link>
-      </div>
-
-      <p className="text-[11.5px] text-white/50 pt-1">
+      <p className="signup-terms">
         By proceeding, you agree to our{" "}
         <Link
           href="/terms"
@@ -467,7 +409,6 @@ function StudentWaitlistForm() {
   if (submitted) {
     return (
       <div className="space-y-3">
-        <span className="label-mono text-forge-amber">Early access</span>
         <h2 className="font-display text-[30px] sm:text-[36px] md:text-[40px] lg:text-[46px] leading-[1.05] tracking-tightest text-forge-ink">
           <span role="status" className="receipt">
             {receipt.duplicate ? "Already on the list" : "On the list"}
@@ -485,13 +426,12 @@ function StudentWaitlistForm() {
 
   return (
     <div className="space-y-5 forge-form">
-      <span className="label-mono text-[#865122]">Early access</span>
       <h2 className="font-display text-[30px] sm:text-[36px] md:text-[40px] lg:text-[46px] leading-[1.05] tracking-tightest text-forge-ink">
         Join FORGE early access
       </h2>
       <p className="text-[15px] sm:text-[16px] leading-relaxed max-w-md text-forge-ink/70">
-        Build a roadmap with Aristotle, find roles with Columbus and keep each
-        application in Collections.
+        Tell us where to send your invitation. When access opens, you can start
+        with a target role and build a project plan around it.
       </p>
 
       <form
@@ -529,33 +469,33 @@ function StudentWaitlistForm() {
 /*                                Section shell                                */
 /* -------------------------------------------------------------------------- */
 
-export default function GlobeWaitlist() {
-  const { audience } = useAudience();
-  const student = audience === "student";
+export default function GlobeWaitlist({ student }: { student: boolean }) {
   return (
     <section className="waitlist" aria-label="Early access">
       <div className="orbit-panel">
         <div className="world">
           <RotatingEarth
-            key={audience}
+            key={student ? "student" : "recruiter"}
             tone={student ? "light" : "dark"}
             interactive
           />
-          <div className="world-text">
-            {student ? (
-              <>
-                <h3>From first project to first job.</h3>
-                <p>Plan your path. Show your work. Find the right role.</p>
-              </>
-            ) : (
-              <Link href={SIGNUP_URL}>
-                Join early access <span aria-hidden>↗</span>
-              </Link>
-            )}
-          </div>
+          {student && (
+            <div className="world-text">
+              <h3>From first project to first job.</h3>
+              <p>
+                Choose a role, plan a project and keep a record of what you
+                build.
+              </p>
+            </div>
+          )}
         </div>
         <div className="invite">
           {student ? <StudentWaitlistForm /> : <RecruiterWaitlistForm />}
+          <noscript>
+            <a href="/signup" className="inline-signup">
+              Open signup
+            </a>
+          </noscript>
         </div>
       </div>
     </section>

@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 import type { createEarth } from "./earth";
 export default function RotatingEarth({
   tone,
@@ -12,7 +11,6 @@ export default function RotatingEarth({
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<ReturnType<typeof createEarth>>(undefined);
   const [ready, setReady] = useState(false);
-  const [paused, pause] = useState(false);
   const [reduced, setReduced] = useState(false);
   const start = useRef<number | null>(null);
   const student = tone === "light";
@@ -56,7 +54,28 @@ export default function RotatingEarth({
   }, [student]);
   useEffect(() => {
     const el = canvas.current;
-    if (!el || !ready || reduced || paused) return;
+    if (!el || !ready || reduced) return;
+    // On landing pages the motion follows the reader and stops when scrolling stops.
+    if (interactive) {
+      let pending = 0;
+      const move = () => {
+        pending = 0;
+        const { top, height } = el.getBoundingClientRect();
+        if (top > innerHeight || top + height < 0) return;
+        scene.current?.seek((innerHeight - top) / (innerHeight + height));
+      };
+      const schedule = () => {
+        if (!pending) pending = requestAnimationFrame(move);
+      };
+      move();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      return () => {
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+        cancelAnimationFrame(pending);
+      };
+    }
     let frame = 0;
     const tick = (now: number) => {
       scene.current?.tick(now);
@@ -71,10 +90,9 @@ export default function RotatingEarth({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [paused, reduced, ready]);
+  }, [interactive, reduced, ready]);
   const release = () => {
     start.current = null;
-    scene.current?.hold(false);
   };
   return (
     <div className={"earth " + (interactive ? "rotatable" : "")}>
@@ -98,13 +116,11 @@ export default function RotatingEarth({
           if (!interactive) return;
           start.current = e.clientX;
           e.currentTarget.setPointerCapture(e.pointerId);
-          scene.current?.hold(true);
         }}
         onPointerMove={(e) => {
           if (start.current === null) return;
           scene.current?.turn(
             ((start.current - e.clientX) * 4) / e.currentTarget.clientWidth,
-            paused || reduced,
           );
           start.current = e.clientX;
         }}
@@ -112,15 +128,6 @@ export default function RotatingEarth({
         onPointerUp={release}
         onPointerCancel={release}
       />
-      {interactive && ready && !reduced && (
-        <button
-          type="button"
-          aria-label={paused ? "Play globe" : "Pause globe"}
-          onClick={() => pause(!paused)}
-        >
-          {paused ? <Play size={16} /> : <Pause size={16} />}
-        </button>
-      )}
     </div>
   );
 }

@@ -60,12 +60,11 @@ export default function ToolMarquee({ student }: { student: boolean }) {
           ? "Every piece of proof, in one profile."
           : "The tools your team uses."}
       </h2>
-      {student && (
-        <p>
-          Bring project links and work samples together. Check each job with the
-          original employer before applying.
-        </p>
-      )}
+      <p>
+        {student
+          ? "Keep the project link, a short description and your contribution together. That way a reviewer knows what to open and where to look."
+          : "A candidate might share a repository, a project write-up and a résumé. Keep those sources with the role so the next interviewer can pick up where you left off."}
+      </p>
       <p className="soon">Integrations coming soon</p>
       <Track />
       {SHOW_UNVERIFIED && (

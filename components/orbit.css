@@ -86,23 +86,6 @@
 .rotatable canvas:active {
   cursor: grabbing;
 }
-.rotatable button {
-  position: absolute;
-  right: 4%;
-  bottom: 13%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid #ffffff40;
-  background: #ffffff10;
-  backdrop-filter: blur(16px);
-  color: white;
-}
-.rotatable button:hover {
-  background: #ffffff26;
-}
 .world-text {
   text-align: center;
   position: relative;
@@ -121,31 +104,15 @@
   font-size: 16px;
   text-shadow: 0 1px 4px #0008;
 }
-.world-text a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  border-radius: 100px;
-  border: 1px solid #ffffff50;
-  padding: 8px 20px;
-  background: #ffffff12;
-  backdrop-filter: blur(15px);
-}
-.world-text a span {
-  font-size: 20px;
-}
 .invite {
   color: white;
   isolation: isolate;
-  border: 1px solid #ffffff36;
+  border: 1px solid #ffffff20;
   border-radius: clamp(24px, 2.5vw, 40px);
   padding: clamp(28px, 3.4vw, 56px);
-  background: linear-gradient(125deg, #ffffff1f, #ffffff0a), #12151a61;
+  background: #16191d9c;
   backdrop-filter: blur(32px) saturate(140%);
-  box-shadow:
-    inset 0 1px 0 #ffffff2b,
-    0 26px 54px #0003;
+  box-shadow: inset 0 1px #ffffff0d;
   overflow-wrap: anywhere;
 }
 .invite h2 {
@@ -163,20 +130,6 @@
 .invite > div > p:first-of-type {
   font-size: 17px;
 }
-.invite > div > span:first-child {
-  font: 550 14px/1.3 var(--sans);
-  letter-spacing: 0;
-  color: #ffb593;
-  text-transform: none;
-  background: none;
-  padding: 0;
-  border: 0;
-  box-shadow: none;
-}
-.invite > div > span:first-child span {
-  background: var(--signal);
-  box-shadow: none;
-}
 .invite button {
   font-family: var(--sans);
   box-shadow: none;
@@ -193,9 +146,7 @@
 .invite .text-white\/75 {
   color: #e0e1e7;
 }
-.invite .text-brand-lavender {
-  color: #ffcdb8;
-}
+
 .invite .forge-form form {
   display: flex;
   align-items: stretch;
@@ -295,10 +246,7 @@
   .world-text p {
     margin-top: 8px;
   }
-  .rotatable button {
-    right: 0;
-    bottom: 12%;
-  }
+
   .invite .max-w-md {
     max-width: none;
   }
@@ -326,5 +274,32 @@
   .orbit-panel:before,
   .earth.rotatable {
     transform: none;
+  }
+}
+
+.invite .signup-terms {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #d9d9de;
+}
+.invite .inline-signup {
+  display: inline-flex;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  align-items: center;
+  min-height: 44px;
+}
+.invite button[type="button"].group:first-child {
+  background: #fff;
+  color: #17171b;
+}
+.invite button[type="button"].group:first-child:hover {
+  background: #edeef0;
+}
+@media (scripting: none) {
+  .invite .space-y-7 > div,
+  .invite form {
+    display: none;
   }
 }

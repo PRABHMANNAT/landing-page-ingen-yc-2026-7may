@@ -2,14 +2,13 @@
 import { type ReactNode, useState, useRef, useEffect } from "react";
 import {
   ArrowUpRight,
-  Check,
   FileText,
+  Folder,
   Map,
   Search,
   ChartNoAxesColumn,
   MessageSquareText,
   PanelsTopLeft,
-  Folder,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -135,6 +134,24 @@ const students: Step[] = [
     <Overview student key="saved" />,
   ],
 ];
+
+const examples = {
+  recruiter: [
+    "For a frontend hire, agree on a task like making search work with a keyboard. That gives everyone a concrete example to look for.",
+    "Open a project that looks relevant. Check which part the candidate built before you compare it with another person’s work.",
+    "A pull request can show who fixed a bug. If the résumé also says they led the release, ask how they coordinated it.",
+    "If a candidate changed the way a page loads, ask what slowed it down and how they knew the change helped.",
+    "Before the next team meeting, look for interviews that still need feedback. Decide who will follow up and what the team needs to learn.",
+  ],
+  student: [
+    "If you want a frontend role, try building a search page. Start with the layout, then add filters and test the keyboard controls.",
+    "Open the original job listing and compare its requirements with your projects. Choose an example you can explain in detail.",
+    "For a group project, describe the feature you owned and credit your teammates. Link to the change so someone can follow your reasoning.",
+    "Pick a bug you remember well. Walk through what you noticed, the first thing you tried and how you checked the fix.",
+    "A frontend application might lead with your interface work. For a testing role, use the same project to show the cases you covered.",
+  ],
+};
+
 export default function HowItWorks({ student = false }: { student?: boolean }) {
   const steps = student ? students : recruiter;
   const [active, set] = useState(0);
@@ -159,8 +176,13 @@ export default function HowItWorks({ student = false }: { student?: boolean }) {
           </h2>
           <p>
             {student
-              ? "Plan your learning with Aristotle, find roles with Columbus and keep your best work ready to share."
-              : "Aristotle helps you define the role. Sherlock checks the work behind the application. Your team decides who to hire."}
+              ? "Start with a job you’d like to do. Aristotle helps you break the skills in the listing into projects you can finish alongside your studies."
+              : "Start with the work your new hire needs to do. Aristotle turns that conversation into a brief your team can use to compare applications."}
+          </p>
+          <p>
+            {student
+              ? "As you build, save your code, demos and notes in FORGE. Columbus helps you find openings where those projects illustrate a skill the employer needs."
+              : "Sherlock connects claims to work samples and highlights what still needs a conversation. Interviewers can look at the same sources before your team decides who to hire."}
           </p>
         </div>
         {tabs && (
@@ -214,6 +236,7 @@ export default function HowItWorks({ student = false }: { student?: boolean }) {
                 </div>
                 <h3>{title}</h3>
                 <p>{body}</p>
+                <p>{examples[student ? "student" : "recruiter"][i]}</p>
                 <div className="guide-actions">
                   <a href={href}>
                     {link}

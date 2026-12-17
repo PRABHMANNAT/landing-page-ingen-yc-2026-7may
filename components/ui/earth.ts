@@ -117,9 +117,7 @@ export function createEarth(
   base.fillRect(0, 0, 820, 820);
   base.restore();
   let angle = 1.12,
-    spin = 0,
-    clock = 0,
-    held = false,
+    drag = 0,
     previous = 0;
   function draw() {
     const sin = Math.sin(angle),
@@ -159,67 +157,27 @@ export function createEarth(
     }
     ctx.fillStyle = "#e4edf8d9";
     ctx.fill();
-    for (const [i, arc] of arcs.entries()) {
+    for (const arc of arcs) {
       ctx.lineWidth = 1.5;
       ctx.strokeStyle = "#ffc19787";
       stroke(arc);
-      const phase = ((clock / 3200 + i * 0.367) % 1) * 79;
-      const at = Math.floor(phase),
-        t = phase - at;
-      const a = project(arc[at]),
-        b = project(arc[at + 1]);
-      if (a[2] < 0) continue;
-      const x = a[0] + (b[0] - a[0]) * t,
-        y = a[1] + (b[1] - a[1]) * t;
-      ctx.beginPath();
-      dot(x, y, 3.4);
-      ctx.fillStyle = "#fff9e7";
-      ctx.shadowColor = accent;
-      ctx.shadowBlur = 10;
-      ctx.fill();
-      ctx.shadowBlur = 0;
     }
-    nodes.forEach((point, i) => {
-      const [x, y, d] = project(point);
-      if (d < 0) return;
-      const pulse = (clock / 2600 + i * 0.19) % 1;
-      ctx.beginPath();
-      dot(x, y, 5);
-      ctx.fillStyle = accent;
-      ctx.fill();
-      ctx.strokeStyle = "#fff6dd";
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      ctx.globalAlpha = 1 - pulse;
-      ctx.beginPath();
-      dot(x, y, 7 + pulse * 18);
-      ctx.strokeStyle = accent;
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    });
   }
   function tick(now: number) {
     const elapsed = previous ? Math.min(40, now - previous) : 0;
     previous = now;
-    clock += elapsed;
-    if (!held) {
-      angle += elapsed * (0.000105 + spin);
-      spin *= Math.exp(-elapsed / 470);
-    }
+    angle += elapsed * 0.000105;
     draw();
   }
-  function turn(delta: number, redraw: boolean) {
-    angle += delta;
-    spin = Math.min(0.002, Math.max(-0.002, delta * 0.045));
-    if (redraw) draw();
+
+  function seek(progress: number) {
+    angle = 1.12 + drag + (progress - 0.5) * 1.65;
+    draw();
   }
-  return {
-    tick,
-    turn,
-    hold(value: boolean) {
-      held = value;
-      if (value) spin = 0;
-    },
-    draw,
-  };
+  function turn(delta: number) {
+    drag += delta;
+    angle += delta;
+    draw();
+  }
+  return { tick, turn, seek, draw };
 }

@@ -37,7 +37,7 @@ export function mount() {
   );
   document
     .querySelectorAll(
-      ".tools h2,.tour article:not([hidden]),.waitlist .invite,.waitlist .world-text,.question,.features article,.workflow:not(.pinned) .frame",
+      ".tools h2,.tour article:not([hidden]),.case-copy,.sample-display,.prompt-reader,.waitlist .invite,.waitlist .world-text,.question,.features article,.workflow:not(.pinned) .frame",
     )
     .forEach((el) => observer.observe(el));
   let raf = 0;
