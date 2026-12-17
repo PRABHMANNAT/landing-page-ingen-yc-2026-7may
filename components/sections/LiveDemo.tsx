@@ -15,7 +15,7 @@ type Page = {
 const BASE = "https://ingen-hrandstudent.vercel.app";
 
 const PAGES: Page[] = [
-  { key: "sherlock",   label: "Sherlock",   path: "/analyse-profile", accent: "#6B2F8E" },
+  { key: "sherlock",   label: "Sherlock",   path: "/analyse-profile", accent: "#753f2b" },
   { key: "aristotle",  label: "Aristotle",  path: "/job-brief",       accent: "#F5A623" },
   { key: "chat",       label: "Chat",       path: "/chat",            accent: "#2E7DAF" },
   { key: "interviews", label: "Interviews", path: "/interviews",      accent: "#0E8F6E" },
@@ -232,7 +232,7 @@ export default function LiveDemo() {
 
         {/* Browser frame — chrome and iframe are siblings; no overlap */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

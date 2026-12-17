@@ -396,7 +396,7 @@ function WaitlistPanel() {
             disabled={status === "submitting"}
             className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-md bg-brand-purple text-[14px] font-medium text-white hover:bg-brand-purple/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {status === "submitting" ? "Joining…" : "Join waiting list"}
+            {status === "submitting" ? "Joining…" : "Join early access"}
           </button>
           <button
             type="button"

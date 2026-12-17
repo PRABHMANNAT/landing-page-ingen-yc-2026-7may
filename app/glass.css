@@ -72,18 +72,8 @@ body{font-family:var(--sans);letter-spacing:-.01em}
 .mini-track{min-width:0;width:100%;overflow:hidden;padding:18px;border-radius:20px;background:var(--glass-light);text-align:center;font-size:14px}
 .mini-track .track-mask{margin-top:12px}
 .mini-track li{font-size:14px;padding:5px 12px}
-.tour,.pricing,.features,.auth-page{background:radial-gradient(ellipse at 78% 8%,#ffe9df,transparent 26%),linear-gradient(140deg,#edeff2,#f9f9fb 52%,#e3e6eb)}
-.tour{padding-block:64px}
-.tour>div.flex{width:min(92%,1240px);margin:auto;border-radius:32px;overflow:hidden;background:var(--glass-light);border:1px solid white;box-shadow:0 18px 70px #2629380d}
-.tour [role=tablist]{justify-content:space-evenly;background:#ffffff75}
-.tour [role=tablist] button{justify-content:center;max-width:none}
-.tour [role=tab][aria-selected=false]{color:#58595e}
-.tour [role=tab][aria-selected=true]{background:#ffffff80}
-.tour [role=tablist]>[aria-hidden=true]{flex:none;width:0}
-.tour .hatched-on-color,.tour .hatched{background:linear-gradient(120deg,#12121369,#12121340),url('/glass.webp') 50% 100%/cover!important}
-.tour .grid-cols-2>.bg-white,.features section,.pricing section.bg-brand-bg{background:transparent}
-.tour .rounded-xl.bg-white{background:#fffffff0;backdrop-filter:var(--frost);border-color:#ffffffb3;border-radius:20px;color:var(--ink)}
-.tour .rounded-xl.bg-white .truncate{white-space:normal;overflow-wrap:anywhere}
+.pricing,.features,.auth-page{background:radial-gradient(ellipse at 78% 8%,#ffe9df,transparent 26%),linear-gradient(140deg,#edeff2,#f9f9fb 52%,#e3e6eb)}
+.features section,.pricing section.bg-brand-bg{background:transparent}
 .waitlist.bg-brand-deep,.promo{background:#050506 url('/glass.webp') center bottom/cover no-repeat}
 .waitlist .order-1>div{border:1px solid #ffffff45;border-radius:28px;padding:clamp(20px,3vw,42px);backdrop-filter:var(--frost);box-shadow:var(--edge)}
 .waitlist.bg-brand-deep .order-1>div{background:#171719b3}
@@ -147,13 +137,13 @@ footer a{font-size:15px}
  .landing{padding:144px 20px 88px;min-height:750px;background-size:130% 92%}
  .landing p{max-width:520px}
  .tour{padding-top:18px}
- .tour article{max-width:640px;margin:auto}
- .tour article>.rounded-xl{background:#202226!important}
- .tour article .rounded-xl{padding:14px}
+
+
+
  .waitlist .order-1>div{overflow-wrap:anywhere}
 }
 @media(max-width:620px){
- .landing{padding:134px 18px 104px;min-height:calc(100svh - 12px);background-size:142% 58%}
+ .landing{padding:134px 18px 104px;min-height:100svh;background-size:142% 58%}
  .landing h1{font-size:clamp(55px,15vw,76px);line-height:.99;letter-spacing:-.055em}
  .landing p{font-size:18px;line-height:1.42;margin-top:22px;text-wrap:pretty}
  .mast .wrap.bar{width:calc(100% - 24px)}
@@ -191,9 +181,34 @@ footer a{font-size:15px}
  .hero-content{min-width:0}
  html{scroll-padding-top:155px}
  .mast:has(.bar>.audience) #mobile .audience{display:none}
- .tour .rounded-xl.bg-white{background:#ffffffed!important}
+
 }
 @media(max-width:620px){.landing{background-size:123% 55%}.prompt{margin-top:45px}}
 @media(scripting:none){.audience,.bar>.audience{display:none}.fallback{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;text-align:center}.mast{position:relative}.question button{cursor:default}.mast .bar>.audience{display:none}}
 
 @media(max-width:600px){.tour article{padding-inline:16px}.tour article .rounded-xl{padding:12px}.tour article .rounded-xl *{overflow-wrap:anywhere}.bar .btn{min-height:44px}.audience button{min-height:40px}}
+
+footer .wordmark{color:#8f8f94}
+
+
+@media(max-width:1023px){
+
+ .landing .glass{backdrop-filter:blur(12px) saturate(1.25)}
+}
+@media(max-width:480px){
+ .hero-buttons{flex-wrap:wrap}
+ .hero-buttons .btn{padding-inline:12px}
+}
+
+.bar .logo{min-height:44px}
+.audience button{min-height:44px}
+.tools-main{background:#f5f5f7;padding:clamp(74px,8vw,120px) 0 40px}
+.tools-main h2{font-size:clamp(34px,4vw,58px);letter-spacing:-.045em}
+.tools-main .soon{font-size:15px;font-weight:530;color:#515157}
+.tools-main .branded{margin-top:28px;padding-block:18px}
+.branded li{display:flex;align-items:center;gap:12px;border:none;background:none;color:#1b1b1d;font-weight:640;font-size:25px;letter-spacing:-.04em;padding:10px 22px;margin:0 9px}
+.branded img{width:34px;height:34px;object-fit:contain}
+.branded img[src$=".png"]{border-radius:7px}
+.mini-track .branded li{padding:4px;font-size:15px;gap:6px}
+.mini-track .branded img{width:20px;height:20px}
+@media(max-width:640px){.branded li{font-size:20px;gap:9px;margin:0 5px;padding-inline:14px}.branded img{width:28px;height:28px}}

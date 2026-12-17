@@ -6,7 +6,7 @@ import {
   useEffect,
   useRef,
 } from "react";
-import { motion } from "framer-motion";
+
 import Link from "next/link";
 import { useAudience } from "./AudienceContext";
 import RotatingEarth from "./ui/RotatingEarth";
@@ -320,7 +320,7 @@ function RecruiterWaitlistForm() {
               }`}
             >
               <input
-                type="email"
+                type="email" aria-label="Email address"
                 inputMode="email"
                 autoComplete="email"
                 autoFocus
@@ -536,12 +536,8 @@ export default function GlobeWaitlist() {
 
       <div className="mx-auto max-w-[1320px] px-5 sm:px-6 py-14 sm:py-20 md:py-24 relative">
         <div className="grid md:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-center">
-          <motion.div
+          <div
             className="order-2 md:order-1 relative flex flex-col items-center justify-center"
-            initial={false}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
           >
             <div className="relative w-full flex items-center justify-center h-[280px] sm:h-[360px] md:h-[460px] lg:h-[520px]">
               <RotatingEarth key={isStudent ? "light" : "dark"} tone={isStudent ? "light" : "dark"} />
@@ -585,7 +581,7 @@ export default function GlobeWaitlist() {
                 </Link>
               </div>
             )}
-          </motion.div>
+          </div>
 
           <div className="order-1 md:order-2">
             {isStudent ? <StudentWaitlistForm /> : <RecruiterWaitlistForm />}

@@ -62,7 +62,8 @@ export default function RotatingEarth({ tone }: { tone: "dark" | "light" }) {
     ocean.addColorStop(1, dark);
     let frame = 0;
     let last = 0;
-    let visible = true;
+    let visible = false;
+    let started = false;
     let land: Point[] = [];
 
     function draw(angle: number) {
@@ -127,10 +128,12 @@ export default function RotatingEarth({ tone }: { tone: "dark" | "light" }) {
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && !started) { started=true; loadLand(); }
       cancelAnimationFrame(frame);
       if (visible && land.length) frame = requestAnimationFrame(animate);
     });
     observer.observe(element);
+    function loadLand(){
     fetch("/editorial/globe-land.json", { signal: request.signal })
       .then(response => {
         if (!response.ok) throw new Error("Land data unavailable");
@@ -145,6 +148,7 @@ export default function RotatingEarth({ tone }: { tone: "dark" | "light" }) {
       })
       .catch(() => { /* The prerendered globe remains visible if land data fails. */ });
 
+    }
     return () => {
       request.abort();
       observer.disconnect();

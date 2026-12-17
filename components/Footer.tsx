@@ -78,7 +78,7 @@ export default function Footer() {
             <Link href="/" aria-label="iNGEN home"><Logo light /></Link>
             <span>© 2026 iNGEN · Proof-first hiring</span>
           </div>
-          <PolicyLinks />
+          <PolicyLinks /><p className="w-full text-white/80">Product names and logos are trademarks of their owners.</p>
         </div>
       </div>
     </footer>

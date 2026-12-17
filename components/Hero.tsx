@@ -1,7 +1,9 @@
 "use client"
+import {preload} from "react-dom"
 import {useState} from "react"
 import {ArrowUpRight,ArrowRight,Search,Layers3} from "lucide-react"
 export default function Hero({student}:{student:boolean}){
+ preload("/glass.webp",{as:"image",fetchPriority:"high"})
  const [query,set]=useState("")
  return <section className="landing" data-enter>
  <div className="hero-content">
