@@ -42,3 +42,5 @@
 @media(prefers-reduced-motion:reduce),(scripting:none){
 .track-mask{mask-image:none}.track,.track ul{width:auto;flex-wrap:wrap;justify-content:center;row-gap:12px}
 .track ul[aria-hidden=true]{display:none}.track{animation:none}}
+
+.receipt{display:inline-block;animation:certify 280ms var(--ease-out);overflow-wrap:anywhere}
