@@ -1,3 +1,4 @@
+import "../product.css";
 import { pageMeta } from "@/data/meta";
 import FeaturesShell from "@/components/features/FeaturesShell";
 export const metadata = pageMeta(

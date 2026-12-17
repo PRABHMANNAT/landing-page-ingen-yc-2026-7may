@@ -1,10 +1,22 @@
 "use client";
 
+import { useState } from "react";
+import {
+  Brief,
+  Matches,
+  Report,
+  Pack,
+  Overview,
+  Roadmap,
+  Window,
+} from "../sections/ProductWindows";
 import Link from "next/link";
 import {
   ArrowUpRight,
   CalendarCheck2,
   ChevronDown,
+  Check,
+  ChevronRight,
   ClipboardList,
   FileCheck2,
   FolderKanban,
@@ -183,132 +195,219 @@ const studentFeatures: Feature[] = [
   },
 ];
 
-function FeatureCard({ feature }: { feature: Feature }) {
-  const Icon = feature.icon;
-  const documentation = studentDocumentation[feature.guide];
-  const steps = documentation?.labels ?? platformGuides[feature.guide].steps;
-
+function Preview({ student, index }: { student: boolean; index: number }) {
+  if (student) {
+    switch (index) {
+      case 0:
+        return <Roadmap />;
+      case 1:
+        return <Matches student />;
+      case 2:
+        return <Report student />;
+      case 3:
+        return <Overview student />;
+      case 4:
+        return (
+          <Window agent="Aristotle" title="Project chat">
+            <div className="sample-chat">
+              <p>How can I show my work on the search page?</p>
+              <b>Aristotle</b>
+              <p>
+                Link the change you made. Explain how you tested keyboard
+                navigation and what you learned from the results.
+              </p>
+              <p>Can I add a short demo?</p>
+              <b>Aristotle</b>
+              <p>Yes. Show the search, the filters and the empty state.</p>
+            </div>
+          </Window>
+        );
+    }
+  } else {
+    switch (index) {
+      case 0:
+        return <Overview />;
+      case 1:
+        return <Brief />;
+      case 2:
+        return <Matches />;
+      case 3:
+        return <Report />;
+      case 4:
+        return <Pack />;
+    }
+  }
+  const rows = student
+    ? [
+        ["Appearance", "Light"],
+        ["Learning plan", "Frontend Engineer"],
+        ["Current collection", "Frontend roles"],
+      ]
+    : [
+        ["Role planning", "Aristotle"],
+        ["Evidence review", "Sherlock"],
+        ["Search location", "Sydney, remote"],
+      ];
   return (
-    <article className="flex min-w-0 flex-col self-start rounded-2xl border border-[#e4dbcf] bg-white p-5 shadow-[0_12px_28px_-25px_rgba(57,36,22,0.35)] sm:p-6">
-      <div className="flex items-center gap-3.5">
-        <div className="grid size-12 shrink-0 place-items-center rounded-xl border border-[#e8dac8] bg-[#f5eadc] text-[#694833]">
-          <Icon size={23} strokeWidth={1.65} aria-hidden />
-        </div>
-        <div className="min-w-0">
-          <p className="text-xs font-medium text-[#755747]">{feature.label}</p>
-          <h3 className="mt-0.5 font-display text-xl leading-6 text-brand-ink">
-            {feature.title}
-          </h3>
-        </div>
+    <Window agent={student ? "FORGE" : "iNGEN"} title="Workspace">
+      <div className="file-heading">
+        <strong>Preferences</strong>
+        <SlidersHorizontal />
       </div>
-      <p className="mt-4 text-sm leading-6 text-brand-muted">
-        {feature.description}
-      </p>
-      <ul className="mt-4 space-y-2 border-l border-[#e5d5c4] pl-3 text-sm leading-5 text-[#594e45]">
-        {feature.details.map((detail) => (
-          <li key={detail}>{detail}</li>
+      <dl className="sample-settings">
+        {rows.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
         ))}
-      </ul>
-      <details className="group/preview mt-5 rounded-xl border border-[#ebe2d6] bg-[#fcfaf6] px-3 group-open/preview:pb-3">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-[#714c37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#87503c] [&::-webkit-details-marker]:hidden">
-          Try the workflow
-          <ChevronDown
-            size={16}
-            className="shrink-0 motion-safe:transition-transform group-open/preview:rotate-180"
-            aria-hidden
-          />
-        </summary>
-        <WorkflowVisual
-          title={feature.title}
-          steps={steps}
-          details={documentation?.notes}
-          className="mb-3"
-        />
-        <Link
-          href={`/resources/${feature.guide}`}
-          className="inline-flex items-center gap-1.5 px-1 text-sm font-medium text-[#714c37] underline-offset-4 hover:underline"
+      </dl>
+      <div className="note">
+        {student ? "My workspace" : "Hiring team"} · Settings saved
+      </div>
+    </Window>
+  );
+}
+function Explorer({ student }: { student: boolean }) {
+  const features = student ? studentFeatures : recruiterFeatures;
+  const [active, setActive] = useState(0);
+  return (
+    <section
+      className="product-wrap feature-browser"
+      aria-labelledby="feature-overview"
+    >
+      <div className="product-heading">
+        <span>Explore the workspace</span>
+        <h2 id="feature-overview">
+          {student
+            ? "Tools for planning and applying."
+            : "Tools for each stage of hiring."}
+        </h2>
+      </div>
+      <div className="explore-grid">
+        <div
+          className="feature-picker"
+          role="group"
+          aria-label="Explore features"
         >
-          Read the guide <ArrowUpRight size={14} aria-hidden />
-        </Link>
-      </details>
-    </article>
+          {features.map(({ icon: Icon, title }, i) => (
+            <button
+              key={title}
+              type="button"
+              aria-pressed={i === active}
+              aria-controls={"feature-" + i}
+              onClick={() => setActive(i)}
+            >
+              <Icon size={20} aria-hidden />
+              {title}
+              <ChevronRight size={17} aria-hidden />
+            </button>
+          ))}
+        </div>
+        {features.map((feature, i) => {
+          const documentation = studentDocumentation[feature.guide];
+          return (
+            <article
+              key={feature.title}
+              id={"feature-" + i}
+              hidden={active !== i}
+              className="feature-view"
+            >
+              <div className="product-stage">
+                <Preview student={student} index={i} />
+                <span>Sample workspace</span>
+              </div>
+              <div className="feature-description">
+                <span>{feature.label}</span>
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+                <ul>
+                  {feature.details.map((detail) => (
+                    <li key={detail}>
+                      <Check size={16} aria-hidden />
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={"/resources/" + feature.guide}
+                  className="product-link"
+                >
+                  Read the guide <ArrowUpRight size={16} aria-hidden />
+                </a>
+              </div>
+              <details className="try-workflow">
+                <summary>
+                  Try the workflow <ChevronDown size={19} aria-hidden />
+                </summary>
+                <WorkflowVisual
+                  title={feature.title}
+                  steps={
+                    documentation?.labels ?? platformGuides[feature.guide].steps
+                  }
+                  details={documentation?.notes}
+                />
+              </details>
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
 export default function FeaturesShell() {
   const { audience, setAudience } = useAudience();
   const isStudent = audience === "student";
-  const features = isStudent ? studentFeatures : recruiterFeatures;
-
   return (
     <>
-      <FeatureHero isStudent={isStudent} />
-      <section
-        aria-labelledby="feature-overview"
-        className="bg-brand-bg px-5 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14"
-      >
-        <div className="mx-auto max-w-[1180px]">
-          <h2
-            id="feature-overview"
-            className="mb-5 font-display text-2xl text-brand-ink sm:text-[28px]"
-          >
+      <FeatureHero key={audience} isStudent={isStudent} />
+      <Explorer key={"explore-" + audience} student={isStudent} />
+      <section className="product-wrap proof-link">
+        <div className="product-heading">
+          <span>The proof profile</span>
+          <h2>
             {isStudent
-              ? "Tools for planning and applying"
-              : "Tools for each stage of hiring"}
+              ? "Show the work behind your profile."
+              : "See what a candidate built."}
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature) => (
-              <FeatureCard key={feature.title} feature={feature} />
-            ))}
+          <p>
+            {isStudent
+              ? "Use your FORGE profile to share a project, explain your contribution and prepare for the interview."
+              : "Open a student’s FORGE profile to review their projects, check sources with Sherlock and prepare a follow-up question."}
+          </p>
+          <div className="ctas">
+            <button
+              type="button"
+              className="btn primary"
+              onClick={() => {
+                setAudience(isStudent ? "recruiter" : "student");
+                window.scrollTo(0, 0);
+              }}
+            >
+              {isStudent ? "See the recruiter view" : "See the student view"}
+            </button>
+            <Link className="btn glass" href="/pricing">
+              See pricing
+            </Link>
           </div>
-
-          <div className="mt-16 sm:mt-20 rounded-2xl border border-black/5 bg-white p-6 sm:p-10 shadow-sm text-center">
-            <p className="label-mono text-brand-ink/55">The proof profile</p>
-            <h2 className="mt-3 font-display text-[26px] sm:text-[34px] leading-tight text-brand-ink max-w-[640px] mx-auto">
-              {isStudent
-                ? "Recruiters see the same proof you build."
-                : "Students arrive with the proof you already need."}
-            </h2>
-            <p className="mt-4 text-[14px] sm:text-[15px] leading-relaxed text-brand-ink/70 max-w-[640px] mx-auto">
-              {isStudent
-                ? "Sherlock — the recruiter-side proof AI — reads the exact signals your FORGE profile surfaces. Build it once, apply many times."
-                : "FORGE students build proof profiles Sherlock can read instantly — verified projects, GitHub evidence, hackathons, and testimonials, scored before they hit your pipeline."}
-            </p>
-            <div className="mx-auto mt-7 max-w-xl text-left">
-              <WorkflowVisual
-                key={audience}
-                title="From project to interview"
-                steps={[
-                  "Share a work sample",
-                  "Review the source and contribution",
-                  "Discuss the work in an interview",
-                ]}
-                details={[
-                  "Include a permitted link, your contribution, and one outcome the reviewer can check.",
-                  "Open the source and separate what it demonstrates from what still needs a follow-up.",
-                  "Ask about one decision, alternative, or test result using the same role criteria for each candidate.",
-                ]}
-              />
-            </div>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => setAudience(isStudent ? "recruiter" : "student")}
-                className="workflow-action workflow-action-primary"
-              >
-                {isStudent ? "See the recruiter view" : "See the student view"}
-              </button>
-              <Link
-                href="/pricing"
-                className="workflow-action workflow-action-secondary"
-              >
-                See pricing
-              </Link>
-            </div>
-          </div>
-          <FeatureDocumentation isStudent={isStudent} />
         </div>
+        <WorkflowVisual
+          key={audience}
+          title="From project to interview"
+          steps={[
+            "Share a work sample",
+            "Review the source and contribution",
+            "Discuss the work in an interview",
+          ]}
+          details={[
+            "Include a permitted link, your contribution and one outcome the reviewer can check.",
+            "Open the source and separate what it demonstrates from what still needs a follow-up.",
+            "Ask about one decision, alternative or test result using the same role criteria for each candidate.",
+          ]}
+        />
       </section>
+      <FeatureDocumentation key={"docs-" + audience} isStudent={isStudent} />
     </>
   );
 }

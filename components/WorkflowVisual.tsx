@@ -32,7 +32,7 @@ export default function WorkflowVisual({
   return (
     <section
       aria-label={title}
-      className={`overflow-hidden rounded-2xl border border-[#ded4c8] bg-[#faf5ee] ${className}`}
+      className={`practice-panel overflow-hidden rounded-2xl border border-[#ded4c8] bg-[#faf5ee] ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ded4c8] bg-white/70 px-4 py-3 sm:px-5">
         <p className="flex min-w-0 items-center gap-2 text-sm font-semibold leading-5 text-brand-ink">
@@ -49,8 +49,8 @@ export default function WorkflowVisual({
       </div>
       <div className="h-1 bg-[#eee0d1]" aria-hidden>
         <div
-          className="h-full bg-[#a85b46] motion-safe:transition-[width]"
-          style={{ width: `${(completed.length / steps.length) * 100}%` }}
+          className="h-full bg-[#a85b46] origin-left motion-safe:transition-transform"
+          style={{ transform: `scaleX(${completed.length / steps.length})` }}
         />
       </div>
       <div className="px-4 py-4 sm:px-5">

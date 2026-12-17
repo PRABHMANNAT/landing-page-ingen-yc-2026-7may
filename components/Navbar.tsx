@@ -60,14 +60,27 @@ export default function Navbar() {
     return () => wide.removeEventListener("change", close);
   }, []);
   const items = links.map(([name, url]) => (
-    <a key={url} href={url} aria-current={path === url ? "page" : undefined}>
+    <a
+      key={url}
+      href={
+        url === "/features" && audience === "student"
+          ? "/features?view=student"
+          : url
+      }
+      aria-current={path === url ? "page" : undefined}
+    >
       {name}
     </a>
   ));
   return (
     <header
       ref={header}
-      className={"mast " + (path === "/" || path === "/students" ? "dark" : "")}
+      className={
+        "mast " +
+        (["/", "/students", "/features", "/pricing"].includes(path)
+          ? "dark"
+          : "")
+      }
     >
       <div className="wrap bar">
         <a href="/" className="logo" aria-label="iNGEN home">

@@ -1,8 +1,10 @@
+import { ArrowUpRight } from "lucide-react";
 export default function AnnouncementBar() {
   return (
-    <div className="announce">
-      iNGEN for recruiters is in early access.{" "}
-      <a href="/demo">See how proof-first hiring works →</a>
-    </div>
+    <a href="/demo" className="announce status-pill glass">
+      <span />
+      Early access <i /> See how iNGEN works{" "}
+      <ArrowUpRight size={15} aria-hidden />
+    </a>
   );
 }

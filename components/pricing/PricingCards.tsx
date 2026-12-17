@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Check, ArrowDown, ArrowUpRight } from "lucide-react";
 
 type Cycle = "monthly" | "yearly";
 
 export const PLANS = [
   {
     name: "Explorer",
-    description: "Try Aristotle on a single role with one teammate.",
+    description: "Explore one role on your own.",
     monthly: 0,
     yearly: 0,
     period: "free forever",
@@ -23,7 +23,7 @@ export const PLANS = [
   },
   {
     name: "Starter",
-    description: "For solo recruiters running multiple proof-first roles.",
+    description: "Run several searches on your own.",
     monthly: 49,
     yearly: 41,
     period: "per seat / month",
@@ -32,7 +32,7 @@ export const PLANS = [
     features: [
       "5 active roles per seat",
       "1,000 searches / seat / month",
-      "Sherlock proof-triangulation (basic)",
+      "Basic Sherlock proof checks",
       "GitHub + work-history signals",
       "CSV export",
       "Email outreach sequencing",
@@ -40,7 +40,7 @@ export const PLANS = [
   },
   {
     name: "Growth",
-    description: "Built for hiring teams shipping Idea → Series A.",
+    description: "Review candidates with your team.",
     monthly: 99,
     yearly: 84,
     period: "per seat / month",
@@ -50,19 +50,19 @@ export const PLANS = [
     features: [
       "Unlimited roles per seat",
       "Unlimited Aristotle searches",
-      "Sherlock advanced proofs (uni + club + GitHub depth)",
-      "Shared workspaces & collaboration",
+      "Advanced GitHub and project checks",
+      "Shared team workspaces",
       "Shared candidate collections",
-      "Smart outreach with reply detection",
+      "Outreach with reply detection",
       "Interview preparation",
     ],
   },
   {
     name: "Business",
-    description: "Discuss your organisation’s requirements.",
+    description: "Plan a wider rollout with us.",
     monthly: null,
     yearly: null,
-    period: "tailored to your org",
+    period: "Tailored to your organisation",
     cta: "Contact sales",
     ctaHref:
       "mailto:contact@ingenworkspace.com?subject=iNGEN%20Business%20plan",
@@ -72,123 +72,75 @@ export const PLANS = [
 
 export default function PricingCards({ cycle }: { cycle: Cycle }) {
   return (
-    <section className="pb-20 md:pb-24">
-      <div className="mx-auto max-w-[1320px] px-6">
-        <div className="rounded-2xl border border-hairline bg-white overflow-hidden shadow-[0_1px_0_rgba(0,0,0,0.04),0_24px_60px_-30px_rgba(107,47,142,0.18)]">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-hairline">
-            {PLANS.map((p) => (
-              <PlanColumn key={p.name} plan={p} cycle={cycle} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PlanColumn({
-  plan,
-  cycle,
-}: {
-  plan: (typeof PLANS)[number];
-  cycle: Cycle;
-}) {
-  const popular = (plan as { popular?: boolean }).popular;
-  const price = cycle === "monthly" ? plan.monthly : plan.yearly;
-  const isCustom = price === null;
-
-  return (
-    <motion.div
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
-      className={`relative p-7 md:p-6 ${
-        popular ? "bg-brand-tint/40 popular" : "bg-white"
-      }`}
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h3 className="font-display text-[26px] md:text-[28px] tracking-tight text-brand-ink">
-          {plan.name}
-        </h3>
-        {popular && (
-          <span className="label-mono bg-brand-purple text-white px-2.5 py-1 rounded-md">
-            Popular
-          </span>
-        )}
-      </div>
-
-      <p className="mt-2 text-[14px] text-brand-muted min-h-[42px]">
-        {plan.description}
-      </p>
-
-      <div className="mt-5 min-h-[60px]">
-        {isCustom ? (
-          <div className="flex items-baseline gap-2">
-            <span className="font-display text-[34px] text-brand-ink">
-              Custom
-            </span>
-          </div>
-        ) : (
-          <div className="flex items-baseline gap-2">
-            <span className="rolling" aria-label={"$" + price}>
-              <span aria-hidden>$</span>
-              {String(price)
-                .split("")
-                .map((digit, i) => (
-                  <span aria-hidden key={i}>
-                    <b key={digit}>{digit}</b>
+    <section aria-label="Recruiter plans" className="product-wrap">
+      <div className="plans-grid">
+        {PLANS.map((plan, index) => {
+          const popular = "popular" in plan && plan.popular;
+          const price = plan[cycle];
+          return (
+            <article
+              className={"tier" + (popular ? " featured-tier" : "")}
+              key={plan.name}
+            >
+              <div className="tier-header">
+                <span className="tier-stack" aria-hidden>
+                  {Array.from({ length: index + 1 }, (_, i) => (
+                    <i key={i} style={{ bottom: i * 4 }} />
+                  ))}
+                </span>
+                <h2>{plan.name}</h2>
+                {popular && <span className="pick">Popular</span>}
+              </div>
+              <p>{plan.description}</p>
+              <div className="tier-rate" aria-live="polite">
+                {price === null ? (
+                  <strong>Custom</strong>
+                ) : (
+                  <span className="rolling" role="img" aria-label={"$" + price}>
+                    <span aria-hidden>$</span>
+                    {String(price)
+                      .split("")
+                      .map((digit, i) => (
+                        <span aria-hidden key={i}>
+                          <b key={digit}>{digit}</b>
+                        </span>
+                      ))}
                   </span>
+                )}
+                <small>
+                  {price === 0 || price === null
+                    ? plan.period
+                    : "per seat / month · billed " +
+                      (cycle === "yearly" ? "annually" : "monthly")}
+                </small>
+              </div>
+              <a
+                href={plan.ctaHref}
+                className={popular ? "btn primary" : "btn"}
+              >
+                {plan.cta}
+                <ArrowUpRight aria-hidden />
+              </a>
+              <ul>
+                {plan.features.map((f) => (
+                  <li key={f}>
+                    <Check aria-hidden size={16} />
+                    {f}
+                  </li>
                 ))}
-            </span>
-            <span className="text-[13px] text-brand-mute">{plan.period}</span>
-          </div>
-        )}
-        <p className="mt-1 text-[12px] text-brand-mute">
-          {price === 0
-            ? null
-            : isCustom
-              ? plan.period
-              : `Billed ${cycle === "monthly" ? "monthly" : "annually"}`}
-        </p>
+              </ul>
+            </article>
+          );
+        })}
       </div>
-
-      <a href={plan.ctaHref} className="mt-5 btn-dark w-full justify-center">
-        {plan.cta}
-      </a>
-
-      <div className="mt-6 h-px dotted-divider" />
-
-      <ul className="mt-5 space-y-3">
-        {plan.features.map((f) => (
-          <li
-            key={f}
-            className="flex items-start gap-2.5 text-[14px] text-brand-ink/85"
-          >
-            <CheckMark />
-            <span>{f}</span>
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  );
-}
-
-function CheckMark() {
-  return (
-    <svg
-      aria-hidden
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      className="mt-[3px] shrink-0 text-brand-magenta"
-      fill="none"
-    >
-      <path
-        d="M3 8.5L6.5 12L13 4.5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      <nav aria-label="More pricing details" className="price-jumps">
+        <a href="#estimate" className="product-link">
+          Estimate your cost <ArrowDown size={16} aria-hidden />
+        </a>
+        <a href="#compare" className="product-link">
+          Compare plans <ArrowDown size={16} aria-hidden />
+        </a>
+      </nav>
+    </section>
   );
 }

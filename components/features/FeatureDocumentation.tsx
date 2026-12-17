@@ -22,63 +22,57 @@ export default function FeatureDocumentation({
   isStudent: boolean;
 }) {
   const chapters = isStudent ? student : recruiter;
+
   return (
     <section
       aria-labelledby="feature-guide"
-      className="mt-16 border-t border-forge-line pt-12 sm:mt-24 sm:pt-16"
+      className="product-wrap practice-library"
     >
-      <div className="max-w-2xl">
-        <h2 id="feature-guide" className="font-display text-3xl sm:text-4xl">
+      <div className="product-heading">
+        <span>Field guides</span>
+        <h2 id="feature-guide">
           {isStudent
-            ? "Using the student workspace"
-            : "Using the recruiter workspace"}
+            ? "Using the student workspace."
+            : "Using the recruiter workspace."}
         </h2>
-        <p className="mt-4 text-lg leading-8 text-brand-muted">
+        <p>
           {isStudent
-            ? "Work through a first roadmap, then use the projects you finish to build a profile and choose what to apply for."
-            : "Follow one role from the first brief to the interview. Keep the evidence and decisions in view as the hiring team reviews candidates."}
+            ? "Follow the steps from your first roadmap to a tailored application."
+            : "Follow one role from the brief to the interview. Try each checklist at your own pace."}
         </p>
+        <Link href="/resources/docs" className="product-link">
+          Explore the documentation <span aria-hidden>↗</span>
+        </Link>
       </div>
-      <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        {chapters.map(([title, slug]) => {
-          const guide = platformGuides[slug];
-          const documentation = studentDocumentation[slug];
+      <div className="chapter-list">
+        {chapters.map(([title, slug], i) => {
+          const guide = platformGuides[slug],
+            documentation = studentDocumentation[slug];
           return (
-            <article
-              key={slug}
-              className="flex flex-col gap-5 rounded-2xl border border-forge-line bg-white p-5 shadow-sm sm:p-7"
-            >
-              <div>
-                <h3 className="font-display text-2xl leading-tight">{title}</h3>
-                <p className="mt-3 leading-7 text-brand-muted">
-                  {guide.example}
-                </p>
-              </div>
+            <details key={slug} open={i === 0}>
+              <summary>
+                <span>0{i + 1}</span>
+                {title}
+                <span aria-hidden>+</span>
+              </summary>
+              <p>{guide.example}</p>
               <WorkflowVisual
                 title="Practice checklist"
                 steps={documentation?.labels ?? guide.steps}
                 details={documentation?.notes}
               />
-              <p className="border-l-2 border-[#c99178] pl-3 text-sm leading-6 text-brand-muted">
-                {guide.review}
-              </p>
+              <p>{guide.review}</p>
               <Link
-                href={`/resources/${slug}`}
-                className="workflow-action workflow-action-secondary mt-auto self-start"
-                aria-label={`Read the guide: ${title}`}
+                className="product-link"
+                href={"/resources/" + slug}
+                aria-label={"Read the guide for " + title}
               >
                 Read the guide <span aria-hidden>↗</span>
               </Link>
-            </article>
+            </details>
           );
         })}
       </div>
-      <Link
-        href="/resources/docs"
-        className="workflow-action workflow-action-primary mt-8"
-      >
-        Explore the documentation <span aria-hidden>↗</span>
-      </Link>
     </section>
   );
 }
