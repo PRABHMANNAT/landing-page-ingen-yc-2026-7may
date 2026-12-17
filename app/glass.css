@@ -195,3 +195,5 @@ footer a{font-size:15px}
 }
 @media(max-width:620px){.landing{background-size:123% 55%}.prompt{margin-top:45px}}
 @media(scripting:none){.audience,.bar>.audience{display:none}.fallback{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;text-align:center}.mast{position:relative}.question button{cursor:default}.mast .bar>.audience{display:none}}
+
+@media(max-width:600px){.tour article{padding-inline:16px}.tour article .rounded-xl{padding:12px}.tour article .rounded-xl *{overflow-wrap:anywhere}.bar .btn{min-height:44px}.audience button{min-height:40px}}

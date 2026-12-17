@@ -10,7 +10,7 @@ export function mount(){
  for(const entry of entries){
  if(entry.intersectionRatio<.15)continue
  observer.unobserve(entry.target)
- if(!reduce.matches)entry.target.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],{duration:640,delay:delay++*60,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"})
+ if(!reduce.matches&&!entry.target.closest(".pinned"))entry.target.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],{duration:640,delay:delay++*60,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"})
  }
  },{threshold:.15})
  document.querySelectorAll(".tools h2,.tour article,.waitlist .order-1,.question,.features article,.workflow:not(.pinned) .frame").forEach(el=>observer.observe(el))

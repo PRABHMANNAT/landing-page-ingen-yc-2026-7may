@@ -787,7 +787,7 @@ export default function HowItWorks({
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [indicator, setIndicator] = useState({ x: 0, w: 0 });
-  const [isDesktop, setIsDesktop] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -810,7 +810,7 @@ export default function HowItWorks({
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
-  }, [activeIndex, steps.length]);
+  }, [activeIndex, steps.length,isDesktop]);
 
   /* ------------------------- Mobile / reduced-motion ------------------------- */
   if (!isDesktop || reducedMotion) {
