@@ -58,3 +58,13 @@
 .rolling>span{overflow:hidden}
 .rolling b{display:block;font-weight:inherit;animation:digit 320ms var(--ease-out)}
 @keyframes digit{from{transform:translateY(100%)}}
+
+:is(.btn,.btn-dark,.workflow-action,.hero-buttons a,.search-line button,.book){transition:transform 120ms var(--ease-out)}
+@media(hover:hover){
+:is(.btn,.btn-dark,.workflow-action,.hero-buttons a,.search-line button,.book):hover{transform:translateY(-1px);filter:brightness(.96)}
+:is(.bar nav,footer li,.more,.prose) a,.more{position:relative}
+:is(.bar nav,footer li) a:after,.more:after{content:"";position:absolute;inset:auto 0 -3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--micro) var(--ease-out)}
+:is(.bar nav,footer li) a:hover:after,.more:hover:after{transform:scaleX(1)}
+:is(.panel,.question,.features article):hover{border-color:#97979b}
+}
+:is(.btn,.btn-dark,.workflow-action,.hero-buttons a,.search-line button,.book):active{transform:scale(.98)}
