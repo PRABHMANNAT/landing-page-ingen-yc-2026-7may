@@ -35,3 +35,10 @@
 .proof a{padding:2px 8px;border-radius:999px;background:#e3ede6;line-height:2}
 .layers:has(input:focus-visible){outline:2px solid var(--ink)}
 @media(prefers-reduced-motion:no-preference){.side{will-change:clip-path}}
+
+@keyframes tools-pass{to{transform:translate3d(-50%,0,0)}}
+.track{animation:tools-pass 40s linear infinite}
+.track-mask:is(:hover,:focus-within) .track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce),(scripting:none){
+.track-mask{mask-image:none}.track,.track ul{width:auto;flex-wrap:wrap;justify-content:center;row-gap:12px}
+.track ul[aria-hidden=true]{display:none}.track{animation:none}}
