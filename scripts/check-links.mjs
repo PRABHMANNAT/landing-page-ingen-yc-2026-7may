@@ -83,6 +83,7 @@ for (const page of queue) {
 for (const [path, expected] of [
   ["/articles/check-unpublished", 307],
   ["/resources/check-unpublished", 307],
+  ["/resources/check-unpublished.webp", 404],
   ["/unpublished-check", 307],
   ["/missing-check.webp", 404],
   ["/api/check-unpublished", 404],
@@ -91,7 +92,9 @@ for (const [path, expected] of [
   if (
     res.status !== expected ||
     (expected === 307 &&
-      new URL(res.headers.get("location") ?? "", origin).pathname !== "/signup")
+      (res.headers.get("location")?.includes(",") ||
+        new URL(res.headers.get("location") ?? "", origin).pathname !==
+          "/signup"))
   )
     errors.push(
       path +

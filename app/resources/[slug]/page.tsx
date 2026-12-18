@@ -6,7 +6,7 @@ import EditorialCover from "@/components/EditorialCover";
 import { share } from "@/data/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect, notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import ArticlePage from "@/components/ArticlePage";
 import { merged, resources } from "@/data/resources";
 import ResourceGuide from "@/components/ResourceGuide";
@@ -17,22 +17,20 @@ import { studentDocumentation } from "@/data/studentDocumentation";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return Object.keys(resources).map((slug) => ({ slug }));
 }
 
 function getResource(slug: string) {
-  if (!Object.hasOwn(resources, slug)) {
-    if (slug.includes(".")) notFound();
-    redirect("/signup");
-  }
+  if (!Object.hasOwn(resources, slug)) notFound();
   return resources[slug];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (!Object.hasOwn(resources, slug)) return { robots: { index: false } };
-  const resource = resources[slug];
+  const resource = getResource(slug);
   return {
     openGraph: share(resource.title),
     title: `${resource.title} — iNGEN`,

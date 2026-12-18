@@ -2,11 +2,18 @@
 
 18 December 2026 · [Original route audit](site-audit.md) · [Run locally](../README.md)
 
-## Scope and decisions
+## Current early access navigation and page updates
 
-The final design follows the request to preserve the original sections and controls, including the globe, the audience switch and the five previews for each audience. The later request for translucent glass and brand logos supersedes the earlier paper-only treatment and text-only list. The logo strip says “Integrations coming soon”. No brand is presented as a customer or a working integration.
+- During early access, Book a demo and Join early access both open the waitlist at `/signup`. The standalone walkthrough still exists at `/book-demo`. Published articles keep their URLs. Unpublished pages and article links lead to the waitlist. Missing assets and unknown API endpoints return 404. Run `npm run check:links` with the local server running to check this distinction.
+- Both homepages place reading suggestions before the globe form. The recruiter page shows a checkout review, a one-time flow of evidence and an interactive role example. The student page replaces the bug walkthrough with project interview preparation.
+- The student feature view at `/features?view=student` has six chapters. The contents index stays in view on wider screens. The hero uses the [Hack This Fall 2024 film](https://www.youtube.com/watch?v=RYoxOURG_jg) via YouTube’s privacy-enhanced player. With reduced motion enabled, the poster remains in place until the visitor asks to play. [Photo sources](editorial-photos.md) are listed separately.
+- Pricing keeps the audience links visible and shows only recruiter plans. The comparison table has been removed. Seat prices and plan limits are unchanged.
 
-- The recruiter view at `/` and FORGE at `/students` share a glass header, hero prompt, integration strip, product tour, globe signup, FAQ and footer. The URL selects the audience. Recruiter pricing omits the switch. The student prompt opens the roadmap guide. The recruiter prompt opens the local sample on `/demo`.
+## Earlier rebuild notes
+
+The final design follows the request to preserve the original sections and controls, including the globe, the audience switch and the five previews for each audience. The later request for translucent glass and brand logos supersedes the earlier paper-only treatment and text-only list. No brand is presented as a customer or a working integration.
+
+- The recruiter view at `/` and FORGE at `/students` share a glass header, hero prompt, integration strip, product tour, globe signup, FAQ and footer. The URL selects the audience. The student prompt opens the roadmap guide. The recruiter prompt opens the local sample on `/demo`.
 - The marquee contains 12 local brand marks. One masked track carries a second, accessibility-hidden copy. Hover or keyboard focus pauses the track. Reduced motion and disabled scripting show a static list. Asset credits are in `public/brands/icons-credits.json`.
 - Ten product views use real HTML and sample content. A brief, ranked results, evidence, interview questions and dashboard show recruiter tasks. The student workspace shows a roadmap, job discovery, proof profile, interview prep and collections. Keyboard tabs switch previews on wide screens. Narrower layouts expose every example in reading order.
 - The early access section has a glass panel, an interactive canvas globe with scroll and drag rotation and a fallback image. It loads near the viewport, stops animating offscreen and respects reduced motion. Signup receipts use the stored position, including on a duplicate submission.
