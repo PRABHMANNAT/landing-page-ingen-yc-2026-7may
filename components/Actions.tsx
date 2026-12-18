@@ -6,7 +6,7 @@ export default function Actions({ single = false }: { single?: boolean }) {
         Join early access <ArrowUpRight aria-hidden />
       </a>
       {!single && (
-        <a className="btn" href="/book-demo">
+        <a className="btn" href="/signup">
           Book a demo
         </a>
       )}

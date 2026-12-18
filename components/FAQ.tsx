@@ -22,7 +22,7 @@ export default function FAQ({
           <h2>Frequently asked questions</h2>
           <Questions items={items ?? questions[topic]} />
           <nav aria-label="Further reading and support">
-            <a href={student ? "/signup" : "/book-demo"}>
+            <a href="/signup">
               {student ? "Join early access" : "Book a demo"}
             </a>
             <a

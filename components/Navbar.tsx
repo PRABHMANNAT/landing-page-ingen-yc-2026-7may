@@ -89,7 +89,7 @@ export default function Navbar() {
         <nav aria-label="Main">{items}</nav>
         {switcher}
         <div className="actions">
-          <a className="book" href="/book-demo">
+          <a className="book" href="/signup">
             Book a demo
           </a>
           <a className="btn primary" href="/signup">
@@ -136,7 +136,7 @@ export default function Navbar() {
         </a>
         <nav aria-label="Mobile" onClick={() => sheet.current?.close()}>
           {items}
-          <a href="/book-demo">Book a demo</a>
+          <a href="/signup">Book a demo</a>
           <a href="/signup">Join early access</a>
         </nav>
         {switcher}
@@ -145,7 +145,7 @@ export default function Navbar() {
         <nav className="fallback">
           {items}
           <a href="/students">For students</a>
-          <a href="/book-demo">Book a demo</a>
+          <a href="/signup">Book a demo</a>
         </nav>
       </noscript>
     </header>

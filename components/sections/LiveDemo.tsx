@@ -201,7 +201,7 @@ export default function LiveDemo() {
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href={isStudent ? "/signup" : "/book-demo"}
+              href="/signup"
               className="text-[12px] font-mono uppercase tracking-[0.1em] border border-ink text-ink px-5 py-3"
             >
               {isStudent ? "Join early access" : "Book a demo"}

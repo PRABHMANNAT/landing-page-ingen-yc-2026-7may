@@ -97,7 +97,7 @@ export default function FeatureHero({ isStudent }: { isStudent: boolean }) {
             </p>
             <div className="hero-buttons">
               <Link
-                href={isStudent ? "/signup" : "/book-demo"}
+                href="/signup"
                 className="btn primary"
               >
                 {isStudent ? "Join early access" : "Book a demo"}

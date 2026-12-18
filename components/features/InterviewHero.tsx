@@ -80,7 +80,7 @@ export default function InterviewHero() {
           connection.
         </p>
         <div>
-          <a className="btn" href="/book-demo">
+          <a className="btn" href="/signup">
             Book a demo
           </a>
           <a href="/demo">

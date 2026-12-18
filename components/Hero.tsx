@@ -37,7 +37,7 @@ export default function Hero({ student }: { student: boolean }) {
           </a>
           <a
             className="btn glass"
-            href={student ? "/resources/jobs" : "/book-demo"}
+            href={student ? "/resources/jobs" : "/signup"}
           >
             {student ? "Scout matching jobs" : "Book a demo"}
           </a>

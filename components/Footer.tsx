@@ -86,7 +86,7 @@ export default function Footer() {
         ["About", "/about"],
         ["Changelog", "/changelog"],
         ["Contact", "mailto:contact@ingenworkspace.com"],
-        ["Book a demo", "/book-demo"],
+        ["Book a demo", "/signup"],
         [
           "Try the live preview",
           audience === "student" ? "/demo?view=student" : "/demo",

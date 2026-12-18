@@ -259,7 +259,7 @@ export default function HowItWorks({ student = false }: { student?: boolean }) {
                     {link}
                     <ArrowUpRight size={16} aria-hidden />
                   </a>
-                  <a href={student ? "/demo?view=student" : "/book-demo"}>
+                  <a href={student ? "/demo?view=student" : "/signup"}>
                     {student ? "Try the live preview" : "Book a demo"}
                   </a>
                 </div>

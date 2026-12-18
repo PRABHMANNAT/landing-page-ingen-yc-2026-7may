@@ -34,7 +34,7 @@ export default function ResourceGuide() {
             <Link className="btn-dark" href="/signup">
               Join early access
             </Link>
-            <Link className="btn-outline" href="/book-demo">
+            <Link className="btn-outline" href="/signup">
               Book a demo
             </Link>
           </div>

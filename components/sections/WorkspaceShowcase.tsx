@@ -17,7 +17,7 @@ export default function WorkspaceShowcase() {
             and better questions for the interview.
           </p>
           <div className={styles.actions}>
-            <a className="btn primary" href="/book-demo">
+            <a className="btn primary" href="/signup">
               Book a demo <ArrowUpRight size={17} aria-hidden />
             </a>
             <a className={styles.learners} href="/students">
