@@ -23,7 +23,8 @@ export default function Navbar() {
       node.classList.toggle("scrolled", y > 24);
       node.classList.toggle(
         "hidden-nav",
-        down > 200 &&
+        path !== "/pricing" &&
+          down > 200 &&
           !reduced.matches &&
           !node.matches(":focus-within") &&
           !sheet.current?.open,
@@ -35,7 +36,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", update);
   }, [path]);
   const { audience, setAudience } = useAudience();
-  const switcher = path !== "/pricing" && (
+  const switcher = (
     <div className="audience" role="group" aria-label="Audience">
       {(["recruiter", "student"] as const).map((a) => (
         <button
