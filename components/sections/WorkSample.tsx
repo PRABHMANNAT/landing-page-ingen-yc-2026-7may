@@ -157,13 +157,20 @@ export default function WorkSample({ student }: { student: boolean }) {
             {student ? "Interview practice" : "Interview preparation"}
           </span>
           <h2 id="conversation-title">
-            {student ? "Talk through your work." : "Ask about the work."}
+            {student ? "Which decision was yours?" : "Ask about the work."}
           </h2>
           <p>
             {student
-              ? "Practise with the search example, then answer each question using a project of your own."
+              ? "Open a project you built with someone else. Pick one change you made and show the original sketch, pull request or test that records it."
               : "A thoughtful interview begins with a real example. Explore the decisions, trade-offs and tests behind the work, and give every candidate room to explain their contribution."}
           </p>
+          {student && (
+            <p>
+              Imagine you redesigned a course planner. What made you replace a
+              long list of classes with a weekly view? Explain what a classmate
+              struggled with, what you tried and how you checked the new layout.
+            </p>
+          )}
           <a
             href={
               student ? "/resources/interview-prep" : "/resources/interviews"
@@ -175,11 +182,18 @@ export default function WorkSample({ student }: { student: boolean }) {
         </div>
         <figure className="conversation-image">
           <img
-            src="/editorial/audit.webp"
-            alt="Architectural details in a modern workspace"
+            src={
+              student
+                ? "/editorial/coaching.webp"
+                : "/editorial/hiring-panel.webp"
+            }
+            alt={
+              student
+                ? "Two teammates reviewing a project on a monitor"
+                : "Interviewers discussing a project at a table"
+            }
             loading="lazy"
           />
-          <figcaption>Better questions start with the work itself.</figcaption>
         </figure>
       </section>
     </div>
