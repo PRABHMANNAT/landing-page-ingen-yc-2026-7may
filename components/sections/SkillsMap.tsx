@@ -55,16 +55,16 @@ const decisions = [
 ];
 const benefits = [
   [
-    "Hire the right team",
-    "With validated assessments and AI interviews, you see what candidates can really do, so you can hire the right people with confidence.",
+    "Read the original change",
+    "A project link shows the finished checkout. The pull request shows which part the candidate wrote.",
   ],
   [
-    "Build a strong workforce",
-    "With personalized, practice-based learning, your people build new skills in the flow of their work, and you can see the growth show up on the job.",
+    "Check the edge cases",
+    "Look at the tests. For a payments role, a test that catches a duplicate charge tells you how the candidate handles a failed request.",
   ],
   [
-    "Create an agile organization",
-    "With reliable skills data, you can see where you’re strong, spot gaps early, and move people to where the business needs them next.",
+    "Ask about the decision",
+    "If the source leaves a gap, ask the candidate to explain it. For example, why did they choose to retry a payment at all?",
   ],
 ];
 
@@ -95,19 +95,18 @@ export default function SkillsMap() {
   return (
     <section className="skill-map" aria-labelledby="skill-title">
       <header>
-        <h2 id="skill-title">Stop guessing what skills your team has</h2>
+        <h2 id="skill-title">What counts as evidence for a role?</h2>
         <p>
-          Skills are validated from real work and assessments instead of
-          surveys, inference, or self-reports. Every employee, role, and people
-          decision gets real-world evidence and a clear next step to close
-          skills gaps.
+          Follow a project from the original work sample to a question your
+          hiring team can ask. These are examples of evidence a candidate might
+          share.
         </p>
       </header>
       <div className="skill-graphic" data-paused={paused}>
         <div className="skill-inputs">
           <fieldset>
             <legend>
-              <Code2 aria-hidden /> Agentic validation · Sample sources
+              <Code2 aria-hidden /> Work samples
             </legend>
             <div className="skill-sources">
               {sources.map(([Icon, name], i) => (
@@ -125,9 +124,9 @@ export default function SkillsMap() {
           <div className="skill-panel">
             <strong>
               <FileCheck2 aria-hidden />
-              Assessment evidence
+              Interview notes
             </strong>
-            <p>Work samples and interview notes</p>
+            <p>What the candidate explained</p>
             <div className="skill-types">
               {[
                 "Technical",
@@ -157,9 +156,9 @@ export default function SkillsMap() {
           <div className="skill-panel">
             <strong>
               <ChartNoAxesColumn aria-hidden />
-              Validated skills
+              Skills review
             </strong>
-            <p>Per person, from real work</p>
+            <p>Linked to the source</p>
             <div className="skill-profile">
               <UserRound aria-hidden />
               <span>Project evidence</span>
