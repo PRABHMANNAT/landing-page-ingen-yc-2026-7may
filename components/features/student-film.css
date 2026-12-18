@@ -117,6 +117,9 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .film-frame[data-playing="true"] {
+    transition-delay: 1.65s;
+  }
   .film-frame {
     transition: opacity 0.68s var(--ease-out);
   }

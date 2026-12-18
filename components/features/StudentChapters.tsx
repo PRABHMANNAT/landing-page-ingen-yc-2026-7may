@@ -128,7 +128,13 @@ export default function StudentChapters({
               href={"/resources/" + features[i].guide}
               className="product-link"
             >
-              Read the {features[i].title.toLowerCase()} guide{" "}
+              {i === 4
+                ? "Read the roadmap guide"
+                : i === 5
+                  ? "Read the collections guide"
+                  : "Read the " +
+                    features[i].title.toLowerCase() +
+                    " guide"}{" "}
               <ArrowUpRight aria-hidden size={16} />
             </a>
           </article>

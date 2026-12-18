@@ -25,7 +25,10 @@
   font-weight: 520;
   font-size: 16px;
 }
-.student-chapters nav a:hover,
+.student-chapters nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .student-chapters nav a[aria-current] {
   color: #141515;
   border-left-color: #cd5020;
@@ -66,7 +69,8 @@
 .student-chapters .product-stage {
   position: relative;
   isolation: isolate;
-  justify-content: flex-end;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: end;
   overflow: hidden;
   min-height: 410px;
   margin: 32px 0;
@@ -84,7 +88,8 @@
 }
 .student-chapters .product-window {
   width: min(83%, 470px);
-  background: #fffc;
+  justify-self: end;
+  background: #ffffffe8;
   backdrop-filter: blur(22px) saturate(0.6);
   box-shadow: 0 10px 40px #10131838;
 }
