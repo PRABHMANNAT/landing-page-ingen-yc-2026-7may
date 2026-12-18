@@ -34,13 +34,15 @@ export function Related({
           )
           .map(([slug, guide]) => (
             <a href={"/resources/" + slug} key={slug}>
-              <img
-                loading="lazy"
-                alt=""
-                src={"/editorial/" + guide.cover + ".webp"}
-                width="440"
-                height="260"
-              />
+              <span className="reading-cover">
+                <img
+                  loading="lazy"
+                  alt=""
+                  src={"/editorial/" + guide.cover + ".webp"}
+                  width="440"
+                  height="260"
+                />
+              </span>
               <div>
                 <small>
                   {pricing

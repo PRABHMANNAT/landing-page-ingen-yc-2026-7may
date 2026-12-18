@@ -258,3 +258,22 @@
 .reader-faq .question {
   scroll-margin-block: 120px;
 }
+
+.reading-cover {
+  display: block;
+  border-radius: 15px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .related-reading img,
+  .related-reading svg,
+  .reader-faq nav svg {
+    transition: transform 0.45s var(--ease-out);
+  }
+  .related-reading a:is(:hover, :focus-visible) img {
+    transform: scale(1.03);
+  }
+  :is(.reader-faq nav, .related-reading) a:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
+}
