@@ -1,3 +1,7 @@
+import { reading } from "@/data/reading";
+import {ReadingPage} from "@/components/Reading";
+import FAQ from "@/components/FAQ";
+import {SherlockShowcase} from "@/components/features/HiringShowcase";
 import EditorialCover from "@/components/EditorialCover";
 import { share } from "@/data/meta";
 import type { Metadata } from "next";
@@ -37,6 +41,7 @@ export default async function ResourcePage({ params }: Props) {
   const { slug } = await params;
   if (merged.includes(slug))
     permanentRedirect(slug === "about" ? "/about" : "/resources#" + slug);
+  if (Object.hasOwn(reading,slug)) return <ReadingPage slug={slug}/>;
   if (slug === "docs") return <ResourceGuide />;
   const { title, description, guidance, next } = getResource(slug);
   const guide = platformGuides[slug];
@@ -143,6 +148,7 @@ export default async function ResourcePage({ params }: Props) {
           </p>
         </section>
       </ArticlePage>
+      {slug === "sherlock" && <><SherlockShowcase guide/><FAQ view="sherlock"/></>}
     </>
   );
 }

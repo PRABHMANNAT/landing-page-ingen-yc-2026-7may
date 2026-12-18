@@ -1,0 +1,379 @@
+.pricing .plans-stage {
+  background: linear-gradient(
+    113deg,
+    #f0faf6 2%,
+    #a5e3c9 52%,
+    #ccf1df 73%,
+    #f5f5f7 91%
+  );
+  color: #081c18;
+}
+.pricing .plans-stage:before {
+  display: none;
+}
+.pricing .pricing-intro {
+  color: inherit;
+  padding: 128px 0 18px;
+}
+.pricing-intro .announce {
+  color: #133b2d;
+  background: #ffffff68;
+  border: 1px solid #ffffffb8;
+}
+.pricing-intro .announce i {
+  background: #1f503938;
+}
+.pricing .pricing-intro h1 {
+  font-size: clamp(44px, 4.7vw, 72px);
+  letter-spacing: -0.05em;
+  margin: 22px 14px 30px;
+}
+.plan-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 auto 30px;
+  width: 94%;
+}
+.plan-options button {
+  font-size: 16px;
+  font-weight: 580;
+  padding: 12px 18px;
+  border-radius: 7px;
+  min-height: 44px;
+}
+.plan-options [aria-pressed="true"] {
+  color: white;
+  background: #071a14;
+}
+.plan-intent,
+.pricing .plans-grid {
+  background: #ffffffeb;
+  padding: clamp(18px, 2vw, 30px);
+  border-radius: 20px;
+  border: 1px solid #ffffffdc;
+  box-shadow: 0 15px 45px #1d735509;
+}
+.plan-intent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+}
+.plan-intent strong {
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  line-height: 1.18;
+}
+.pricing .plan-intent p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #465f5a;
+}
+.plan-intent .cycle {
+  margin: 0;
+  background: #e4eee9;
+  flex: none;
+}
+.plan-intent .cycle button span,
+.plan-intent .cycle button {
+  color: #153e30;
+}
+.pricing .plans-stage :focus-visible {
+  outline-color: #0e2c24;
+}
+.pricing .tier {
+  background: none;
+  color: #101c1a;
+  box-shadow: none;
+  border: none;
+  backdrop-filter: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+}
+.pricing .tier-summary {
+  border-radius: 12px;
+  padding: clamp(14px, 1.4vw, 22px);
+  background: #e4f3ee;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 188px;
+}
+.pricing .featured-tier .tier-summary {
+  background: #c1e9d9;
+  box-shadow: inset 0 0 0 1px #38936a;
+}
+.pricing .tier-header {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.pricing .tier-header h2 {
+  font-size: clamp(24px, 2.55vw, 38px);
+}
+.pricing .pick {
+  background: #ffffffac;
+  color: #1b493b;
+}
+.pricing .tier-rate {
+  padding: 16px 0 0;
+}
+.pricing .tier-rate :is(strong, .rolling) {
+  font-size: clamp(33px, 2.65vw, 42px);
+}
+.pricing .tier-rate small {
+  margin-top: 6px;
+  min-height: 34px;
+  font-size: 14px;
+  letter-spacing: -0.005em;
+}
+.pricing .tier :is(small, p, ul) {
+  color: #42514f;
+}
+.pricing .tier .btn {
+  color: #fff;
+  background: #101716;
+  box-shadow: none;
+  border: 0;
+  margin: 22px 0 6px;
+}
+.pricing .tier .btn:hover {
+  background: #1e4037;
+}
+.pricing .tier ul {
+  border-color: #25383322;
+  margin-top: 14px;
+}
+.pricing .tier li svg {
+  color: #295b4c;
+}
+.platform-offer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  padding: clamp(36px, 5vw, 84px);
+  min-height: 460px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 75% 110%, #146b65, transparent 62%), #040a10;
+  border-radius: 20px;
+  margin-top: 65px;
+}
+.platform-offer h2,
+.plan-benefits h2 {
+  font-size: clamp(35px, 3.35vw, 54px);
+  line-height: 1.03;
+  font-weight: 590;
+  letter-spacing: -0.045em;
+}
+.platform-offer p {
+  margin-top: 18px;
+  max-width: 41ch;
+  font-size: 18px;
+  color: #d2dcda;
+}
+.platform-offer > div:first-child > div {
+  margin-top: 30px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #ccdedc;
+}
+.platform-offer .btn {
+  background: white;
+  color: #121e24;
+}
+.pricing .platform-offer .btn:focus-visible {
+  outline-color: white;
+}
+.platform-orbit {
+  position: absolute;
+  border-radius: 50%;
+  width: 60%;
+  aspect-ratio: 1;
+  border: 1px solid #ffffff91;
+  left: 65%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.planet {
+  position: absolute;
+  overflow: hidden;
+  inset: 17% 22% 17% 12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 56% 40%,
+      #001821 5%,
+      #00434a 26%,
+      transparent 53%
+    ),
+    conic-gradient(
+      from 90deg,
+      #066bba,
+      #18bec1,
+      #1992c8,
+      #225fb2,
+      #007d81,
+      #066bba
+    );
+  box-shadow:
+    inset 20px -12px 60px #aaf9ff59,
+    0 0 100px #42a5a533;
+}
+.platform-orbit span {
+  position: absolute;
+  translate: -100% -50%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 12px;
+  font-size: clamp(14px, 1.35vw, 20px);
+}
+.platform-orbit span:after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+  translate: 50%;
+}
+.platform-orbit span:nth-child(2) {
+  top: 32%;
+  left: 3.35%;
+}
+.platform-orbit span:nth-child(3) {
+  top: 44%;
+  left: 0.36%;
+}
+.platform-orbit span:nth-child(4) {
+  top: 56%;
+  left: 0.36%;
+}
+.platform-orbit span:nth-child(5) {
+  top: 68%;
+  left: 3.35%;
+}
+.plan-benefits {
+  padding: clamp(68px, 8vw, 124px) 0;
+}
+.plan-benefits h2 {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.plan-benefits h2 span {
+  color: #46625a;
+}
+.plan-benefits > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.plan-benefits > div > div {
+  background: #ffffff9e;
+  border: 1px solid #ffffffd9;
+  box-shadow:
+    0 6px 26px #27604708,
+    inset 1px 1px #ffffffaa;
+  backdrop-filter: blur(22px);
+  padding: clamp(24px, 3vw, 45px);
+  border-radius: 20px;
+  position: relative;
+}
+.plan-benefits svg,
+.plan-benefits > div span {
+  color: #45675c;
+}
+.plan-benefits > div span {
+  position: absolute;
+  right: 24px;
+  top: 22px;
+  font: 13px var(--mono);
+}
+.plan-benefits h3 {
+  font-size: clamp(25px, 2.55vw, 36px);
+  font-weight: 590;
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+  margin: 28px 0 12px;
+}
+.plan-benefits p {
+  color: #304641;
+  max-width: 52ch;
+}
+@media (max-width: 900px) {
+  .plan-intent {
+    flex-direction: column;
+    text-align: center;
+  }
+  .platform-offer {
+    grid-template-columns: 1fr;
+    padding-bottom: 285px;
+  }
+  .platform-orbit {
+    width: 460px;
+    top: auto;
+    bottom: -100px;
+    transform: none;
+    left: 48%;
+  }
+  .pricing .tier > p {
+    min-height: 3em;
+  }
+}
+@media (max-width: 620px) {
+  .plan-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .plan-options button {
+    padding: 10px 4px;
+    font-size: 15px;
+  }
+  .pricing .pricing-intro {
+    padding-top: 118px;
+  }
+  .pricing .tier-summary {
+    min-height: 145px;
+  }
+  .pricing .tier-rate small,
+  .pricing .tier > p {
+    min-height: auto;
+  }
+  .pricing .plans-grid {
+    gap: 34px;
+  }
+  .pricing .tier-header h2 {
+    font-size: 30px;
+  }
+  .platform-offer {
+    padding-inline: 22px;
+  }
+  .platform-orbit {
+    width: 396px;
+    left: 52%;
+    bottom: -68px;
+  }
+  .platform-orbit span {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .plan-benefits > div {
+    grid-template-columns: 1fr;
+  }
+  .platform-orbit span:after {
+    width: 10px;
+    height: 10px;
+  }
+}

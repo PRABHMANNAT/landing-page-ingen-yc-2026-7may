@@ -32,6 +32,8 @@ import {
 import { useAudience } from "@/components/AudienceContext";
 import { platformGuides } from "@/data/platformGuides";
 import { studentDocumentation } from "@/data/studentDocumentation";
+import FAQ from "../FAQ";
+import { Accelerate, SherlockShowcase } from "./HiringShowcase";
 import FeatureHero from "./FeatureHero";
 import FeatureDocumentation from "./FeatureDocumentation";
 import WorkflowVisual from "../WorkflowVisual";
@@ -362,7 +364,9 @@ export default function FeaturesShell() {
   return (
     <>
       <FeatureHero key={audience} isStudent={isStudent} />
+      {!isStudent && <Accelerate />}
       <Explorer key={"explore-" + audience} student={isStudent} />
+      {!isStudent && <SherlockShowcase />}
       <section className="product-wrap proof-link">
         <div className="product-heading">
           <span>The proof profile</span>
@@ -408,6 +412,11 @@ export default function FeaturesShell() {
         />
       </section>
       <FeatureDocumentation key={"docs-" + audience} isStudent={isStudent} />
+      <FAQ
+        key={audience + "-faq"}
+        student={isStudent}
+        view={isStudent ? "student" : "features"}
+      />
     </>
   );
 }

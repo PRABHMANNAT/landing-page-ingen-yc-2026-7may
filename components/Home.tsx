@@ -4,14 +4,18 @@ import HowItWorks from "./sections/HowItWorks";
 import GlobeWaitlist from "./GlobeWaitlist";
 import WorkSample from "./sections/WorkSample";
 import WorkspaceShowcase from "./sections/WorkspaceShowcase";
+import SkillsMap from "./sections/SkillsMap";
+import { StudentProof, Practice, RoleGallery } from "./sections/ProofShowcases";
 import FAQ from "./FAQ";
 export default function Home({ student = false }: { student?: boolean }) {
   return (
     <>
       <Hero student={student} />
       {student ? <ToolMarquee student /> : <WorkspaceShowcase />}
+      {student ? <StudentProof /> : <SkillsMap />}
       <HowItWorks student={student} />
       <WorkSample student={student} />
+      {student ? <Practice /> : <RoleGallery />}
       <GlobeWaitlist student={student} />
       <FAQ student={student} />
     </>

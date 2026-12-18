@@ -1,0 +1,312 @@
+.skill-map,
+.proof-section {
+  width: min(92%, 1240px);
+  margin-inline: auto;
+  padding-block: clamp(64px, 7vw, 108px);
+}
+.skill-map header {
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto 38px;
+}
+.skill-map h2,
+.proof-section h2,
+.proof-hero h2 {
+  font-size: clamp(35px, 4vw, 60px);
+  font-weight: 620;
+  letter-spacing: -0.048em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.skill-map header p,
+.proof-section header p,
+.proof-hero header p {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+.skill-map header p {
+  max-width: 76ch;
+  margin-inline: auto;
+}
+.skill-graphic {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) 5% minmax(0, 1fr) 5% minmax(
+      0,
+      1.08fr
+    );
+  align-items: center;
+  background: #edf1f8;
+  border: 1px solid #dee4ef;
+  border-radius: 22px;
+  padding: clamp(16px, 2.5vw, 36px) clamp(16px, 2.5vw, 36px) 58px;
+  color: #101c32;
+  font-size: clamp(13px, 1.13vw, 16px);
+  line-height: 1.36;
+}
+.skill-graphic fieldset {
+  border: 2px solid #87a9fc;
+  padding: 14px;
+  min-width: 0;
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+.skill-graphic legend,
+.skill-panel strong,
+.skill-decisions li,
+.skill-sources > div,
+.skill-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+}
+.skill-graphic legend {
+  padding: 0 9px;
+}
+.skill-graphic :is(legend, strong, li, .skill-sources, .skill-profile) svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: #2666d4;
+}
+.skill-sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.skill-sources > div,
+.skill-panel,
+.skill-decisions li {
+  background: #ffffffef;
+  border: 1px solid #dce2ee;
+  box-shadow:
+    0 6px 18px #203a6410,
+    0 2px 3px #10254d0b;
+  border-radius: 12px;
+  padding: 14px;
+}
+.skill-sources > div {
+  padding: 12px 8px;
+  font-size: 0.94em;
+  font-weight: 570;
+  min-height: 48px;
+}
+.skill-sources img {
+  flex: none;
+}
+.skill-sources > div:nth-child(3n + 1) svg {
+  color: #167054;
+}
+.skill-sources > div:nth-child(3n) svg {
+  color: #b05529;
+}
+.skill-panel p {
+  margin: 8px 0;
+  font-size: 0.94em;
+}
+.skill-types,
+.skill-lines {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.skill-types span,
+.skill-lines i {
+  color: #24509e;
+  background: #e5edff;
+  padding: 5px 8px;
+  border-radius: 30px;
+  font-size: 0.86em;
+  font-weight: 560;
+}
+.skill-lines i {
+  flex: 1;
+}
+.skill-stack .skill-panel:nth-child(2) {
+  position: relative;
+  z-index: 1;
+  margin: -6px -10px;
+  padding-block: 22px;
+  box-shadow: 0 8px 26px #15245622;
+}
+.skill-profile {
+  margin-top: 24px;
+  border-top: 1px solid #dee4ef;
+  padding-top: 12px;
+  font-size: 0.85em;
+}
+.skill-stack .skill-panel:last-child {
+  padding-top: 24px;
+}
+.skill-decisions {
+  display: grid;
+  gap: 16px;
+}
+.skill-decisions li {
+  background: #edfcf5;
+  border-color: #91e2c5;
+}
+.skill-graphic .skill-decisions li svg {
+  padding: 3px;
+  border-radius: 50%;
+  background: #127f54;
+  color: white;
+}
+.skill-paths {
+  height: 96%;
+  width: 100%;
+  fill: none;
+  stroke: #80a6fb;
+  stroke-width: 2.5;
+  stroke-dasharray: 2 7;
+}
+.skill-graphic button {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #adb6c7;
+  background: white;
+  border-radius: 50%;
+}
+.skill-graphic button svg {
+  width: 16px;
+}
+.skill-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 70px);
+  margin: 40px 10px 0;
+}
+.skill-benefits h3 {
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 620;
+  margin-bottom: 9px;
+}
+.skill-benefits p {
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-paths path {
+    animation: evidence-flow 2s linear infinite;
+  }
+  .skill-sources > div,
+  .skill-decisions li {
+    animation: evidence-pulse 5s var(--ease-out) infinite;
+  }
+  .skill-graphic[data-paused="true"]
+    :is(.skill-sources > div, .skill-decisions li, .skill-paths path) {
+    animation-play-state: paused;
+  }
+  @keyframes evidence-flow {
+    to {
+      stroke-dashoffset: -54;
+    }
+  }
+  @keyframes evidence-pulse {
+    0%,
+    22%,
+    100% {
+      transform: none;
+    }
+    10% {
+      transform: translateY(-4px);
+      box-shadow: 0 7px 17px #527bc532;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .skill-graphic button {
+    display: none;
+  }
+}
+@media (max-width: 1060px) {
+  .skill-sources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skill-sources > div {
+    min-height: 44px;
+  }
+  .skill-sources > div:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .skill-graphic {
+    grid-template-columns: 1.6fr 5% 1fr 5% 1.1fr;
+  }
+}
+@media (max-width: 800px) {
+  .skill-graphic {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .skill-stack {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .skill-stack .skill-panel:nth-child(n) {
+    margin: 0;
+    padding: 12px;
+  }
+  .skill-decisions {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .skill-decisions li {
+    padding: 10px;
+  }
+  .skill-paths {
+    display: none;
+  }
+  .skill-benefits {
+    grid-template-columns: 1fr;
+  }
+  .skill-sources > div {
+    min-width: 0;
+  }
+  .skill-stack strong {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 540px) {
+  .skill-stack {
+    grid-template-columns: 1fr;
+  }
+  .skill-stack .skill-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-stack .skill-panel p {
+    margin: 0;
+  }
+  .skill-profile,
+  .skill-lines,
+  .skill-stack .skill-panel > svg {
+    display: none;
+  }
+  .skill-decisions {
+    grid-template-columns: 1fr;
+  }
+  .skill-graphic fieldset {
+    padding: 8px;
+  }
+  .skill-sources {
+    gap: 5px;
+  }
+  .skill-sources > div {
+    padding: 8px 5px;
+    gap: 5px;
+  }
+}

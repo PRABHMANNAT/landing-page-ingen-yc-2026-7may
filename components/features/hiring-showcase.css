@@ -1,0 +1,327 @@
+.hire-section {
+  width: min(92%, 1240px);
+  margin-inline: auto;
+  padding: clamp(65px, 7vw, 102px) 0;
+}
+.hire-section h2 {
+  font-size: clamp(38px, 4.45vw, 70px);
+  letter-spacing: -0.052em;
+  line-height: 1.04;
+  font-weight: 590;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.hire-section > p,
+.sherlock-panels > div > p,
+.agent-steps p {
+  max-width: 70ch;
+  color: var(--ink-2);
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.58;
+}
+.accel-grid,
+.sherlock-panels,
+.agent-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.6vw, 42px);
+  margin-top: 42px;
+}
+.hire-section h3 {
+  font-size: clamp(24px, 2.15vw, 34px);
+  font-weight: 570;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin-top: 21px;
+}
+.accel-panel {
+  background: #d8e7ce;
+  color: #132f20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  border-radius: 20px;
+  padding: clamp(15px, 1.7vw, 28px);
+  height: clamp(425px, 39vw, 560px);
+}
+.accel-panel small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #16331926;
+}
+.accel-panel p,
+.accel-panel button {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.accel-grid > div:nth-child(2) .accel-panel {
+  background: #b9d2c4;
+}
+.accel-grid > div:nth-child(3) .accel-panel {
+  background: #e6dfcc;
+}
+.channels {
+  width: min(83%, 245px);
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 50%;
+  border: 1px dashed #47664970;
+  margin: 15px auto;
+}
+.channels strong,
+.channels span {
+  position: absolute;
+  translate: -50% -50%;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+}
+.channels strong,
+.channels svg {
+  background: white;
+  border-radius: 50%;
+  width: clamp(44px, 5vw, 68px);
+  height: clamp(44px, 5vw, 68px);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  box-shadow: 0 6px 20px #2946190c;
+}
+.channels strong {
+  font-size: 14px;
+  padding: 0;
+}
+.channels svg {
+  padding: clamp(10px, 1.35vw, 22px);
+}
+.rubric-question,
+.stage-list {
+  padding: 16px;
+  background: white;
+  border-radius: 14px;
+}
+.rubric-question {
+  font-size: clamp(18px, 1.5vw, 24px);
+  line-height: 1.25;
+  min-height: 105px;
+}
+.rubric {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.rubric svg {
+  width: 100%;
+  background: white;
+  border-radius: 7px;
+  padding: 6px;
+  aspect-ratio: 0.78;
+}
+.accel-panel > button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  align-self: start;
+  min-height: 42px;
+  background: #143321;
+  color: white;
+  border-radius: 25px;
+  padding: 8px 16px;
+}
+.stage-time {
+  font-size: clamp(56px, 6vw, 94px);
+  letter-spacing: -0.065em;
+  font-weight: 450;
+  line-height: 1;
+}
+.stage-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px;
+  justify-content: center;
+}
+.stage-list button {
+  padding: 7px 5px;
+  border-radius: 7px;
+  font-size: 13px;
+  min-height: 38px;
+}
+.stage-list [aria-pressed="true"] {
+  background: #163723;
+  color: white;
+}
+.sherlock-panels {
+  grid-template-columns: 1.24fr 1fr;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.sherlock-panels > div,
+.agent-steps > div {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #eceef1;
+  padding: clamp(18px, 2vw, 32px);
+}
+.sherlock-panels h3 {
+  margin-top: 0;
+}
+.sherlock-panels > div > p {
+  margin-bottom: 30px;
+}
+.sample-wash {
+  margin-top: auto;
+  background: linear-gradient(125deg, #adcdbc, #e1edc6);
+  padding: clamp(14px, 2vw, 36px) clamp(10px, 1.7vw, 29px) 0;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.sherlock-panels > div + div .sample-wash {
+  background: linear-gradient(120deg, #bad5fb, #95bce9);
+}
+.review-window {
+  min-height: 235px;
+  border-radius: 15px 15px 0 0;
+  background: #fffffffa;
+  box-shadow: 0 10px 25px #151d3021;
+  padding: 12px;
+  font-size: 15px;
+}
+.review-window strong,
+.review-window p {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  padding: 13px 8px;
+  line-height: 1.35;
+}
+.review-window svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #31577d;
+}
+.review-window button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 0.95fr 1.2fr;
+  text-align: left;
+  gap: 5px;
+  padding: 14px 8px;
+  font-size: 14px;
+  border-top: 1px solid #e1e4e7;
+  line-height: 1.3;
+}
+.review-window button[aria-pressed="true"] {
+  background: #daf3e8;
+  color: #184d3e;
+}
+.sherlock-panels + h2 {
+  margin-top: 95px;
+}
+.agent-steps {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.agent-steps h3 {
+  font-size: 24px;
+}
+.agent-steps p {
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .in-view .channels span svg {
+    animation: channel-in 4s ease-in-out 3;
+  }
+  .in-view .rubric svg polygon:last-child {
+    transform-origin: center;
+    animation: radar-in 0.65s var(--ease-out);
+  }
+  .in-view .curve path:nth-child(2) {
+    stroke-dasharray: 1;
+    animation: chart-draw 0.9s var(--ease-out);
+  }
+  @keyframes channel-in {
+    12% {
+      transform: scale(1.12);
+      background: #1f563e;
+      color: white;
+    }
+    24% {
+      transform: none;
+    }
+  }
+  @keyframes radar-in {
+    from {
+      transform: scale(0.05);
+    }
+  }
+  @keyframes chart-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+}
+@media (max-width: 930px) {
+  .sherlock-panels,
+  .agent-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sherlock-panels > div {
+    padding: 15px;
+  }
+  .accel-panel {
+    height: 420px;
+    gap: 8px;
+  }
+  .stage-list {
+    padding: 4px;
+  }
+}
+@media (max-width: 760px) {
+  .accel-grid,
+  .sherlock-panels,
+  .agent-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .accel-panel {
+    height: auto;
+    min-height: 400px;
+    gap: 20px;
+    padding: 22px;
+  }
+  .channels {
+    width: 220px;
+  }
+  .rubric {
+    max-width: 340px;
+  }
+  .curve {
+    max-height: 170px;
+  }
+  .review-window button {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .sample-wash {
+    padding-inline: 8px;
+  }
+  .review-window {
+    padding: 8px;
+  }
+  .sherlock-panels > div {
+    min-width: 0;
+  }
+}

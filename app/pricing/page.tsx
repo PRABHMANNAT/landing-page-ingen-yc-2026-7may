@@ -1,4 +1,5 @@
 import "../product.css";
+import "./plans.css";
 import { pageMeta } from "@/data/meta";
 import PricingShell from "@/components/pricing/PricingShell";
 

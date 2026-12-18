@@ -1,3 +1,4 @@
+import {reading} from "./reading";
 export const contactEmail = "contact@ingenworkspace.com";
 
 type Resource = {
@@ -16,6 +17,7 @@ function contact(subject: string, label = "Email iNGEN") {
 }
 
 export const resources: Record<string, Resource> = {
+  ...Object.fromEntries(Object.entries(reading).map(([slug,guide])=>[slug,{title:guide.title,description:guide.description,guidance:guide.sections[0][1],next:features}])),
   dashboard: {
     title: "Recruiter dashboard",
     description: "The dashboard brings open roles, candidates, and interview activity into one workspace.",

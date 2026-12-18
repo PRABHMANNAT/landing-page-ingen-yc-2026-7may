@@ -70,7 +70,33 @@ export const PLANS = [
   },
 ] as const;
 
-export default function PricingCards({ cycle }: { cycle: Cycle }) {
+const highlights = [
+  [
+    "Try a single search brief.",
+    "Run several searches on your own.",
+    "Source across multiple roles with your team.",
+    "Plan a wider sourcing rollout.",
+  ],
+  [
+    "Manual proof review",
+    "Basic Sherlock checks",
+    "Advanced project checks",
+    "Custom review criteria",
+  ],
+  [
+    "Manual outreach",
+    "100 sequenced emails per month",
+    "Unlimited email sequencing",
+    "Discuss outreach channels",
+  ],
+];
+export default function PricingCards({
+  cycle,
+  category,
+}: {
+  cycle: Cycle;
+  category: number;
+}) {
   return (
     <section aria-label="Recruiter plans" className="product-wrap">
       <div className="plans-grid">
@@ -82,37 +108,38 @@ export default function PricingCards({ cycle }: { cycle: Cycle }) {
               className={"tier" + (popular ? " featured-tier" : "")}
               key={plan.name}
             >
-              <div className="tier-header">
-                <span className="tier-stack" aria-hidden>
-                  {Array.from({ length: index + 1 }, (_, i) => (
-                    <i key={i} style={{ bottom: i * 4 }} />
-                  ))}
-                </span>
-                <h2>{plan.name}</h2>
-                {popular && <span className="pick">Popular</span>}
-              </div>
-              <p>{plan.description}</p>
-              <div className="tier-rate" aria-live="polite">
-                {price === null ? (
-                  <strong>Custom</strong>
-                ) : (
-                  <span className="rolling" role="img" aria-label={"$" + price}>
-                    <span aria-hidden>$</span>
-                    {String(price)
-                      .split("")
-                      .map((digit, i) => (
-                        <span aria-hidden key={i}>
-                          <b key={digit}>{digit}</b>
-                        </span>
-                      ))}
-                  </span>
-                )}
-                <small>
-                  {price === 0 || price === null
-                    ? plan.period
-                    : "per seat / month · billed " +
-                      (cycle === "yearly" ? "annually" : "monthly")}
-                </small>
+              <div className="tier-summary">
+                <div className="tier-header">
+                  <h2>{plan.name}</h2>
+                  {popular && <span className="pick">Popular</span>}
+                </div>
+
+                <div className="tier-rate" aria-live="polite">
+                  {price === null ? (
+                    <strong>Custom</strong>
+                  ) : (
+                    <span
+                      className="rolling"
+                      role="img"
+                      aria-label={"$" + price}
+                    >
+                      <span aria-hidden>$</span>
+                      {String(price)
+                        .split("")
+                        .map((digit, i) => (
+                          <span aria-hidden key={i}>
+                            <b key={digit}>{digit}</b>
+                          </span>
+                        ))}
+                    </span>
+                  )}
+                  <small>
+                    {price === 0 || price === null
+                      ? plan.period
+                      : "per seat / month · billed " +
+                        (cycle === "yearly" ? "annually" : "monthly")}
+                  </small>
+                </div>
               </div>
               <a
                 href={plan.ctaHref}
@@ -121,6 +148,7 @@ export default function PricingCards({ cycle }: { cycle: Cycle }) {
                 {plan.cta}
                 <ArrowUpRight aria-hidden />
               </a>
+              <p>{highlights[category]?.[index] ?? plan.description}</p>
               <ul>
                 {plan.features.map((f) => (
                   <li key={f}>

@@ -1,3 +1,4 @@
+import {reading} from "@/data/reading";
 import { pageMeta } from "@/data/meta";
 import { resources, merged } from "@/data/resources";
 import { studentDocumentation } from "@/data/studentDocumentation";
@@ -21,7 +22,7 @@ export default function Page() {
               .filter(
                 ([key]) =>
                   !["about", "docs"].includes(key) &&
-                  (studentDocumentation[key]
+                  (studentDocumentation[key] || reading[key]?.student
                     ? 1
                     : ["partners", "help", "media", "press", "status"].includes(
                           key,

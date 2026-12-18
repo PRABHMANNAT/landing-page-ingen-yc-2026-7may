@@ -1,0 +1,192 @@
+.reader-faq,
+.related-reading {
+  width: min(92%, 1240px);
+  margin-inline: auto;
+  padding: clamp(60px, 7.5vw, 110px) 0;
+}
+.reader-faq {
+  border-radius: clamp(22px, 4vw, 52px);
+  background:
+    radial-gradient(ellipse at bottom right, #d2e8fc, transparent 48%),
+    radial-gradient(ellipse at bottom left, #def5de, transparent 45%), #fff;
+}
+.reader-faq > div {
+  width: min(84%, 760px);
+  margin: auto;
+}
+.reader-faq h2,
+.related-reading h2,
+.reading-page h1,
+.reading-page h2,
+.reading-page caption {
+  font-size: clamp(34px, 3.5vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.reader-faq h2 {
+  margin-bottom: 36px;
+}
+.reader-faq .questions {
+  border-top: 1px solid #1f262f20;
+}
+.reader-faq .question {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #1f262f20;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+}
+.reader-faq .question button {
+  font-size: clamp(17px, 1.52vw, 21px);
+  font-weight: 570;
+  line-height: 1.35;
+  color: #292a2c;
+  padding: 24px 0;
+  gap: 16px;
+}
+.reader-faq .question button svg {
+  width: 19px;
+  color: #525456;
+}
+.reader-faq .answer p {
+  margin: 0 30px 24px 0;
+  color: #50525a;
+  font-size: 17px;
+  line-height: 1.62;
+  max-width: 68ch;
+}
+.reader-faq nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 32px;
+}
+.reader-faq a,
+.reading-page > a {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.related-reading {
+  text-align: center;
+}
+.related-reading > p {
+  margin: 14px auto 40px;
+  color: #545860;
+  font-size: 18px;
+  max-width: 59ch;
+  text-wrap: balance;
+}
+.related-reading > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.related-reading a {
+  display: block;
+  text-align: left;
+  padding: 12px 12px 28px;
+  border: 1px solid #14162512;
+  background: #ffffffbf;
+  border-radius: 22px;
+}
+.related-reading a:hover {
+  border-color: #9399a0;
+}
+.related-reading img,
+.reading-page img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  aspect-ratio: 1.54;
+}
+.related-reading a div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #54565c;
+  margin: 22px 9px 8px;
+}
+.related-reading h3 {
+  margin-inline: 9px;
+  font-size: clamp(21px, 1.8vw, 28px);
+  line-height: 1.16;
+  font-weight: 590;
+  letter-spacing: -0.032em;
+}
+.reading-page {
+  width: min(90%, 800px);
+  margin: auto;
+  padding: 150px 0 100px;
+}
+.reading-page > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.reading-page h1 {
+  font-size: clamp(42px, 5.2vw, 72px);
+  margin: 20px 0;
+}
+.reading-page p {
+  font-size: clamp(17px, 1.55vw, 20px);
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin: 16px 0 32px;
+}
+.reading-page img {
+  margin-bottom: 42px;
+  aspect-ratio: 2.3;
+}
+.reading-page h2,
+.reading-page caption {
+  font-size: clamp(28px, 2.8vw, 38px);
+  margin: 42px 0 14px;
+  text-align: left;
+}
+.reading-page table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.reading-page caption {
+  margin-top: 12px;
+}
+.reading-page th,
+.reading-page td {
+  padding: 16px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.reading-page th {
+  font-weight: 620;
+}
+@media (max-width: 740px) {
+  .related-reading > div {
+    grid-template-columns: 1fr;
+  }
+  .reader-faq > div {
+    width: 88%;
+  }
+  .reader-faq .answer p {
+    margin-right: 0;
+    font-size: 16px;
+  }
+  .reading-page th,
+  .reading-page td {
+    padding: 12px 5px;
+    font-size: 14px;
+  }
+  .related-reading img {
+    aspect-ratio: 1.8;
+  }
+}

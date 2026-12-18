@@ -1,0 +1,172 @@
+.interview-hero.workspace-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(640px, 91svh, 960px);
+  padding: 145px max(6vw, (100vw - 1300px)/2) 90px;
+  background: #302119;
+  overflow: hidden;
+}
+.interview-hero video,
+.interview-hero.workspace-hero:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.interview-hero.workspace-hero:before {
+  background: linear-gradient(
+    90deg,
+    #140b07c9,
+    #160d0885 31%,
+    transparent 59%,
+    #1a0e063d
+  );
+  z-index: -1;
+}
+.interview-copy {
+  width: 47%;
+}
+.interview-copy h1 {
+  font-size: clamp(43px, 4.55vw, 78px);
+  line-height: 1.04;
+  font-weight: 470;
+  letter-spacing: -0.046em;
+}
+.interview-copy p {
+  font-size: clamp(17px, 1.55vw, 23px);
+  max-width: 36ch;
+  margin-top: 22px;
+  line-height: 1.45;
+  font-weight: 530;
+}
+.interview-copy > div {
+  display: flex;
+  gap: 16px 22px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 44px;
+}
+.interview-copy a {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  gap: 6px;
+  min-height: 44px;
+}
+.interview-copy .btn {
+  background: #f8f6ee;
+  color: #161915;
+  border-radius: 7px;
+  padding-inline: 24px;
+}
+.interview-dialogue {
+  width: min(34%, 382px);
+  align-self: center;
+}
+.interview-dialogue > div {
+  background: #20160ebb;
+  backdrop-filter: blur(22px);
+  border-radius: 18px;
+  border: 1px solid #ffffff26;
+  margin: 10px 0;
+  padding: 18px 22px;
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.4;
+}
+.interview-dialogue strong {
+  display: block;
+  color: #ffdcc6;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+.play-scene {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #171514a6;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+}
+.play-scene svg {
+  width: 18px;
+}
+.brief-workspace {
+  background: #19191c url(/glass.webp) center bottom/cover;
+  color: white;
+  padding: clamp(70px, 8vw, 110px) 0;
+}
+.brief-workspace h2#brief-title {
+  font-size: clamp(42px, 4.6vw, 76px);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  margin-top: 22px;
+  font-weight: 600;
+}
+.brief-workspace .feature-lead > div > p {
+  margin-top: 22px;
+}
+.brief-workspace :focus-visible {
+  outline-color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .interview-dialogue > div {
+    animation: chat-in 0.6s var(--ease-out) both;
+  }
+  .interview-dialogue > div + div {
+    animation-delay: 0.65s;
+  }
+  @keyframes chat-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+@media (max-width: 800px) {
+  .interview-hero.workspace-hero {
+    flex-direction: column;
+    align-items: start;
+    gap: 42px;
+    padding: 148px 6% 76px;
+    min-height: 790px;
+  }
+  .interview-hero.workspace-hero:before {
+    background: linear-gradient(
+      #0f0a0644,
+      #0f0a0670 20%,
+      #100a05ab 60%,
+      #100a0588
+    );
+  }
+  .interview-hero video {
+    object-position: 52% top;
+  }
+  .interview-copy {
+    width: 100%;
+    padding-top: 95px;
+  }
+  .interview-dialogue {
+    width: 100%;
+    max-width: 430px;
+    align-self: end;
+  }
+  .interview-copy > div {
+    margin-top: 22px;
+  }
+  .interview-dialogue > div {
+    padding: 14px 16px;
+  }
+  .play-scene {
+    right: 16px;
+    bottom: 16px;
+  }
+}

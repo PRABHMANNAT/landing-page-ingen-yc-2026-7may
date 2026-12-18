@@ -165,6 +165,15 @@
 .track {
   animation: tools-pass 40s linear infinite;
 }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  main > section .track-mask.branded {
+    max-width: min(850px, 100%);
+    mask-image: linear-gradient(to right,transparent,black 14%,black 86%,transparent);
+  }
+  main > section .branded .track {animation-duration: 34s;}
+  main > section .branded .track li {font-size:clamp(18px,1.9vw,23px); padding:10px 18px;}
+  main > section .branded .track img {width:30px;height:30px;}
+}
 .track-mask:is(:hover, :focus-within) .track {
   animation-play-state: paused;
 }

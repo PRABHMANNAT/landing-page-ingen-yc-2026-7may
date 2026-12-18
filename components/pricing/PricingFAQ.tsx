@@ -1,6 +1,6 @@
 "use client";
 
-import { Questions } from "../FAQ";
+import FAQ from "../FAQ";
 const FAQS = [
   {
     q: "What's included in the free Explorer plan?",
@@ -29,21 +29,5 @@ const FAQS = [
 ];
 
 export default function PricingFAQ() {
-  return (
-    <section className="section">
-      <div className="wrap split">
-        <div>
-          <span className="label">Pricing FAQ</span>
-          <h2>Your questions, answered.</h2>
-          <p>
-            Want to see how a plan fits your team? Walk through a role with us.
-          </p>
-          <a href="/book-demo" className="btn primary mt-7">
-            Book a demo
-          </a>
-        </div>
-        <Questions items={FAQS.map(({ q, a }) => [q, a])} />
-      </div>
-    </section>
-  );
+  return <FAQ items={FAQS.map(({ q, a }) => [q, a])} />;
 }

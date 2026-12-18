@@ -1,4 +1,5 @@
 import { useState } from "react";
+import InterviewHero from "./InterviewHero";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -68,113 +69,113 @@ export default function FeatureHero({ isStudent }: { isStudent: boolean }) {
   const [done, setDone] = useState(preview.rows.map((row) => row.done));
   const count = done.filter(Boolean).length;
   return (
-    <section aria-labelledby="features-title" className="workspace-hero">
-      <div className="product-wrap feature-lead">
-        <div>
-          <span className="status-pill glass">
-            <span />
-            {isStudent ? "FORGE for students" : "iNGEN for recruiters"}
-          </span>
-          <h1 id="features-title">
+    <>
+      {!isStudent && <InterviewHero />}
+      <section
+        aria-labelledby={isStudent ? "features-title" : "brief-title"}
+        className={isStudent ? "workspace-hero" : "brief-workspace"}
+      >
+        <div className="product-wrap feature-lead">
+          <div>
+            <span className="status-pill glass">
+              <span />
+              {isStudent ? "FORGE for students" : "iNGEN for recruiters"}
+            </span>
             {isStudent ? (
-              <>
+              <h1 id="features-title">
                 From project
                 <br />
                 to portfolio.
-              </>
+              </h1>
             ) : (
-              <>
-                From brief
-                <br />
-                to interview.
-              </>
+              <h2 id="brief-title">From brief to interview.</h2>
             )}
-          </h1>
-          <p>
-            {isStudent
-              ? "Plan what to learn, document the work you ship and find jobs that fit your projects."
-              : "Write the role brief, check the work behind each claim and turn it into interview questions."}
-          </p>
-          <div className="hero-buttons">
-            <Link
-              href={isStudent ? "/signup" : "/book-demo"}
-              className="btn primary"
-            >
-              {isStudent ? "Join early access" : "Book a demo"}
-              <ArrowUpRight aria-hidden />
-            </Link>
-            <Link
-              href={isStudent ? "/demo?view=student" : "/demo"}
-              className="btn glass"
-            >
-              See the live preview
-              <ArrowRight aria-hidden />
-            </Link>
-          </div>
-        </div>
-        <figure className="workbench glass">
-          <figcaption>
-            <span className="lights" aria-hidden>
-              <i />
-              <i />
-              <i />
-            </span>
-            {preview.label}
-          </figcaption>
-          <div className="workpad">
-            <div className="task-title">
-              <div>
-                <h2>{preview.title}</h2>
-                <p>{preview.description}</p>
-              </div>
-              <div
-                className="task-progress"
-                role="status"
-                aria-label="Steps complete"
+            <p>
+              {isStudent
+                ? "Plan what to learn, document the work you ship and find jobs that fit your projects."
+                : "Write the role brief, check the work behind each claim and turn it into interview questions."}
+            </p>
+            <div className="hero-buttons">
+              <Link
+                href={isStudent ? "/signup" : "/book-demo"}
+                className="btn primary"
               >
-                <svg aria-hidden viewBox="0 0 60 60">
-                  <circle cx="30" cy="30" r="26" />
-                  <circle
-                    cx="30"
-                    cy="30"
-                    r="26"
-                    pathLength="3"
-                    strokeDasharray="3"
-                    strokeDashoffset={3 - count}
-                  />
-                </svg>
-                {count}/{done.length}
-              </div>
+                {isStudent ? "Join early access" : "Book a demo"}
+                <ArrowUpRight aria-hidden />
+              </Link>
+              <Link
+                href={isStudent ? "/demo?view=student" : "/demo"}
+                className="btn glass"
+              >
+                See the live preview
+                <ArrowRight aria-hidden />
+              </Link>
             </div>
-            <ol>
-              {preview.rows.map(({ title, detail, icon: Icon }, i) => (
-                <li key={title}>
-                  <button
-                    type="button"
-                    aria-pressed={done[i]}
-                    onClick={() =>
-                      setDone((old) => old.map((v, n) => (n === i ? !v : v)))
-                    }
-                  >
-                    <Icon aria-hidden size={20} />
-                    <span>
-                      <strong>{title}</strong>
-                      <small>{detail}</small>
-                    </span>
-                    {done[i] ? (
-                      <span className="task-check">
-                        <Check size={15} strokeWidth={3} aria-hidden />
-                      </span>
-                    ) : (
-                      <Circle size={21} strokeWidth={1.4} aria-hidden />
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ol>
           </div>
-        </figure>
-      </div>
-    </section>
+          <figure className="workbench glass">
+            <figcaption>
+              <span className="lights" aria-hidden>
+                <i />
+                <i />
+                <i />
+              </span>
+              {preview.label}
+            </figcaption>
+            <div className="workpad">
+              <div className="task-title">
+                <div>
+                  <h2>{preview.title}</h2>
+                  <p>{preview.description}</p>
+                </div>
+                <div
+                  className="task-progress"
+                  role="status"
+                  aria-label="Steps complete"
+                >
+                  <svg aria-hidden viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="26" />
+                    <circle
+                      cx="30"
+                      cy="30"
+                      r="26"
+                      pathLength="3"
+                      strokeDasharray="3"
+                      strokeDashoffset={3 - count}
+                    />
+                  </svg>
+                  {count}/{done.length}
+                </div>
+              </div>
+              <ol>
+                {preview.rows.map(({ title, detail, icon: Icon }, i) => (
+                  <li key={title}>
+                    <button
+                      type="button"
+                      aria-pressed={done[i]}
+                      onClick={() =>
+                        setDone((old) => old.map((v, n) => (n === i ? !v : v)))
+                      }
+                    >
+                      <Icon aria-hidden size={20} />
+                      <span>
+                        <strong>{title}</strong>
+                        <small>{detail}</small>
+                      </span>
+                      {done[i] ? (
+                        <span className="task-check">
+                          <Check size={15} strokeWidth={3} aria-hidden />
+                        </span>
+                      ) : (
+                        <Circle size={21} strokeWidth={1.4} aria-hidden />
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </figure>
+        </div>
+      </section>
+    </>
   );
 }
