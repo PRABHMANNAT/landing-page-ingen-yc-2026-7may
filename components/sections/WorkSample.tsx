@@ -1,37 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   RotateCcw,
   Search,
 } from "lucide-react";
 import "./sample.css";
-
-const prompts = [
-  {
-    question: "Which part of the search did you build?",
-    listen:
-      "Listen for a clear boundary between the team’s work and the candidate’s own change. Ask to see the part they wrote.",
-    answer:
-      "“A teammate built the search service. I wrote the results panel and fixed how it handled replies that arrived out of order.”",
-  },
-  {
-    question: "How did you make the bug happen again?",
-    listen:
-      "Ask for a repeatable set of steps. A good explanation connects what the user saw to the order in which the replies arrived.",
-    answer:
-      "“I delayed the first search, then ran a second one. The right book appeared briefly before the older result replaced it.”",
-  },
-  {
-    question: "How did you know the fix worked?",
-    listen:
-      "Look for a test that would have failed before the change. What happens if the user clears the search while a request is still running?",
-    answer:
-      "“I wrote a test that returns the second result first. It checks that the first reply can’t change the title on screen, even if it arrives later.”",
-  },
-];
 
 function SearchExample() {
   const [fixed, setFixed] = useState(false);
@@ -149,24 +123,19 @@ function SearchExample() {
 }
 
 export default function WorkSample({ student }: { student: boolean }) {
-  const [index, setIndex] = useState(0);
-  function advance(delta: number) {
-    setIndex((i) => (i + delta + prompts.length) % prompts.length);
-  }
   return (
     <div className="case-study">
       <section aria-labelledby="case-title" className="case-layout wrap">
         <div className="case-copy">
-          <span>Sample project / Library search</span>
           <h2 id="case-title">
             {student
               ? "Show the bug you fixed."
-              : "What does “built search” mean?"}
+              : "Look closer at the work."}
           </h2>
           <p>
             {student
               ? "“Built a search bar” leaves out the hardest part of the project. Try explaining what went wrong for the person using it."
-              : "A résumé says the candidate built a library search. What part did they own? A small bug fix can tell you more than a list of frameworks."}
+              : "A project is more than a line on a résumé. Looking at a real change reveals how someone approaches a problem, makes decisions and tests their work."}
           </p>
           <p>
             Someone searches for “Art” and quickly changes it to “Architecture”.
@@ -201,7 +170,7 @@ export default function WorkSample({ student }: { student: boolean }) {
           <p>
             {student
               ? "Practise with the search example, then answer each question using a project of your own."
-              : "Use the same project to explore ownership, debugging and testing. Give each candidate time to explain their reasoning."}
+              : "A thoughtful interview begins with a real example. Explore the decisions, trade-offs and tests behind the work, and give every candidate room to explain their contribution."}
           </p>
           <a
             href={
@@ -212,40 +181,10 @@ export default function WorkSample({ student }: { student: boolean }) {
             <ArrowUpRight size={17} aria-hidden />
           </a>
         </div>
-        <div className="prompt-reader">
-          <div className="prompt-nav">
-            <span>
-              Question {index + 1} of {prompts.length}
-            </span>
-            <button aria-label="Previous question" onClick={() => advance(-1)}>
-              <ArrowLeft size={21} aria-hidden />
-            </button>
-            <button aria-label="Next question" onClick={() => advance(1)}>
-              <ArrowRight size={21} aria-hidden />
-            </button>
-          </div>
-          <div
-            aria-live="polite"
-            aria-atomic="true"
-            className="interview-pages"
-          >
-            {prompts.map(({ question, answer, listen }, i) => (
-              <div key={question} aria-hidden={index !== i}>
-                <h3>{question}</h3>
-                <h4>{student ? "Example answer" : "What to listen for"}</h4>
-                <p>{student ? answer : listen}</p>
-              </div>
-            ))}
-          </div>
-          <noscript>
-            {prompts.slice(1).map((item) => (
-              <div key={item.question}>
-                <h3>{item.question}</h3>
-                <p>{student ? item.answer : item.listen}</p>
-              </div>
-            ))}
-          </noscript>
-        </div>
+        <figure className="conversation-image">
+          <img src="/editorial/audit.webp" alt="Architectural details in a modern workspace" loading="lazy" />
+          <figcaption>Better questions start with the work itself.</figcaption>
+        </figure>
       </section>
     </div>
   );

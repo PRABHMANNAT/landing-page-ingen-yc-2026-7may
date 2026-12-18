@@ -453,3 +453,13 @@
     margin-top: 26px;
   }
 }
+
+.case-copy h2 { text-wrap: balance; }
+.case-copy p { max-width: 54ch; }
+.conversation-image { position: relative; overflow: hidden; border-radius: 30px; min-height: 350px; background: #1a1c20; }
+.conversation-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.conversation-image:after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #101216c9); }
+.conversation-image figcaption { position: absolute; z-index: 1; bottom: 28px; left: 30px; right: 30px; color: white; font-size: clamp(20px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.03em; }
+.sample-paper { background: rgba(250,249,246,.94); box-shadow: 0 25px 70px #0005, inset 0 1px #fff; }
+.sample-result { border-radius: 16px; padding: 10px 16px; margin: 16px 0; background: #fff; }
+@media (max-width: 900px) { .conversation-image { min-height: 290px; } }

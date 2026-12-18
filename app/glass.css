@@ -914,3 +914,9 @@ footer .wordmark {
     height: 28px;
   }
 }
+
+/* Keep the prompt surface clean while retaining a visible keyboard focus state. */
+.landing .search-line input:focus { outline: none; }
+.landing .search-line:focus-within { border-radius: 12px; }
+.landing .search-line:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 5px; }
+.tools-main > p:not(.soon) { max-width: 670px; margin-inline: auto; text-wrap: balance; }

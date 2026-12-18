@@ -156,6 +156,7 @@ export default function HowItWorks({ student = false }: { student?: boolean }) {
   const steps = student ? students : recruiter;
   const [active, set] = useState(0);
   const [tabs, enable] = useState(false);
+  const scrollArea = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   useEffect(() => {
     const mq = matchMedia("(min-width:1024px)");
@@ -164,6 +165,20 @@ export default function HowItWorks({ student = false }: { student?: boolean }) {
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
+  useEffect(() => {
+    if (!tabs || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const update = () => {
+      const area = scrollArea.current;
+      if (!area) return;
+      const rect = area.getBoundingClientRect();
+      const travel = area.offsetHeight - window.innerHeight;
+      if (travel <= 0 || rect.top > 100 || rect.bottom < window.innerHeight) return;
+      const progress = Math.max(0, Math.min(0.9999, (100 - rect.top) / travel));
+      set(Math.floor(progress * steps.length));
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [tabs, steps.length]);
   return (
     <section className="tour" aria-label="How it works">
       <div className="wrap">
@@ -185,6 +200,8 @@ export default function HowItWorks({ student = false }: { student?: boolean }) {
               : "Sherlock connects claims to work samples and highlights what still needs a conversation. Interviewers can look at the same sources before your team decides who to hire."}
           </p>
         </div>
+        <div className="tour-scroll" ref={scrollArea}>
+        <div className="tour-sticky">
         {tabs && (
           <div className="tour-tabs" role="tablist" aria-label="Feature steps">
             {steps.map(([name, Icon], i) => (
@@ -251,6 +268,8 @@ export default function HowItWorks({ student = false }: { student?: boolean }) {
             </article>
           ),
         )}
+        </div>
+        </div>
       </div>
     </section>
   );

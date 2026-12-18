@@ -9,7 +9,6 @@ export default function Hero({ student }: { student: boolean }) {
     <section className="landing" data-enter>
       <div className="hero-content">
         <div className="status-pill glass">
-          <span />
           Early access <i /> Aristotle + {student ? "Columbus" : "Sherlock"}
         </div>
         <h1>
