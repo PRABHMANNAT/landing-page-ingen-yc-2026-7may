@@ -196,7 +196,7 @@
     }
   }
 }
-@media (max-width: 1060px) {
+@media (max-width: 940px) {
   .skill-sources {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -210,7 +210,7 @@
     grid-template-columns: 1.6fr 5% 1fr 5% 1.1fr;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 840px) {
   .skill-graphic {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -317,5 +317,46 @@
       opacity: 0;
       stroke-dashoffset: -1;
     }
+  }
+}
+
+@media (min-width: 941px) and (max-width: 1160px) {
+  .skill-graphic {
+    grid-template-columns: minmax(0, 2.35fr) 4% minmax(0, 1fr) 4% minmax(
+        0,
+        1.1fr
+      );
+    padding: 18px;
+  }
+  .skill-sources {
+    gap: 6px;
+  }
+  .skill-sources > div {
+    gap: 5px;
+    padding: 7px 6px;
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .skill-graphic fieldset {
+    padding: 10px;
+  }
+  .skill-panel,
+  .skill-graphic .skill-decisions li {
+    padding: 10px;
+  }
+}
+@media (max-width: 840px) {
+  .skill-decisions {
+    gap: 8px;
+    grid-auto-rows: auto;
+  }
+  .skill-decisions li:last-child {
+    grid-column: 1/-1;
+  }
+  .skill-decisions li {
+    min-height: 44px;
+  }
+  .skill-sources > div {
+    overflow-wrap: anywhere;
   }
 }
