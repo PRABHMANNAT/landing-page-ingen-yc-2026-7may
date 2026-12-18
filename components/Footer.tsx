@@ -25,7 +25,7 @@ const recruiterGroups: FooterGroup[] = [
       ["Pricing", "/pricing"],
       ["Hiring playbook", "/resources#hiring-playbook"],
       ["Proof scoring guide", "/resources#proof-scoring"],
-      ["Partners", "/resources#partners"],
+      ["Partners", "/signup"],
       ["Help Center", "/resources/help"],
     ],
   },
@@ -48,7 +48,7 @@ const studentGroups: FooterGroup[] = [
       ["Jobs (Columbus)", "/resources/jobs"],
       ["Manage Profile", "/resources/profile"],
       ["Collections", "/resources/collections"],
-      ["Chrome Extension", "/resources/extension"],
+      ["Chrome Extension", "/signup"],
     ],
   },
   {
@@ -65,10 +65,10 @@ const studentGroups: FooterGroup[] = [
   {
     title: "For Students",
     links: [
-      ["Student access", "/resources/student-access"],
-      ["Campus ambassadors", "/resources/ambassadors"],
-      ["Referral", "/resources/referrals"],
-      ["Discord community", "/resources/community"],
+      ["Student access", "/signup"],
+      ["Campus ambassadors", "/signup"],
+      ["Referral", "/signup"],
+      ["Discord community", "/signup"],
       ["Study guides", "/resources/study-guides"],
     ],
   },
