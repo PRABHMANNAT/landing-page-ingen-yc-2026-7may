@@ -19,3 +19,5 @@ These [Unsplash](https://unsplash.com/license) photographs illustrate workflows.
 - [collaboration](https://images.unsplash.com/photo-1521737711867-e3b97375f902)
 - [build](https://images.unsplash.com/photo-1551434678-e076c223a692)
 - [fieldwork](https://images.unsplash.com/photo-1556761175-b413da4baf72)
+
+- Sample student profile portrait — [Unsplash](https://images.unsplash.com/photo-1500648767791-00dcc994a43e). The profile is fictional.

@@ -1505,3 +1505,20 @@
     overflow-wrap: anywhere;
   }
 }
+
+.film-access {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  color: white;
+  background: #171514cc;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.film-access:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}

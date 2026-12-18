@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { ArrowRight, Mail } from "lucide-react";
 import SignupWelcome from "./SignupWelcome";
 import { Track } from "../ToolMarquee";
 import Logo from "@/components/Logo";
@@ -165,23 +166,26 @@ function WaitlistPanel() {
     <>
       <h1>Join the waitlist</h1>
       <p className="signup-intro">
-        Get early access to iNGEN. We’ll send your invitation to the email you
-        enter here.
+        Enter your email for early access. We’ll send an invitation when your
+        workspace is ready.
       </p>
       <form action="/api/waitlist" method="post" onSubmit={join}>
         <label htmlFor="waitlist-email">Email address</label>
-        <input
-          name="email"
-          id="waitlist-email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          required
-          maxLength={254}
-          readOnly={status === "sending"}
-          onChange={() => setError("")}
-          aria-describedby={error ? "signup-error" : undefined}
-        />
+        <div className="signup-email">
+          <Mail size={20} aria-hidden />
+          <input
+            name="email"
+            id="waitlist-email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            required
+            maxLength={254}
+            readOnly={status === "sending"}
+            onChange={() => setError("")}
+            aria-describedby={error ? "signup-error" : undefined}
+          />
+        </div>
         {error && (
           <p role="alert" id="signup-error">
             {error}
@@ -189,7 +193,7 @@ function WaitlistPanel() {
         )}
         <button type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Joining…" : "Continue with Email"}
-          <span aria-hidden>→</span>
+          <ArrowRight size={20} aria-hidden />
         </button>
         <p>
           By continuing, you agree to our{" "}

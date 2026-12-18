@@ -73,7 +73,7 @@ export default function InterviewHero() {
         </div>
       </div>
       <button
-        className="play-scene"
+        className="film-access"
         aria-label={
           playing ? "Pause background video" : "Play background video"
         }

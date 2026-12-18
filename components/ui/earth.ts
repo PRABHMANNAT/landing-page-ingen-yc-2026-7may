@@ -173,7 +173,7 @@ export function createEarth(
     const elapsed = previous ? Math.min(40, now - previous) : 0;
     previous = now;
     angle += elapsed * 0.000105;
-    draw();
+    draw((now % 5600) / 5600);
   }
 
   function seek(progress: number, sweep?: number) {

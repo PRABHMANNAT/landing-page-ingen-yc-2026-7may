@@ -38,7 +38,7 @@
 }
 .student-film .product-wrap {
   min-height: clamp(620px, 94svh, 880px);
-  padding: clamp(140px, 12vw, 184px) 0 24px;
+  padding: clamp(140px, 12vw, 184px) 0 76px;
   display: flex;
   flex-direction: column;
   gap: 36px;
@@ -67,7 +67,6 @@
   text-wrap: pretty;
 }
 .film-copy > div,
-.film-tools,
 .student-film a {
   display: flex;
   align-items: center;
@@ -81,19 +80,6 @@
   flex-wrap: wrap;
   text-shadow: none;
 }
-.film-tools {
-  align-self: end;
-  font-size: 14px;
-}
-.film-tools button {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  background: #1012186e;
-  border: 1px solid #ffffff78;
-}
 .student-film :focus-visible {
   outline-color: white;
 }
@@ -105,15 +91,9 @@
   .film-copy > div {
     gap: 12px;
   }
-  .film-tools {
-    font-size: 13px;
-  }
   .student-film .product-wrap {
     padding-top: 124px;
     width: 89%;
-  }
-  .film-tools button {
-    flex: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

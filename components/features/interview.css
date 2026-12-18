@@ -64,21 +64,6 @@
   border-radius: 7px;
   padding-inline: 24px;
 }
-.play-scene {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: #171514a6;
-  border: 1px solid #fff8;
-  border-radius: 50%;
-}
-.play-scene svg {
-  width: 18px;
-}
 @media (max-width: 800px) {
   .interview-hero.workspace-hero {
     flex-direction: column;
@@ -106,10 +91,5 @@
 
   .interview-copy > div {
     margin-top: 22px;
-  }
-
-  .play-scene {
-    right: 16px;
-    bottom: 16px;
   }
 }

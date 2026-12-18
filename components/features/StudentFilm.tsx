@@ -4,6 +4,8 @@ import { ArrowUpRight, Pause, Play } from "lucide-react";
 import "./student-film.css";
 
 type Player = {
+  getCurrentTime(): number;
+  seekTo(seconds: number, allowSeekAhead: boolean): void;
   mute(): void;
   playVideo(): void;
   pauseVideo(): void;
@@ -13,7 +15,9 @@ type Player = {
 type PlayerAPI = {
   Player: new (node: HTMLElement, options: Record<string, unknown>) => Player;
 };
-const clip = "RYoxOURG_jg";
+const clip = "skf5tVMvmlc";
+// CISSA Codebrew, University of Melbourne. Loop the teamwork shot before the event titles.
+const shot = { start: 45, end: 51 };
 let apiPromise: Promise<PlayerAPI> | undefined;
 function youtube() {
   if (apiPromise) return apiPromise;
@@ -82,7 +86,7 @@ export default function StudentFilm() {
               rel: 0,
               loop: 1,
               playlist: clip,
-              start: 24,
+              start: shot.start,
               origin: location.origin,
             },
             events: {
@@ -113,8 +117,15 @@ export default function StudentFilm() {
   }, [load, failed]);
   useEffect(() => {
     if (!ready || failed) return;
-    if (onScreen && requested) ready.playVideo();
-    else ready.pauseVideo();
+    if (!onScreen || !requested) {
+      ready.pauseVideo();
+      return;
+    }
+    ready.playVideo();
+    const timer = window.setInterval(() => {
+      if (ready.getCurrentTime() >= shot.end) ready.seekTo(shot.start, true);
+    }, 200);
+    return () => clearInterval(timer);
   }, [requested, ready, onScreen, failed]);
 
   return (
@@ -146,27 +157,18 @@ export default function StudentFilm() {
             </a>
           </div>
         </div>
-        <div className="film-tools">
-          <a
-            href={"https://www.youtube.com/watch?v=" + clip}
-            target="_blank"
-            rel="noreferrer"
+        {!failed && (
+          <button
+            className="film-access"
+            type="button"
+            onClick={() => setRequested(!requested)}
+            aria-label={
+              requested ? "Pause background video" : "Play background video"
+            }
           >
-            Hack This Fall 2024 on YouTube{" "}
-            <ArrowUpRight aria-hidden size={14} />
-          </a>
-          {!failed && (
-            <button
-              type="button"
-              onClick={() => setRequested(!requested)}
-              aria-label={
-                requested ? "Pause background video" : "Play background video"
-              }
-            >
-              {requested ? <Pause size={17} /> : <Play size={17} />}
-            </button>
-          )}
-        </div>
+            {requested ? <Pause size={17} /> : <Play size={17} />}
+          </button>
+        )}
       </div>
     </section>
   );

@@ -8,22 +8,7 @@
   width: min(100%, 840px);
   margin: auto;
 }
-.reader-faq nav {
-  display: flex;
-  gap: 6px 24px;
-  flex-wrap: wrap;
-  margin-top: 30px;
-}
-.reader-faq nav a {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  text-decoration: none;
-}
-.reader-faq nav a:hover {
-  text-decoration: underline;
-}
+
 .reader-faq h2,
 .related-reading h2,
 .reading-page h1,
@@ -244,13 +229,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .related-reading img,
   .related-reading svg,
-  .reader-faq nav svg {
+  .reader-faq button svg {
     transition: transform 0.45s var(--ease-out);
   }
   .related-reading a:is(:hover, :focus-visible) img {
     transform: scale(1.03);
   }
-  :is(.reader-faq nav, .related-reading) a:is(:hover, :focus-visible) svg {
+  .related-reading a:is(:hover, :focus-visible) svg {
     transform: translate(2px, -2px);
   }
 }

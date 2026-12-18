@@ -264,7 +264,7 @@ export function StudentProof() {
             <h3>Profile preview</h3>
             <div className="proof-sheet">
               <div className="proof-name">
-                <span>LM</span>
+                <img src="/editorial/sample-student.webp" width="52" height="52" loading="lazy" alt="" />
                 <div>
                   <strong>Lucas M.</strong>
                   <p>Student developer · Sample profile</p>

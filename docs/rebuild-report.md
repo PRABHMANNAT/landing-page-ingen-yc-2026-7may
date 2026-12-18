@@ -6,7 +6,7 @@
 
 - During early access, Book a demo and Join early access both open the waitlist at `/signup`. The standalone walkthrough still exists at `/book-demo`. Published articles keep their URLs. Unpublished pages and article links lead to the waitlist. Missing assets and unknown API endpoints return 404. Run `npm run check:links` with the local server running to check this distinction.
 - Both homepages place reading suggestions before the globe form. The recruiter page shows a checkout review, a one-time flow of evidence and an interactive role example. The student page replaces the bug walkthrough with project interview preparation.
-- The student feature view at `/features?view=student` has six chapters. The contents index stays in view on wider screens. The hero uses the [Hack This Fall 2024 film](https://www.youtube.com/watch?v=RYoxOURG_jg) via YouTube’s privacy-enhanced player. With reduced motion enabled, the poster remains in place until the visitor asks to play. [Photo sources](editorial-photos.md) are listed separately.
+- The student feature view at `/features?view=student` has six chapters. The contents index stays in view on wider screens. The hero uses the [University of Melbourne CISSA Codebrew film](https://www.youtube.com/watch?v=skf5tVMvmlc) via YouTube’s privacy-enhanced player. With reduced motion enabled, the poster remains in place until the visitor asks to play. [Photo sources](editorial-photos.md) are listed separately.
 - Pricing keeps the audience links visible and shows only recruiter plans. The comparison table has been removed. Seat prices and plan limits are unchanged.
 
 ## Earlier rebuild notes

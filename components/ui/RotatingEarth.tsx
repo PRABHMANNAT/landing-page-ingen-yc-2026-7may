@@ -5,18 +5,17 @@ import type { createEarth } from "./earth";
 export default function RotatingEarth({
   tone,
   interactive = false,
-  waypoint,
+  autoRotate = false,
 }: {
   tone: "dark" | "light";
   interactive?: boolean;
-  waypoint?: number;
+  autoRotate?: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<ReturnType<typeof createEarth>>(undefined);
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const start = useRef<number | null>(null);
-  const position = useRef(0);
   const student = tone === "light";
   useEffect(() => {
     const element = canvas.current;
@@ -60,32 +59,9 @@ export default function RotatingEarth({
     const el = canvas.current;
 
     if (!el || !ready) return;
-    // A user-selected chapter takes precedence over automatic rotation.
-    if (waypoint !== undefined) {
-      const globe = scene.current;
-      if (!globe) return;
-      const from = position.current;
-      const target = 0.5 + waypoint;
-      if (reduced) {
-        position.current = target;
-        globe.seek(target);
-        return;
-      }
-      let frame = 0;
-      const begin = performance.now();
-      const rotate = (time: number) => {
-        const t = Math.min(1, Math.max(0, (time - begin) / 900));
-        const ease = 1 - Math.pow(1 - t, 4);
-        position.current = from + (target - from) * ease;
-        globe.seek(position.current, t);
-        if (t < 1) frame = requestAnimationFrame(rotate);
-      };
-      frame = requestAnimationFrame(rotate);
-      return () => cancelAnimationFrame(frame);
-    }
     if (reduced) return;
     // On landing pages the motion follows the reader and stops when scrolling stops.
-    if (interactive) {
+    if (interactive && !autoRotate) {
       let pending = 0;
       const move = () => {
         pending = 0;
@@ -119,7 +95,7 @@ export default function RotatingEarth({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [interactive, reduced, ready, waypoint]);
+  }, [interactive, reduced, ready, autoRotate]);
   const release = () => {
     start.current = null;
   };

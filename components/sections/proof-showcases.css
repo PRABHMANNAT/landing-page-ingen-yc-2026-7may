@@ -223,16 +223,14 @@
   border-bottom: 1px solid #dbe2ed;
   margin-bottom: 16px;
 }
-.proof-name > span {
-  border-radius: 50%;
-  background: #174e44;
-  color: white;
+.proof-name > img {
   width: 52px;
   height: 52px;
-  display: grid;
-  place-items: center;
+  object-fit: cover;
+  border-radius: 50%;
   flex: none;
 }
+
 .proof-sheet strong {
   display: block;
   font-size: 23px;
