@@ -1,10 +1,5 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  FileText,
-  GitPullRequest,
-  MessageSquare,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import CheckoutReview from "./CheckoutReview";
 import { Track } from "../ToolMarquee";
 import styles from "./WorkspaceShowcase.module.css";
 
@@ -51,33 +46,7 @@ export default function WorkspaceShowcase() {
             loading="lazy"
             decoding="async"
           />
-          <figure className={styles.preview}>
-            <figcaption>Sample proof review</figcaption>
-            <div className={styles.project}>
-              <span className={styles.projectIcon}>
-                <GitPullRequest size={18} aria-hidden />
-              </span>
-              <div>
-                <strong>Library search</strong>
-                <p>Frontend engineering</p>
-              </div>
-            </div>
-            <ul className={styles.evidence}>
-              <li>
-                <FileText size={16} aria-hidden /> Project write-up
-              </li>
-              <li>
-                <GitPullRequest size={16} aria-hidden /> Search fix and
-                regression test
-              </li>
-            </ul>
-            <div className={styles.question}>
-              <MessageSquare size={16} aria-hidden />
-              <p>
-                <strong>Interview prompt</strong> How did you verify the fix?
-              </p>
-            </div>
-          </figure>
+          <CheckoutReview />
         </div>
       </div>
 
