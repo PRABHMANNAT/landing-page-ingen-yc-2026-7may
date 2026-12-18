@@ -8,3 +8,6 @@ These [Unsplash](https://unsplash.com/license) photographs illustrate workflows.
 - [portfolio-team](https://images.unsplash.com/photo-1522202176988-66273c2fd55f)
 - [private-code](https://images.unsplash.com/photo-1555066931-4365d14bab8c)
 - [practice-session](https://images.unsplash.com/photo-1551836022-d5d88e9218df)
+- [budget](https://images.unsplash.com/photo-1554224155-6726b3ff858f)
+- [hiring-panel](https://images.unsplash.com/photo-1521737604893-d14cc237f11d)
+- [planning](https://images.unsplash.com/photo-1552664730-d307ca884978)
