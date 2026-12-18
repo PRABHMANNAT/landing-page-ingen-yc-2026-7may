@@ -294,15 +294,15 @@ const practice = [
     "AI interviews",
     "Practise one narrow topic at a time.",
     "Use a project you can explain without sharing private files.",
-    "How did you diagnose the bug?",
-    "I delayed the first response and checked which result appeared last.",
+    "How did you find the cause of the slow search?",
+    "I timed the requests while typing. Each keystroke sent a new search, so I waited for a pause before sending the next one.",
   ],
   [
     "Human interviews",
     "Ask a classmate or mentor to play the interviewer.",
     "Have them ask about a decision and a test you wrote.",
     "What was your part in the project?",
-    "I wrote the search panel. My teammate built the service that returned the results.",
+    "I wrote the search panel. My teammate built the service that returned the results. I tested the panel using only the keyboard.",
   ],
 ];
 export function Practice() {
@@ -318,8 +318,13 @@ export function Practice() {
           No problem.
         </h2>
         <p>
-          Build your evidence here. Practise talking through a project, then add
-          a short account of your contribution to your profile.
+          You can practise with a class assignment, a private internship project
+          or a prototype that never shipped.
+        </p>
+        <p className="rehearse">
+          Start with the problem and describe the choice you made. Try answering
+          the prompt aloud before opening the example. Leave out client names,
+          private data and code you don’t have permission to share.
         </p>
         <div
           className="practice-tabs"

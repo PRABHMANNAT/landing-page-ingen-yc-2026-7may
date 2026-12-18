@@ -485,3 +485,16 @@
     }
   }
 }
+
+.interview-practice .rehearse {
+  max-width: 50ch;
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.58;
+}
+.proof-section.interview-practice {
+  border-top: 1px solid #10151d21;
+}
+.practice-tabs button {
+  min-height: 44px;
+}
