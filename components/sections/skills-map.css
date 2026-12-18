@@ -157,12 +157,12 @@
   color: white;
 }
 .skill-paths {
-  height: 96%;
+  height: 100%;
   width: 100%;
   fill: none;
   stroke: #80a6fb;
-  stroke-width: 2.5;
-  stroke-dasharray: 2 7;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
 }
 .skill-benefits {
   display: grid;
@@ -274,5 +274,48 @@
   .skill-sources > div {
     padding: 8px 5px;
     gap: 5px;
+  }
+}
+
+.skill-paths path {
+  vector-effect: non-scaling-stroke;
+}
+.skill-paths .signal-trace {
+  opacity: 0;
+  stroke: #225ec6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 1.1;
+}
+.skill-decisions {
+  align-self: stretch;
+  grid-auto-rows: 1fr;
+  gap: 0;
+}
+.skill-decisions li {
+  align-self: center;
+  min-height: 48px;
+}
+.skill-stack {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flowing .signal-trace {
+    animation: carry-proof 0.84s cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  @keyframes carry-proof {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 0.1;
+    }
+    15%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -1;
+    }
   }
 }

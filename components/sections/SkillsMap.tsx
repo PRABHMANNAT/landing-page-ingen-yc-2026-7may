@@ -74,17 +74,25 @@ function Paths({ reverse = false }) {
       viewBox="0 0 80 400"
       preserveAspectRatio="none"
     >
-      {[26, 84, 142, 200, 258, 316, 374].map((y, i) => (
-        <path
-          key={y}
-          d={
-            reverse
-              ? `M0 200 C40 200 40 ${y} 80 ${y}`
-              : `M0 ${y} C40 ${y} 40 200 80 200`
-          }
-          style={{ animationDelay: (reverse ? 1.6 : 0.48) + i * 0.08 + "s" }}
-        />
-      ))}
+      {Array.from({ length: reverse ? 7 : 6 }, (_, i) => {
+        const y = reverse ? ((i + 0.5) * 400) / 7 : ((i + 0.5) * 400) / 6;
+        const d = reverse
+          ? `M0 200 C40 200 40 ${y} 80 ${y}`
+          : `M0 ${y} C40 ${y} 40 200 80 200`;
+        return (
+          <g key={i}>
+            <path d={d} />
+            <path
+              className="signal-trace"
+              pathLength={1}
+              d={d}
+              style={{
+                animationDelay: (reverse ? 1.6 : 0.48) + i * 0.08 + "s",
+              }}
+            />
+          </g>
+        );
+      })}
     </svg>
   );
 }
