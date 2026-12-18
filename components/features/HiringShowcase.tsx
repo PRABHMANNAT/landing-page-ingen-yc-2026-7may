@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import {
-  ArrowUpRight,
+  ArrowRight,
   Mail,
   Video,
   Phone,
@@ -102,7 +102,7 @@ export function Accelerate() {
               ))}
             </div>
             <button onClick={() => set((index + 1) % prompts.length)}>
-              Next question <ArrowUpRight size={16} />
+              Next question <ArrowRight size={16} />
             </button>
           </div>
           <h3>Evaluate Fairly</h3>
@@ -242,7 +242,7 @@ export function SherlockShowcase({ guide = false }: { guide?: boolean }) {
           </div>
         </div>
       </div>
-      {guide ? (
+      {guide && (
         <>
           <h2>Sherlock works inside your hiring workspace</h2>
           <p>
@@ -282,10 +282,6 @@ export function SherlockShowcase({ guide = false }: { guide?: boolean }) {
             ))}
           </div>
         </>
-      ) : (
-        <a className="product-link" href="/resources/sherlock">
-          Explore Sherlock <ArrowUpRight size={16} />
-        </a>
       )}
     </section>
   );

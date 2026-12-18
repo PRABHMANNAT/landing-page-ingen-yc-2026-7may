@@ -1,6 +1,6 @@
 "use client";
 import { useState, useId } from "react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { questions } from "@/data/questions";
 import { Related } from "./Reading";
 import "./reading.css";
@@ -23,42 +23,36 @@ export default function FAQ({
     <>
       <section className="reader-faq" aria-label="Frequently asked questions">
         <div>
-          <header>
-            <h2>Frequently asked questions</h2>
-            <nav aria-label="Further reading and support">
-              <a href="/signup">
-                {student ? "Join early access" : "Book a demo"}
-                <ArrowUpRight size={16} aria-hidden />
-              </a>
-              <a
-                href={
-                  student ? "/resources/roadmap" : "/resources#hiring-playbook"
-                }
-              >
-                {student
-                  ? "Plan your first project"
-                  : "Read the hiring playbook"}
-                <ArrowUpRight size={16} aria-hidden />
-              </a>
-              <a href={student ? "/resources/profile" : "/trust"}>
-                {student
-                  ? "Prepare a work sample"
-                  : "See how proof is reviewed"}
-                <ArrowUpRight size={16} aria-hidden />
-              </a>
-              <a
-                href={
-                  student
-                    ? "/resources/student-access"
-                    : "mailto:contact@ingenworkspace.com"
-                }
-              >
-                {student ? "Ask about student access" : "Contact the team"}
-                <ArrowUpRight size={16} aria-hidden />
-              </a>
-            </nav>
-          </header>
+          <h2>Frequently asked questions</h2>
           <Questions items={items ?? questions[topic]} />
+          <nav aria-label="Further reading and support">
+            <a href="/signup">
+              {student ? "Join early access" : "Book a demo"}
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+            <a
+              href={
+                student ? "/resources/roadmap" : "/resources/hiring-playbook"
+              }
+            >
+              {student ? "Plan your first project" : "Read the hiring playbook"}
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+            <a href={student ? "/resources/profile" : "/trust"}>
+              {student ? "Prepare a work sample" : "See how proof is reviewed"}
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+            <a
+              href={
+                student
+                  ? "/resources/student-access"
+                  : "mailto:contact@ingenworkspace.com"
+              }
+            >
+              {student ? "Ask about student access" : "Contact the team"}
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+          </nav>
         </div>
       </section>
       {showRelated && <Related student={student} pricing={pricing} />}
@@ -82,7 +76,7 @@ export function Questions({ items }: { items: string[][] }) {
                 onClick={() => set(open ? null : i)}
               >
                 {q}
-                <Plus aria-hidden />
+                <ChevronDown size={20} aria-hidden />
               </button>
             </h3>
             <div

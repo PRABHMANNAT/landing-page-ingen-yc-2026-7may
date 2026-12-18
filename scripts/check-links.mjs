@@ -105,6 +105,37 @@ for (const [path, expected] of [
     );
   await res.body?.cancel();
 }
+
+const directory = documents.get("/resources");
+for (const slug of [
+  "dashboard",
+  "aristotle",
+  "sherlock",
+  "interviews",
+  "settings",
+  "docs",
+  "hiring-playbook",
+  "proof-scoring",
+  "partners",
+  "help",
+  "ai-audit",
+]) {
+  const path = "/resources/" + slug;
+  if (!directory?.querySelector('footer a[href="' + path + '"]'))
+    errors.push("Missing footer destination " + path);
+  const guide = documents.get(path)?.querySelector("main article");
+  if (!guide?.querySelector("h1") || guide.querySelectorAll("h2").length < 2)
+    errors.push("Missing standalone article " + path);
+}
+const signup = documents.get("/signup");
+if (
+  !signup?.querySelector(
+    'form[action="/api/waitlist"] input[type="email"][name="email"]',
+  )
+)
+  errors.push("Missing email signup form");
+if (!signup?.querySelector(".signup-welcome .signup-partners"))
+  errors.push("Missing integrations in the signup panel");
 for (const [from, path, id] of anchors) {
   if (!documents.get(path)?.getElementById(id))
     errors.push(from + " → " + path + "#" + id);

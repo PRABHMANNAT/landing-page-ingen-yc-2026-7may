@@ -28,7 +28,8 @@ Use `.env.local` for local settings and project environment variables for deploy
 - In development without Resend or Redis, signups use a local SQLite file called `.waitlist.sqlite`. For a single production process with a persistent disk, set `WAITLIST_DB_PATH` to a writable file path.
 - For Vercel or other serverless deployments, configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for shared waitlist positions and duplicate detection. Use a separate database for tests.
 - For email notifications set `RESEND_API_KEY`, `WAITLIST_TO_EMAIL` and a verified `RESEND_FROM_EMAIL`. Email-only delivery cannot assign positions or detect duplicates. Without storage or delivery, the production API reports that signup is unavailable.
-- For Google signup configure `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and authorize the site's origins in Google Cloud.
+- The signup page accepts email only. Its animated #1578 confirmation is fixed for every successful response, including repeat signups. Only the backend assigns queue positions.
+- For the Google option on the homepage forms, configure `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and authorize the site's origins in Google Cloud.
 - For booking set `NEXT_PUBLIC_CAL_LINK` to a full HTTPS Cal.com or Calendly event URL. The default is a two-minute silent tour, text alternative and email link.
 - Keep `SHOW_UNVERIFIED=false`. Confirm permissions and product support before filling the placeholders in the [rebuild report](docs/rebuild-report.md).
 

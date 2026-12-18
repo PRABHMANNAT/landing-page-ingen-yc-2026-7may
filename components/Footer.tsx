@@ -21,11 +21,11 @@ const recruiterGroups: FooterGroup[] = [
   {
     title: "Resources",
     links: [
-      ["Docs", "/resources"],
+      ["Docs", "/resources/docs"],
       ["Pricing", "/pricing"],
-      ["Hiring playbook", "/resources#hiring-playbook"],
-      ["Proof scoring guide", "/resources#proof-scoring"],
-      ["Partners", "/signup"],
+      ["Hiring playbook", "/resources/hiring-playbook"],
+      ["Proof scoring guide", "/resources/proof-scoring"],
+      ["Partners", "/resources/partners"],
       ["Help Center", "/resources/help"],
     ],
   },

@@ -74,6 +74,10 @@ function WelcomePanel() {
           <p>Interview pack · Learning roadmap · Proof profile</p>
         </noscript>
       </div>
+      <section className="signup-partners" aria-label="Upcoming integrations">
+        <p>Integrations coming soon</p>
+        <Track />
+      </section>
     </section>
   );
 }
@@ -87,37 +91,9 @@ export default function SignupWelcome({ children }: { children: ReactNode }) {
           <a className="signup-home" href="/" aria-label="Go back to home">
             <Logo />
           </a>
-          <h1>Join early access</h1>
-          <p className="signup-intro">
-            Join the waitlist and we’ll email you when your workspace is ready.
-          </p>
           <div className="signup-controls">{children}</div>
-          <noscript>
-            <form method="post" action="/api/waitlist">
-              <label>
-                Email address
-                <input
-                  name="email"
-                  autoComplete="email"
-                  type="email"
-                  required
-                />
-              </label>
-              <button className="btn primary" type="submit">
-                Join early access
-              </button>
-              <p>
-                By proceeding, you agree to our{" "}
-                <a href="/terms">Terms of Service</a>.
-              </p>
-            </form>
-          </noscript>
         </div>
       </div>
-      <section className="signup-partners" aria-label="Upcoming integrations">
-        <p>Integrations coming soon</p>
-        <Track />
-      </section>
     </main>
   );
 }

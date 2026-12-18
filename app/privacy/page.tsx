@@ -1,4 +1,3 @@
-import EditorialCover from "@/components/EditorialCover";
 import { share } from "@/data/meta";
 
 import type { Metadata } from "next";
@@ -300,57 +299,45 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function PrivacyPage() {
   return (
-    <main className="legal">
-      <EditorialCover photo="data" />
-
-      <section className="px-4 pt-10 pb-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="label-mono text-brand-ink/60">Legal</p>
-          <h1 className="mt-3 font-display text-[38px] md:text-[56px] leading-tight text-brand-ink">
-            Privacy Policy
-          </h1>
-          <p className="mt-3 text-[13px] text-brand-ink/70">
-            Effective: {EFFECTIVE_DATE} · Last updated: {LAST_UPDATED}
+    <main className="legal editorial">
+      <article>
+        <h1>Privacy Policy</h1>
+        <p className="edition-date">
+          Effective: {EFFECTIVE_DATE} · Last updated: {LAST_UPDATED}
+        </p>
+        <div className="edition-company">
+          <p>
+            <span className="font-medium text-brand-ink">{ENTITY_NAME}</span> ·
+            Australian registered company · ABN {ABN}
+          </p>
+          <p className="mt-1">
+            Verify our registration on the Australian Business Register:{" "}
+            <OrangeLink href={ABN_LINK} external>
+              click here
+            </OrangeLink>
+            .
           </p>
         </div>
-      </section>
 
-      <section className="px-4 pb-16">
-        <div className="mx-auto max-w-3xl rounded-2xl border border-black/5 bg-white px-5 py-7 md:px-8 md:py-10 shadow-sm">
-          <div className="rounded-lg border border-black/5 bg-brand-bg/60 px-4 py-3 text-[13px] leading-6 text-brand-ink/80">
-            <p>
-              <span className="font-medium text-brand-ink">{ENTITY_NAME}</span>{" "}
-              · Australian registered company · ABN {ABN}
-            </p>
-            <p className="mt-1">
-              Verify our registration on the Australian Business Register:{" "}
-              <OrangeLink href={ABN_LINK} external>
-                click here
-              </OrangeLink>
-              .
-            </p>
-          </div>
+        <p className="mt-6 text-[16px] leading-8 text-brand-ink/80">
+          This policy explains what personal information iNGEN handles, why, who
+          we share it with, and the choices you have. We&apos;ve aimed for plain
+          language; specifics are in the sections below.
+        </p>
 
-          <p className="mt-6 text-[16px] leading-8 text-brand-ink/80">
-            This policy explains what personal information iNGEN handles, why,
-            who we share it with, and the choices you have. We&apos;ve aimed for
-            plain language; specifics are in the sections below.
-          </p>
-
-          <div className="mt-8 space-y-10">
-            {SECTIONS.map((s) => (
-              <article key={s.title}>
-                <h2 className="font-display text-[22px] md:text-[26px] text-brand-ink">
-                  {s.title}
-                </h2>
-                <div className="mt-2 space-y-3 text-[16px] leading-8 text-brand-ink/80">
-                  {s.body}
-                </div>
-              </article>
-            ))}
-          </div>
+        <div className="mt-8 space-y-10">
+          {SECTIONS.map((s) => (
+            <article key={s.title}>
+              <h2 className="font-display text-[22px] md:text-[26px] text-brand-ink">
+                {s.title}
+              </h2>
+              <div className="mt-2 space-y-3 text-[16px] leading-8 text-brand-ink/80">
+                {s.body}
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
+      </article>
     </main>
   );
 }

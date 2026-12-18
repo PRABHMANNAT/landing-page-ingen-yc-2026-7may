@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import EstimatePicker from "./EstimatePicker";
 import { PLANS } from "./PricingCards";
 import { BillingToggle, type BillingProps } from "./PricingHero";
 const paidPlans = PLANS.filter(
@@ -42,28 +43,18 @@ export default function BillingGuide({ cycle, onCycleChange }: BillingProps) {
           <h3>Calculate a seat estimate</h3>
           <BillingToggle cycle={cycle} onCycleChange={onCycleChange} />
           <div className="cost-fields">
-            <label>
-              Plan
-              <select
-                value={planName}
-                onChange={(e) => setPlanName(e.target.value)}
-              >
-                {paidPlans.map((p) => (
-                  <option key={p.name}>{p.name}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Seats
-              <select
-                value={seats}
-                onChange={(e) => setSeats(Number(e.target.value))}
-              >
-                {Array.from({ length: 25 }, (_, i) => (
-                  <option key={i}>{i + 1}</option>
-                ))}
-              </select>
-            </label>
+            <EstimatePicker
+              label="Plan"
+              value={planName}
+              options={paidPlans.map((p) => p.name)}
+              onChange={setPlanName}
+            />
+            <EstimatePicker
+              label="Seats"
+              value={String(seats)}
+              options={Array.from({ length: 25 }, (_, i) => String(i + 1))}
+              onChange={(s) => setSeats(Number(s))}
+            />{" "}
           </div>
           <div className="estimate-total" aria-live="polite">
             <p>

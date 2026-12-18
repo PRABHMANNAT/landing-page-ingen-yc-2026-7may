@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   Brief,
   Matches,
@@ -14,9 +13,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   CalendarCheck2,
-  ChevronDown,
   Check,
-  ChevronRight,
   ClipboardList,
   ListFilter,
   LayoutDashboard,
@@ -25,13 +22,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useAudience } from "@/components/AudienceContext";
-import { platformGuides } from "@/data/platformGuides";
-import { studentDocumentation } from "@/data/studentDocumentation";
 import FAQ from "../FAQ";
 import { Accelerate, SherlockShowcase } from "./HiringShowcase";
 import StudentChapters from "./StudentChapters";
-import FeatureHero from "./FeatureHero";
-import FeatureDocumentation from "./FeatureDocumentation";
+import InterviewHero from "./InterviewHero";
+import StudentFilm from "./StudentFilm";
 import WorkflowVisual from "../WorkflowVisual";
 
 type Feature = {
@@ -192,85 +187,43 @@ function Preview({ student, index }: { student: boolean; index: number }) {
   );
 }
 function Explorer() {
-  const features = recruiterFeatures;
-  const [active, setActive] = useState(0);
   return (
     <section
-      className="product-wrap feature-browser"
-      aria-labelledby="feature-overview"
+      className="product-wrap recruiter-tour"
+      aria-label="Recruiter features"
     >
-      <div className="product-heading">
-        <span>Explore the workspace</span>
-        <h2 id="feature-overview">Tools for each stage of hiring.</h2>
-      </div>
-      <div className="explore-grid">
-        <div
-          className="feature-picker"
-          role="group"
-          aria-label="Explore features"
-        >
-          {features.map(({ icon: Icon, title }, i) => (
-            <button
-              key={title}
-              type="button"
-              aria-pressed={i === active}
-              aria-controls={"feature-" + i}
-              onClick={() => setActive(i)}
+      {recruiterFeatures.map(
+        ({ title, description, label, details, guide, icon: Icon }, i) => (
+          <article key={title} id={"feature-" + i}>
+            <div className="feature-description">
+              <span>
+                <Icon size={19} aria-hidden />
+                {label}
+              </span>
+              <h2>{title}</h2>
+              <p>{description}</p>
+              <ul>
+                {details.map((detail) => (
+                  <li key={detail}>
+                    <Check size={17} aria-hidden />
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+              <a href={"/resources/" + guide} className="product-link">
+                Read the guide <ArrowUpRight size={17} aria-hidden />
+              </a>
+            </div>
+            <div
+              className="product-stage"
+              aria-label="Example workspace"
+              role="group"
             >
-              <Icon size={20} aria-hidden />
-              {title}
-              <ChevronRight size={17} aria-hidden />
-            </button>
-          ))}
-        </div>
-        {features.map((feature, i) => {
-          const documentation = studentDocumentation[feature.guide];
-          return (
-            <article
-              key={feature.title}
-              id={"feature-" + i}
-              hidden={active !== i}
-              className="feature-view"
-            >
-              <div className="product-stage">
-                <Preview student={false} index={i} />
-                <span>Sample workspace</span>
-              </div>
-              <div className="feature-description">
-                <span>{feature.label}</span>
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-                <ul>
-                  {feature.details.map((detail) => (
-                    <li key={detail}>
-                      <Check size={16} aria-hidden />
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={"/resources/" + feature.guide}
-                  className="product-link"
-                >
-                  Read the guide <ArrowUpRight size={16} aria-hidden />
-                </a>
-              </div>
-              <details className="try-workflow">
-                <summary>
-                  Try the workflow <ChevronDown size={19} aria-hidden />
-                </summary>
-                <WorkflowVisual
-                  title={feature.title}
-                  steps={
-                    documentation?.labels ?? platformGuides[feature.guide].steps
-                  }
-                  details={documentation?.notes}
-                />
-              </details>
-            </article>
-          );
-        })}
-      </div>
+              <Preview student={false} index={i} />
+            </div>
+          </article>
+        ),
+      )}
     </section>
   );
 }
@@ -284,7 +237,7 @@ export default function FeaturesShell({
   const isStudent = audience === "student";
   return (
     <>
-      <FeatureHero key={audience} isStudent={isStudent} />
+      {isStudent ? <StudentFilm /> : <InterviewHero />}
       {!isStudent && <Accelerate />}
       {isStudent ? (
         <StudentChapters preview={(i) => <Preview student index={i} />} />
@@ -336,7 +289,7 @@ export default function FeaturesShell({
           ]}
         />
       </section>
-      {!isStudent && <FeatureDocumentation isStudent={false} />}
+
       <FAQ
         key={audience + "-faq"}
         student={isStudent}

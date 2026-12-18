@@ -194,4 +194,4 @@ export const resources: Record<string, Resource> = {
   },
 };
 
-export const merged=["hiring-playbook","proof-scoring","partners","about","blog","media","press","status"]
+export const merged=["about","blog","media","press","status"]

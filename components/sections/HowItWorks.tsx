@@ -48,7 +48,7 @@ const recruiter: Step[] = [
     "See why a candidate fits.",
     "Compare shipped projects, work history and contributions to the same set of requirements. Keep the strongest examples on your shortlist.",
     "Hiring playbook",
-    "/resources#hiring-playbook",
+    "/resources/hiring-playbook",
     <Matches key="matches" />,
   ],
   [

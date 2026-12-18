@@ -44,7 +44,7 @@
   gap: 18px;
   border-radius: 20px;
   padding: clamp(15px, 1.7vw, 28px);
-  height: clamp(425px, 39vw, 560px);
+  min-height: clamp(425px, 39vw, 560px);
 }
 .accel-panel small {
   display: flex;
@@ -125,7 +125,8 @@
   background: white;
   border-radius: 7px;
   padding: 6px;
-  aspect-ratio: 0.78;
+  aspect-ratio: 1;
+  max-height: 75px;
 }
 .accel-panel > button {
   display: flex;
@@ -282,7 +283,7 @@
     padding: 15px;
   }
   .accel-panel {
-    height: 420px;
+    min-height: 420px;
     gap: 8px;
   }
   .stage-list {
@@ -323,5 +324,78 @@
   }
   .sherlock-panels > div {
     min-width: 0;
+  }
+}
+
+.accel-grid > div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.accel-panel > button {
+  min-height: 44px;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 20px;
+}
+.accel-panel > button:hover {
+  background: #234d36;
+}
+.recruiter-tour article {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+  border-top: 1px solid #15151b20;
+  padding: clamp(60px, 7vw, 110px) 0;
+}
+.recruiter-tour article:nth-child(even) .feature-description {
+  order: 2;
+}
+.recruiter-tour .feature-description > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.recruiter-tour h2 {
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 620;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+.recruiter-tour .product-stage {
+  min-height: 420px;
+  padding: clamp(24px, 4vw, 68px);
+  grid-template-columns: minmax(0, 1fr);
+  background: #dce6e3 url(/editorial/shortlist.webp) center/cover;
+}
+.recruiter-tour .product-window {
+  background: #ffffffed;
+}
+.recruiter-tour article:nth-child(2) .product-stage {
+  background-image: url(/editorial/planning.webp);
+}
+.recruiter-tour article:nth-child(3) .product-stage {
+  background-image: url(/editorial/job-search.webp);
+}
+.recruiter-tour article:nth-child(4) .product-stage {
+  background-image: url(/editorial/coaching.webp);
+}
+.recruiter-tour article:nth-child(5) .product-stage {
+  background-image: url(/editorial/practice-session.webp);
+}
+.recruiter-tour article:nth-child(6) .product-stage {
+  background-image: url(/editorial/organise.webp);
+}
+@media (max-width: 840px) {
+  .recruiter-tour article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .recruiter-tour article:nth-child(even) .feature-description {
+    order: 0;
+  }
+  .recruiter-tour .product-stage {
+    min-height: 0;
+    padding: 42px 14px;
   }
 }

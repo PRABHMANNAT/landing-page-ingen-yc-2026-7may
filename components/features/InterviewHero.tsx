@@ -4,24 +4,7 @@ import { ArrowUpRight, Pause, Play } from "lucide-react";
 import "./interview.css";
 
 // Silent backgrounds from https://www.alex.com/ (Recruiter_03 and Candidate_02).
-const scenes = [
-  {
-    video: "recruiter",
-    speaker: "iNGEN Workspace",
-    lines: [
-      "The role calls for experience debugging a live product.",
-      "Ask how the candidate tested the fix before shipping it.",
-    ],
-  },
-  {
-    video: "candidate",
-    speaker: "iNGEN Workspace",
-    lines: [
-      "How do you get projects un-stuck?",
-      "I start by finding the smallest example that reproduces the problem.",
-    ],
-  },
-];
+const scenes = [{ video: "recruiter" }, { video: "candidate" }];
 export default function InterviewHero() {
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -76,8 +59,9 @@ export default function InterviewHero() {
           Hire the best.
         </h1>
         <p>
-          Elevate your recruiters’ impact where it matters most: the human
-          connection.
+          Aristotle turns a job description into a search brief. Sherlock checks
+          the work behind each application and helps you prepare questions for
+          the interview.
         </p>
         <div>
           <a className="btn" href="/signup">
@@ -87,13 +71,6 @@ export default function InterviewHero() {
             See the live preview <ArrowUpRight size={17} />
           </a>
         </div>
-      </div>
-      <div className="interview-dialogue" key={current.video}>
-        <div>
-          <strong>{current.speaker} · Example</strong>
-          {current.lines[0]}
-        </div>
-        <div>{current.lines[1]}</div>
       </div>
       <button
         className="play-scene"

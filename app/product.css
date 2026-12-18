@@ -109,12 +109,7 @@
 :is(.workspace-hero, .plans-stage, .proof-link) :focus-visible {
   outline-color: white;
 }
-.mast.dark .bar nav [aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-color: var(--signal);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 7px;
-}
+@media(min-width:901px){.mast.dark .bar nav{gap:3px}.mast.dark .bar nav a{padding:9px clamp(8px,1vw,15px);border-radius:24px;letter-spacing:-.015em}.mast.dark .bar nav a:hover{background:#ffffff14}.mast.dark .bar nav [aria-current=page]{background:#ffffff24;box-shadow:inset 0 0 0 1px #ffffff21}}
 .workbench.glass,
 .agent-screen .glass {
   width: 100%;

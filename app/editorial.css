@@ -1,0 +1,76 @@
+main.editorial {
+  background: white;
+  padding: clamp(42px, 6vw, 96px) max(22px, 5vw) clamp(76px, 10vw, 155px);
+  color: #303338;
+  overflow-wrap: anywhere;
+}
+.editorial > article {
+  max-width: 800px;
+  margin-inline: auto;
+  font-size: clamp(16px, 1.45vw, 18px);
+  line-height: 1.78;
+  color: #545862;
+}
+.editorial > article h1 {
+  font-size: clamp(36px, 4.3vw, 54px);
+  line-height: 1.09;
+  letter-spacing: -0.047em;
+  font-weight: 610;
+  color: #262a30;
+  border-bottom: 1px solid #dedfe1;
+  padding-bottom: 0.7em;
+  margin-bottom: 0.6em;
+  text-wrap: balance;
+}
+.editorial > article h2 {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 590;
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  margin: 1.8em 0 0.7em;
+  color: #282c31;
+  scroll-margin-top: 120px;
+}
+.editorial > article h3 {
+  font-size: 1.14em;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #373c43;
+  margin: 1.5em 0 0.65em;
+}
+.editorial > article :is(p, li, article > div) {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-wrap: pretty;
+}
+.editorial > article p {
+  margin: 1em 0;
+}
+.editorial > article .edition-date {
+  font-weight: 600;
+  color: #343740;
+}
+.editorial > article :is(ul, ol) {
+  margin-block: 1em;
+  padding-left: 1.4em;
+  list-style: revert;
+}
+.editorial > article li {
+  margin: 0.45em 0;
+}
+.editorial > article a {
+  color: #252a32;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-color: #95999f;
+}
+.editorial > article a:hover {
+  color: #a03d12;
+  text-decoration-color: currentColor;
+}
+.editorial > article .article-end {
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 1px solid #dedfe1;
+}

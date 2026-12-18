@@ -43,17 +43,10 @@ export function Related({
                   height="260"
                 />
               </span>
-              <div>
-                <small>
-                  {pricing
-                    ? "Buying guide"
-                    : student
-                      ? "FORGE"
-                      : "Hiring guide"}
-                </small>
-                <ArrowUpRight size={19} aria-hidden />
-              </div>
-              <h3>{guide.title}</h3>
+              <h3>
+                {guide.title}
+                <ArrowUpRight size={20} aria-hidden />
+              </h3>
             </a>
           ))}
       </div>

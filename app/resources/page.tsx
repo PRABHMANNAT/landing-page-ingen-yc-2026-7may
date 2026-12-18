@@ -40,7 +40,7 @@ export default function Page() {
                     )}
                   </div>
                 ) : (
-                  <a key={key} href={"/resources/" + key}>
+                  <a key={key} id={key} href={"/resources/" + key}>
                     {r.title} <span aria-hidden>↗</span>
                   </a>
                 ),

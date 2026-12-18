@@ -1,4 +1,3 @@
-import EditorialCover from "@/components/EditorialCover";
 import { pageMeta } from "@/data/meta";
 
 export const metadata = pageMeta(
@@ -7,17 +6,27 @@ export const metadata = pageMeta(
 );
 export default function Page() {
   return (
-    <main>
-      <EditorialCover photo="trust" />
-      <article className="wrap prose">
-        <span className="label">Candidate guide</span>
-        <h1>How we review proof</h1>
+    <main className="editorial">
+      <article>
+        <h1>Trust Center</h1>
+        <p>
+          Before sending work to a hiring team, agree on a question the reviewer
+          can answer from it. This guide explains how to choose an appropriate
+          sample, check what a reviewer understood and ask for a correction.
+        </p>
         <h2>Permission comes first</h2>
         <p>
           Ask the candidate before sharing their work. Explain the role, who
           will see the material and why. Use public GitHub changes, portfolio
           links and work history the candidate provides or authorises. Offer a
           private walkthrough if a project is confidential.
+        </p>
+        <p>
+          For example, a product designer may be able to describe a checkout
+          study without sharing recordings of customers. Ask which screens can
+          be shown, whether anyone may keep a copy, and who will take notes. A
+          sketch with fictional details can explain the design decision while
+          keeping the original research private.
         </p>
         <h2>What a review covers</h2>
         <p>
@@ -39,6 +48,13 @@ export default function Page() {
           . Include the role, hiring company and what you want to see, correct
           or remove. You can also withdraw permission. Please leave identity
           documents and private files out of the email.
+        </p>
+        <p>
+          For a correction, quote the sentence that needs attention and explain
+          what you would change. If a shared project was attributed entirely to
+          you, describe which part you owned and which parts your teammates
+          delivered. Ask the recruiter to check that the revised description
+          reaches anyone involved in the next interview.
         </p>
         <h2>Retention</h2>
         {/* TODO(prabh): confirm with legal — retention schedule, consent and dispute handling across jurisdictions */}

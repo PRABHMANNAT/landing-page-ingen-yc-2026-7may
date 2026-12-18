@@ -1,4 +1,3 @@
-import EditorialCover from "@/components/EditorialCover";
 import { share } from "@/data/meta";
 
 import type { Metadata } from "next";
@@ -214,56 +213,44 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function CookiesPage() {
   return (
-    <main className="legal">
-      <EditorialCover photo="privacy" />
-
-      <section className="px-4 pt-10 pb-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="label-mono text-brand-ink/60">Legal</p>
-          <h1 className="mt-3 font-display text-[38px] md:text-[56px] leading-tight text-brand-ink">
-            Cookie Policy
-          </h1>
-          <p className="mt-3 text-[13px] text-brand-ink/70">
-            Effective: {EFFECTIVE_DATE} · Last updated: {LAST_UPDATED}
-          </p>
-        </div>
-      </section>
-
-      <section className="px-4 pb-16">
-        <div className="mx-auto max-w-3xl rounded-2xl border border-black/5 bg-white px-5 py-7 md:px-8 md:py-10 shadow-sm">
-          <p className="text-[16px] leading-8 text-brand-ink/80">
-            This page explains the cookies and similar technologies iNGEN uses
-            on our website and in the product, why we use them, and how you can
-            control them.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-forge-line bg-brand-bg p-4 sm:p-5">
-            <div>
-              <p className="font-semibold text-brand-ink">
-                Your cookie preferences
-              </p>
-              <p className="mt-1 text-sm text-brand-muted">
-                Review or change the choice saved on this browser.
-              </p>
-            </div>
-            <div id="preferences">
-              <CookieSettingsButton />
-            </div>
+    <main className="legal editorial">
+      <article>
+        <h1>Cookie Policy</h1>
+        <p className="edition-date">
+          Effective: {EFFECTIVE_DATE} · Last updated: {LAST_UPDATED}
+        </p>
+        <p className="text-[16px] leading-8 text-brand-ink/80">
+          This page explains the cookies and similar technologies iNGEN uses on
+          our website and in the product, why we use them, and how you can
+          control them.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-forge-line bg-brand-bg p-4 sm:p-5">
+          <div>
+            <p className="font-semibold text-brand-ink">
+              Your cookie preferences
+            </p>
+            <p className="mt-1 text-sm text-brand-muted">
+              Review or change the choice saved on this browser.
+            </p>
           </div>
-
-          <div className="mt-8 space-y-10">
-            {SECTIONS.map((s) => (
-              <article key={s.title}>
-                <h2 className="font-display text-[22px] md:text-[26px] text-brand-ink">
-                  {s.title}
-                </h2>
-                <div className="mt-2 space-y-3 text-[16px] leading-8 text-brand-ink/80">
-                  {s.body}
-                </div>
-              </article>
-            ))}
+          <div id="preferences">
+            <CookieSettingsButton />
           </div>
         </div>
-      </section>
+
+        <div className="mt-8 space-y-10">
+          {SECTIONS.map((s) => (
+            <article key={s.title}>
+              <h2 className="font-display text-[22px] md:text-[26px] text-brand-ink">
+                {s.title}
+              </h2>
+              <div className="mt-2 space-y-3 text-[16px] leading-8 text-brand-ink/80">
+                {s.body}
+              </div>
+            </article>
+          ))}
+        </div>
+      </article>
     </main>
   );
 }

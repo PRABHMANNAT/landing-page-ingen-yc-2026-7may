@@ -7,6 +7,7 @@ import "./pages.css";
 import "@/components/navigation.css";
 import "./glass.css";
 import "./motion.css";
+import "./editorial.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 const hanken = localFont({

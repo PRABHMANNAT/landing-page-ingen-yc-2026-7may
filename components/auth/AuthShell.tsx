@@ -1,39 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState, type FormEvent } from "react";
 import SignupWelcome from "./SignupWelcome";
 import { Track } from "../ToolMarquee";
 import Logo from "@/components/Logo";
 import PolicyLinks from "@/components/PolicyLinks";
 import RotatingEarth from "@/components/ui/RotatingEarth";
-
-declare global {
-  interface Window {
-    google?: {
-      accounts: {
-        oauth2: {
-          initTokenClient: (config: {
-            client_id: string;
-            scope: string;
-            callback: (response: {
-              access_token?: string;
-              error?: string;
-              error_description?: string;
-            }) => void;
-            error_callback?: (err: { type?: string; message?: string }) => void;
-          }) => {
-            requestAccessToken: (overrides?: Record<string, unknown>) => void;
-          };
-        };
-      };
-    };
-  }
-}
-
-type GoogleTokenClient = {
-  requestAccessToken: (overrides?: Record<string, unknown>) => void;
-};
 
 type Mode = "login" | "waitlist";
 
@@ -130,358 +103,102 @@ function IntegrationsMarquee() {
   );
 }
 
-function ProviderButton({
-  children,
-  icon,
-  onClick,
-  type = "button",
-  disabled,
-}: {
-  children: React.ReactNode;
-  icon?: React.ReactNode;
-  onClick?: () => void;
-  type?: "button" | "submit";
-  disabled?: boolean;
-}) {
-  return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className="signup-provider"
-    >
-      <span className="inline-flex">{icon}</span>
-      <span>{children}</span>
-    </button>
-  );
-}
-
-const GoogleIcon = (
-  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
-    <path
-      fill="#4285F4"
-      d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
-    />
-    <path
-      fill="#34A853"
-      d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
-    />
-    <path
-      fill="#FBBC05"
-      d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
-    />
-    <path
-      fill="#EA4335"
-      d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
-    />
-  </svg>
-);
-
-const EmailIcon = (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-    <rect
-      x="3"
-      y="5"
-      width="18"
-      height="14"
-      rx="2"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    />
-    <path
-      d="M3.5 6.5L12 13L20.5 6.5"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 function WaitlistPanel() {
-  const [view, setView] = useState<"choices" | "email">("choices");
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">(
-    "idle",
-  );
-  const [receipt, saveReceipt] = useState<{
-    position?: number;
-    duplicate?: boolean;
-  }>({});
-  const [confirmedEmail, setConfirmedEmail] = useState<string | null>(null);
-  const googleClientRef = useRef<GoogleTokenClient | null>(null);
-  const [googleReady, setGoogleReady] = useState(false);
-
-  const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-
-  const submitWaitlist = useCallback(
-    async (
-      payload:
-        | { type: "email"; email: string }
-        | { type: "google"; access_token: string },
-    ) => {
-      setError(null);
-      setStatus("submitting");
-      try {
-        const res = await fetch("/api/waitlist", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = (await res.json().catch(() => ({}))) as {
-          ok?: boolean;
-          email?: string;
-          position?: number;
-          duplicate?: boolean;
-          error?: string;
-        };
-        if (!res.ok || !data.ok) {
-          setError(data.error || "Something went wrong. Please try again.");
-          setStatus("idle");
-          return;
-        }
-        saveReceipt(data);
-        setConfirmedEmail(
-          data.email || (payload.type === "email" ? payload.email : null),
-        );
-        setStatus("success");
-      } catch {
-        setError("Network error. Please try again.");
-        setStatus("idle");
-      }
-    },
-    [],
-  );
-
-  useEffect(() => {
-    if (!googleClientId || typeof window === "undefined") return;
-
-    const initialize = () => {
-      if (!window.google?.accounts?.oauth2) return;
-      googleClientRef.current = window.google.accounts.oauth2.initTokenClient({
-        client_id: googleClientId,
-        scope: "openid email profile",
-        callback: (response) => {
-          if (response.error || !response.access_token) {
-            setStatus("idle");
-            if (response.error && response.error !== "popup_closed_by_user") {
-              setError(response.error_description || "Google sign-in failed.");
-            }
-            return;
-          }
-          submitWaitlist({
-            type: "google",
-            access_token: response.access_token,
-          });
-        },
-        error_callback: (err) => {
-          setStatus("idle");
-          if (err?.type && err.type !== "popup_closed") {
-            setError(err.message || "Google sign-in failed.");
-          }
-        },
-      });
-      setGoogleReady(true);
-    };
-
-    const existing = document.getElementById("google-identity-services");
-    if (existing) {
-      if (!window.google?.accounts)
-        existing.addEventListener("load", initialize, { once: true });
-      initialize();
-      return;
-    }
-    const script = document.createElement("script");
-    script.id = "google-identity-services";
-    script.src = "https://accounts.google.com/gsi/client";
-    script.async = true;
-    script.defer = true;
-    script.onload = initialize;
-    document.head.appendChild(script);
-  }, [googleClientId, submitWaitlist]);
-
-  const handleEmailSubmit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "added" | "duplicate"
+  >("idle");
+  const [error, setError] = useState("");
+  async function join(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (status === "sending") return;
+    const email = String(new FormData(e.currentTarget).get("email")).trim();
     const result = validateEmail(email);
     if (!result.ok) {
-      setError(result.reason ?? "Please enter a valid email address.");
+      setError(result.reason || "Check your email address.");
       return;
     }
-    submitWaitlist({ type: "email", email: email.trim().toLowerCase() });
-  };
-
-  const handleGoogleClick = () => {
-    if (status === "submitting") return;
-    if (!googleClientId) {
-      setError("Google sign-in is unavailable. Please continue with email.");
-      return;
+    setError("");
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "email", email }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) {
+        setError(data.error || "We couldn’t add you. Try again shortly.");
+        setStatus("idle");
+        return;
+      }
+      setStatus(data.duplicate ? "duplicate" : "added");
+    } catch {
+      setError(
+        "We couldn’t confirm your signup. Check your connection and try again.",
+      );
+      setStatus("idle");
     }
-    if (!googleClientRef.current) {
-      setError("Google sign-in is still loading. Try again in a moment.");
-      return;
-    }
-    setError(null);
-    googleClientRef.current.requestAccessToken();
-  };
-
-  if (status === "success") {
+  }
+  if (status === "added" || status === "duplicate")
     return (
-      <div className="mx-auto w-full max-w-[380px] text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-purple/10">
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden
-          >
-            <path
-              d="M5 12.5l4.5 4.5L19 7"
-              stroke="#244d39"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-        <h3 className="font-display text-[20px] text-brand-ink">
-          <span role="status" className="receipt">
-            {receipt.duplicate ? "Already on the list" : "On the list"}
-            {receipt.position ? " — #" + receipt.position : ""}
-          </span>
-        </h3>
-        <p className="mt-2 text-[14px] text-brand-ink/70">
-          We&apos;ll email{" "}
-          <span className="font-medium text-brand-ink">
-            {confirmedEmail || "your email"}
-          </span>{" "}
-          as soon as your spot opens.
+      <div className="signup-confirm" role="status">
+        <h1>
+          {status === "duplicate"
+            ? "You’re already on the waitlist."
+            : "You’re on the waitlist."}
+        </h1>
+        <p className="signup-intro">
+          We’ll email you when your workspace is ready.
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setEmail("");
-            setConfirmedEmail(null);
-            setStatus("idle");
-            setView("choices");
-          }}
-          className="mt-5 text-[13px] font-medium text-brand-purple hover:underline"
-        >
-          Add another email
-        </button>
+        <div className="signup-ticket">
+          <span>Waitlist</span>
+          <strong>
+            {Array.from("#1578", (char, i) => (
+              <span key={i}>{char}</span>
+            ))}
+          </strong>
+        </div>
+        <Link href="/">Return home →</Link>
       </div>
     );
-  }
-
   return (
-    <div className="mx-auto w-full max-w-[380px] flex flex-col gap-2.5">
-      {view === "choices" && (
-        <>
-          <ProviderButton
-            icon={GoogleIcon}
-            onClick={handleGoogleClick}
-            disabled={status === "submitting"}
-          >
-            {status === "submitting" ? "Joining…" : "Continue with Google"}
-          </ProviderButton>
-          <ProviderButton
-            icon={EmailIcon}
-            onClick={() => {
-              setError(null);
-              setView("email");
-            }}
-            disabled={status === "submitting"}
-          >
-            Continue with Email
-          </ProviderButton>
-          {error && (
-            <p
-              role="alert"
-              className="text-center text-[12px] text-red-600 mt-1"
-            >
-              {error}
-            </p>
-          )}
-          {googleClientId && !googleReady && (
-            <p className="text-center text-[11px] text-brand-ink/50 mt-1">
-              Loading Google sign-in…
-            </p>
-          )}
-        </>
-      )}
-
-      {view === "email" && (
-        <form
-          onSubmit={handleEmailSubmit}
-          className="flex flex-col gap-2.5"
-          noValidate
-        >
-          <label
-            htmlFor="waitlist-email"
-            className="label-mono text-brand-ink/70"
-          >
-            Email address
-          </label>
-          <input
-            id="waitlist-email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            autoFocus
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (error) setError(null);
-            }}
-            placeholder="you@example.com"
-            aria-invalid={error ? "true" : "false"}
-            aria-describedby={error ? "waitlist-email-error" : undefined}
-            className={`h-11 w-full rounded-md border bg-white px-3 text-[14px] text-brand-ink outline-none transition-colors placeholder:text-brand-ink/35 ${
-              error
-                ? "border-red-500/70 focus:border-red-500"
-                : "border-black/10 focus:border-brand-ink/40"
-            }`}
-          />
-          {error && (
-            <p
-              role="alert"
-              id="waitlist-email-error"
-              className="text-[12px] text-red-600"
-            >
-              {error}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={status === "submitting"}
-            className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-md bg-brand-purple text-[14px] font-medium text-white hover:bg-brand-purple/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {status === "submitting" ? "Joining…" : "Join early access"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setView("choices");
-              setError(null);
-            }}
-            className="text-center text-[13px] text-brand-ink/60 hover:text-brand-ink"
-          >
-            ← Back
-          </button>
-        </form>
-      )}
-
-      <p className="text-center text-[12px] text-brand-ink/60 mt-3">
-        By proceeding, you agree to our{" "}
-        <Link href="/terms" className="underline hover:text-brand-ink">
-          Terms of Service
-        </Link>
+    <>
+      <h1>Join the waitlist</h1>
+      <p className="signup-intro">
+        Get early access to iNGEN. We’ll send your invitation to the email you
+        enter here.
       </p>
-    </div>
+      <form action="/api/waitlist" method="post" onSubmit={join}>
+        <label htmlFor="waitlist-email">Email address</label>
+        <input
+          name="email"
+          id="waitlist-email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          required
+          maxLength={254}
+          readOnly={status === "sending"}
+          onChange={() => setError("")}
+          aria-describedby={error ? "signup-error" : undefined}
+        />
+        {error && (
+          <p role="alert" id="signup-error">
+            {error}
+          </p>
+        )}
+        <button type="submit" disabled={status === "sending"}>
+          {status === "sending" ? "Joining…" : "Continue with Email"}
+          <span aria-hidden>→</span>
+        </button>
+        <p>
+          By continuing, you agree to our{" "}
+          <Link href="/terms">Terms of Service</Link>.
+        </p>
+      </form>
+    </>
   );
 }
-
 export default function AuthShell({ mode }: { mode: Mode }) {
   if (mode === "waitlist")
     return (

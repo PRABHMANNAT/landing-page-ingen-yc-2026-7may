@@ -408,3 +408,105 @@
 .plan-tools .track li:nth-child(even) svg {
   color: #965133;
 }
+
+.pricing .agent-screen {
+  background:
+    linear-gradient(130deg, #00271c76, #1f100655),
+    url("/editorial/fieldwork.webp") center/cover;
+}
+.pricing .agent-screen .glass {
+  background: #0c1919d9;
+  backdrop-filter: blur(19px);
+  border: 1px solid #ffffff54;
+  box-shadow: 0 24px 46px -26px #000b;
+}
+.pricing .agent-screen .agent-row svg {
+  color: #aff1cd;
+}
+.estimate-picker {
+  position: relative;
+  min-width: 0;
+}
+.estimate-picker > span {
+  font-size: 14px;
+  color: #45444a;
+  font-weight: 560;
+}
+.estimate-picker button,
+.estimate-picker li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+}
+.estimate-picker button {
+  padding: 0 14px;
+  width: 100%;
+  margin-top: 6px;
+  height: 50px;
+  border-radius: 14px;
+  font-weight: 580;
+  background: #ffffffea;
+  border: 1px solid #1415171f;
+  box-shadow: 0 2px 5px #11090507;
+}
+.estimate-picker button[aria-expanded="true"] {
+  border-color: #42454b;
+}
+.estimate-picker [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.estimate-picker ul {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 4;
+  min-width: 100%;
+  width: max-content;
+  max-height: min(240px, 46vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  padding: 5px;
+  border-radius: 15px;
+  box-shadow:
+    0 12px 32px #1c191824,
+    0 0 0 1px #17191f12;
+}
+.estimate-picker[data-above="true"] ul {
+  top: auto;
+  bottom: 56px;
+}
+.estimate-picker li {
+  height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+.estimate-picker li:is([data-active="true"], :hover) {
+  background: #eef0f2;
+}
+.estimate-picker li[aria-selected="true"] {
+  font-weight: 640;
+  color: #12533d;
+}
+.pricing .cost-card:has([aria-expanded="true"]) {
+  position: relative;
+  z-index: 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .estimate-picker ul:not([hidden]) {
+    animation: estimate-open 0.18s var(--ease-out);
+  }
+  .estimate-picker button svg {
+    transition: transform 0.18s var(--ease-out);
+  }
+  @keyframes estimate-open {
+    from {
+      transform: translateY(-4px);
+      opacity: 0;
+    }
+  }
+}
