@@ -1,10 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowUpRight,
-  RotateCcw,
-  Search,
-} from "lucide-react";
+import { ArrowUpRight, RotateCcw, Search } from "lucide-react";
 import "./sample.css";
 
 function SearchExample() {
@@ -125,37 +121,33 @@ function SearchExample() {
 export default function WorkSample({ student }: { student: boolean }) {
   return (
     <div className="case-study">
-      <section aria-labelledby="case-title" className="case-layout wrap">
-        <div className="case-copy">
-          <h2 id="case-title">
-            {student
-              ? "Show the bug you fixed."
-              : "Look closer at the work."}
-          </h2>
-          <p>
-            {student
-              ? "“Built a search bar” leaves out the hardest part of the project. Try explaining what went wrong for the person using it."
-              : "A project is more than a line on a résumé. Looking at a real change reveals how someone approaches a problem, makes decisions and tests their work."}
-          </p>
-          <p>
-            Someone searches for “Art” and quickly changes it to “Architecture”.
-            The first search takes longer, so its results arrive last and
-            replace the right book.
-          </p>
-          <p>
-            {student
-              ? "Show both versions. Then explain how you made the page ignore replies from earlier searches. Include the test that caught the bug."
-              : "Compare the two versions. The fix keeps the latest result on screen. Ask the candidate to walk you through the change and the test they wrote."}
-          </p>
-          <a href={student ? "/resources/profile" : "/resources/sherlock"}>
-            {student
-              ? "Build your proof profile"
-              : "Read the proof review guide"}
-            <ArrowUpRight size={17} aria-hidden />
-          </a>
-        </div>
-        <SearchExample />
-      </section>
+      {!student && (
+        <section aria-labelledby="case-title" className="case-layout wrap">
+          <div className="case-copy">
+            <h2 id="case-title">Look closer at the work.</h2>
+            <p>
+              A project is more than a line on a résumé. Looking at a real
+              change reveals how someone approaches a problem, makes decisions
+              and tests their work.
+            </p>
+            <p>
+              Someone searches for “Art” and quickly changes it to
+              “Architecture”. The first search takes longer, so its results
+              arrive last and replace the right book.
+            </p>
+            <p>
+              Compare the two versions. The fix keeps the latest result on
+              screen. Ask the candidate to walk you through the change and the
+              test they wrote.
+            </p>
+            <a href="/resources/sherlock">
+              Read the proof review guide
+              <ArrowUpRight size={17} aria-hidden />
+            </a>
+          </div>
+          <SearchExample />
+        </section>
+      )}
       <section
         aria-labelledby="conversation-title"
         className="conversation wrap"
@@ -182,7 +174,11 @@ export default function WorkSample({ student }: { student: boolean }) {
           </a>
         </div>
         <figure className="conversation-image">
-          <img src="/editorial/audit.webp" alt="Architectural details in a modern workspace" loading="lazy" />
+          <img
+            src="/editorial/audit.webp"
+            alt="Architectural details in a modern workspace"
+            loading="lazy"
+          />
           <figcaption>Better questions start with the work itself.</figcaption>
         </figure>
       </section>
