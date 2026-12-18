@@ -34,6 +34,7 @@ import { platformGuides } from "@/data/platformGuides";
 import { studentDocumentation } from "@/data/studentDocumentation";
 import FAQ from "../FAQ";
 import { Accelerate, SherlockShowcase } from "./HiringShowcase";
+import StudentChapters from "./StudentChapters";
 import FeatureHero from "./FeatureHero";
 import FeatureDocumentation from "./FeatureDocumentation";
 import WorkflowVisual from "../WorkflowVisual";
@@ -365,7 +366,14 @@ export default function FeaturesShell() {
     <>
       <FeatureHero key={audience} isStudent={isStudent} />
       {!isStudent && <Accelerate />}
-      <Explorer key={"explore-" + audience} student={isStudent} />
+      {isStudent ? (
+        <StudentChapters
+          features={studentFeatures}
+          preview={(i) => <Preview student index={i} />}
+        />
+      ) : (
+        <Explorer student={false} />
+      )}
       {!isStudent && <SherlockShowcase />}
       <section className="product-wrap proof-link">
         <div className="product-heading">
@@ -411,7 +419,7 @@ export default function FeaturesShell() {
           ]}
         />
       </section>
-      <FeatureDocumentation key={"docs-" + audience} isStudent={isStudent} />
+      {!isStudent && <FeatureDocumentation isStudent={false} />}
       <FAQ
         key={audience + "-faq"}
         student={isStudent}
