@@ -1,0 +1,123 @@
+.student-chapters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3.4fr);
+  gap: clamp(36px, 6vw, 96px);
+  padding-block: clamp(60px, 8vw, 130px);
+  align-items: start;
+}
+.student-chapters nav {
+  position: sticky;
+  top: 118px;
+  max-height: calc(100svh - 142px);
+  overflow: auto;
+}
+.student-chapters nav h2 {
+  font-size: 19px;
+  font-weight: 630;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+.student-chapters nav a {
+  display: block;
+  padding: 11px 0 11px 16px;
+  color: #4c4e54;
+  border-left: 2px solid #14171b24;
+  font-weight: 520;
+  font-size: 16px;
+}
+.student-chapters nav a:hover,
+.student-chapters nav a[aria-current] {
+  color: #141515;
+  border-left-color: #cd5020;
+  background: #15151a06;
+}
+.student-chapters nav a:focus-visible {
+  outline-offset: -2px;
+}
+.student-chapters article {
+  scroll-margin-top: 24px;
+}
+.student-chapters article + article {
+  margin-top: clamp(56px, 7vw, 94px);
+  padding-top: clamp(45px, 5vw, 72px);
+  border-top: 1px solid #191c2130;
+}
+.student-chapters article header > span {
+  font-weight: 600;
+  color: #954018;
+}
+.student-chapters article h2 {
+  font-size: clamp(36px, 4vw, 62px);
+  line-height: 1.05;
+  margin-top: 14px;
+  max-width: 21ch;
+  font-weight: 600;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+.student-chapters article > p {
+  max-width: 66ch;
+  font-size: clamp(18px, 1.5vw, 21px);
+  margin: 22px 0;
+  color: #42454e;
+  line-height: 1.61;
+  text-wrap: pretty;
+}
+.student-chapters .product-stage {
+  position: relative;
+  isolation: isolate;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-height: 410px;
+  margin: 32px 0;
+  padding: 38px;
+  border-radius: 24px;
+  background: #222;
+}
+.student-chapters .product-stage > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.student-chapters .product-window {
+  width: min(83%, 470px);
+  background: #fffc;
+  backdrop-filter: blur(22px) saturate(0.6);
+  box-shadow: 0 10px 40px #10131838;
+}
+.student-chapters .product-link {
+  margin-top: 0;
+}
+@media (max-width: 1000px) {
+  .student-chapters .product-stage {
+    padding: 90px 18px 18px;
+  }
+  .student-chapters .product-window {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .student-chapters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 26px;
+  }
+  .student-chapters nav {
+    position: static;
+    max-height: none;
+  }
+  .student-chapters nav a {
+    padding-block: 9px;
+  }
+  .student-chapters .product-stage {
+    min-height: 0;
+    padding: 110px 10px 10px;
+    border-radius: 18px;
+  }
+  .student-chapters article + article {
+    scroll-margin-top: 0;
+  }
+}

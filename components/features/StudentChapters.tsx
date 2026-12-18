@@ -1,3 +1,4 @@
+import "./chapters.css";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 const lessons = [
