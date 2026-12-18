@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import "./earth.css";
 import type { createEarth } from "./earth";
 export default function RotatingEarth({
@@ -15,6 +16,7 @@ export default function RotatingEarth({
   const scene = useRef<ReturnType<typeof createEarth>>(undefined);
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [paused, setPaused] = useState(false);
   const start = useRef<number | null>(null);
   const student = tone === "light";
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function RotatingEarth({
     const el = canvas.current;
 
     if (!el || !ready) return;
-    if (reduced) return;
+    if (reduced || paused) return;
     // On landing pages the motion follows the reader and stops when scrolling stops.
     if (interactive && !autoRotate) {
       let pending = 0;
@@ -83,21 +85,25 @@ export default function RotatingEarth({
     }
     let frame = 0;
     const tick = (now: number) => {
-      scene.current?.tick(now);
+      if (start.current === null) scene.current?.tick(now);
       frame = requestAnimationFrame(tick);
     };
     const observer = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(frame);
-      if (e.isIntersecting) frame = requestAnimationFrame(tick);
+      if (e.isIntersecting) {
+        scene.current?.resume();
+        frame = requestAnimationFrame(tick);
+      }
     });
     observer.observe(el);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [interactive, reduced, ready, autoRotate]);
+  }, [interactive, reduced, ready, autoRotate, paused]);
   const release = () => {
     start.current = null;
+    scene.current?.resume();
   };
   return (
     <div className={"earth " + (interactive ? "rotatable" : "")}>
@@ -118,21 +124,33 @@ export default function RotatingEarth({
         className={ready ? "" : "invisible"}
         aria-hidden="true"
         onPointerDown={(e) => {
-          if (!interactive) return;
+          if (!interactive || !e.isPrimary || e.button !== 0) return;
           start.current = e.clientX;
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
-          if (start.current === null) return;
+          if (!e.isPrimary || start.current === null) return;
           scene.current?.turn(
             ((start.current - e.clientX) * 4) / e.currentTarget.clientWidth,
           );
           start.current = e.clientX;
         }}
         onLostPointerCapture={release}
-        onPointerUp={release}
-        onPointerCancel={release}
       />
+      {autoRotate && ready && !reduced && (
+        <button
+          className="earth-motion"
+          type="button"
+          aria-label={paused ? "Play globe animation" : "Pause globe animation"}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? (
+            <Play size={16} aria-hidden />
+          ) : (
+            <Pause size={16} aria-hidden />
+          )}
+        </button>
+      )}
     </div>
   );
 }

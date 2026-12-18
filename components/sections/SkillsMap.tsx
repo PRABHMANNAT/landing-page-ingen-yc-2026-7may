@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState, useId } from "react";
 import {
   BookMarked,
   FlaskConical,
@@ -19,6 +19,8 @@ import {
   PanelsTopLeft,
   BookOpen,
   UserRound,
+  Maximize2,
+  Minimize2,
 } from "lucide-react";
 import "./skills-map.css";
 
@@ -97,6 +99,8 @@ function Paths({ reverse = false }) {
   );
 }
 export default function SkillsMap() {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
   const diagram = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = diagram.current!;
@@ -122,93 +126,126 @@ export default function SkillsMap() {
           share.
         </p>
       </header>
-      <div className="skill-graphic" ref={diagram}>
-        <div className="skill-inputs">
-          <fieldset>
-            <legend>
-              <Code2 aria-hidden /> Work samples
-            </legend>
-            <div className="skill-sources">
-              {sources.map(([Icon, name], i) => (
-                <div key={name} style={{ animationDelay: i * 0.045 + "s" }}>
-                  {typeof Icon === "string" ? (
-                    <img src={Icon} width="20" height="20" alt="" />
-                  ) : (
-                    <Icon aria-hidden />
-                  )}
-                  {name}
+      <button
+        type="button"
+        className="skill-diagram-toggle"
+        aria-expanded={expanded}
+        aria-controls={id}
+        onClick={() => {
+          if (expanded) document.getElementById(id)?.scrollTo({ left: 0 });
+          setExpanded(!expanded);
+        }}
+      >
+        {expanded ? (
+          <Minimize2 size={16} aria-hidden />
+        ) : (
+          <Maximize2 size={16} aria-hidden />
+        )}
+        {expanded ? "Fit diagram to screen" : "View larger diagram"}
+      </button>
+      <div
+        id={id}
+        className="skill-viewport"
+        data-expanded={expanded}
+        tabIndex={expanded ? 0 : undefined}
+        role={expanded ? "region" : undefined}
+        aria-label={
+          expanded ? "Work samples diagram, scroll horizontally" : undefined
+        }
+      >
+        <div className="skill-scale">
+          <div className="skill-graphic" ref={diagram}>
+            <div className="skill-inputs">
+              <fieldset>
+                <legend>
+                  <Code2 aria-hidden /> Work samples
+                </legend>
+                <div className="skill-sources">
+                  {sources.map(([Icon, name], i) => (
+                    <div key={name} style={{ animationDelay: i * 0.045 + "s" }}>
+                      {typeof Icon === "string" ? (
+                        <img src={Icon} width="20" height="20" alt="" />
+                      ) : (
+                        <Icon aria-hidden />
+                      )}
+                      {name}
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </fieldset>
+              <div className="skill-panel">
+                <strong>
+                  <FileCheck2 aria-hidden />
+                  Interview notes
+                </strong>
+                <p>What the candidate explained</p>
+                <div className="skill-types">
+                  {[
+                    "Technical",
+                    "Behavioral",
+                    "Problem solving",
+                    "Communication",
+                  ].map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+              </div>
             </div>
-          </fieldset>
-          <div className="skill-panel">
-            <strong>
-              <FileCheck2 aria-hidden />
-              Interview notes
-            </strong>
-            <p>What the candidate explained</p>
-            <div className="skill-types">
-              {[
-                "Technical",
-                "Behavioral",
-                "Problem solving",
-                "Communication",
-              ].map((t) => (
-                <span key={t}>{t}</span>
-              ))}
+            <Paths />
+            <div className="skill-stack">
+              <div className="skill-panel">
+                <strong>
+                  <BriefcaseBusiness aria-hidden />
+                  Job profiles
+                </strong>
+                <p>The skills each role uses</p>
+                <div className="skill-lines" aria-hidden>
+                  <i />
+                  <i />
+                  <i />
+                </div>
+              </div>
+              <div className="skill-panel">
+                <strong>
+                  <ChartNoAxesColumn aria-hidden />
+                  Skills review
+                </strong>
+                <p>Linked to the source</p>
+                <div className="skill-profile">
+                  <UserRound aria-hidden />
+                  <span>Project evidence</span>
+                </div>
+              </div>
+              <div className="skill-panel">
+                <strong>
+                  <FileText aria-hidden />
+                  Role criteria
+                </strong>
+                <p>What needs a follow-up?</p>
+                <svg viewBox="0 0 180 38" aria-hidden>
+                  <path
+                    d="M0 37 Q27 36 55 17 T119 16 T180 37"
+                    fill="#e7efff"
+                    stroke="#829fe1"
+                  />
+                  <circle cx="119" cy="16" r="4" fill="#3f74ea" />
+                </svg>
+              </div>
             </div>
+            <Paths reverse />
+            <ul className="skill-decisions">
+              {decisions.map((text, i) => (
+                <li
+                  key={text}
+                  style={{ animationDelay: 2.15 + i * 0.09 + "s" }}
+                >
+                  <Check strokeWidth={3} aria-hidden />
+                  {text}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <Paths />
-        <div className="skill-stack">
-          <div className="skill-panel">
-            <strong>
-              <BriefcaseBusiness aria-hidden />
-              Job profiles
-            </strong>
-            <p>The skills each role uses</p>
-            <div className="skill-lines" aria-hidden>
-              <i />
-              <i />
-              <i />
-            </div>
-          </div>
-          <div className="skill-panel">
-            <strong>
-              <ChartNoAxesColumn aria-hidden />
-              Skills review
-            </strong>
-            <p>Linked to the source</p>
-            <div className="skill-profile">
-              <UserRound aria-hidden />
-              <span>Project evidence</span>
-            </div>
-          </div>
-          <div className="skill-panel">
-            <strong>
-              <FileText aria-hidden />
-              Role criteria
-            </strong>
-            <p>What needs a follow-up?</p>
-            <svg viewBox="0 0 180 38" aria-hidden>
-              <path
-                d="M0 37 Q27 36 55 17 T119 16 T180 37"
-                fill="#e7efff"
-                stroke="#829fe1"
-              />
-              <circle cx="119" cy="16" r="4" fill="#3f74ea" />
-            </svg>
-          </div>
-        </div>
-        <Paths reverse />
-        <ul className="skill-decisions">
-          {decisions.map((text, i) => (
-            <li key={text} style={{ animationDelay: 2.15 + i * 0.09 + "s" }}>
-              <Check strokeWidth={3} aria-hidden />
-              {text}
-            </li>
-          ))}
-        </ul>
       </div>
       <div className="skill-benefits">
         {benefits.map(([title, body]) => (

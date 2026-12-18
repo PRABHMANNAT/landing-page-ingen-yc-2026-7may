@@ -87,7 +87,9 @@ export default function Navbar() {
         <a href="/" className="logo" aria-label="iNGEN home">
           <Logo />
         </a>
-        <nav aria-label="Main">{items}</nav>
+        <nav className="site-sections" aria-label="Main">
+          {items}
+        </nav>
         {switcher}
         <div className="actions">
           <a className="book" href="/signup">

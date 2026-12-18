@@ -183,6 +183,7 @@ function WaitlistPanel() {
             maxLength={254}
             readOnly={status === "sending"}
             onChange={() => setError("")}
+            aria-invalid={error ? true : undefined}
             aria-describedby={error ? "signup-error" : undefined}
           />
         </div>

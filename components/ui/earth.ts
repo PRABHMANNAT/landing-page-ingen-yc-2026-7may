@@ -118,8 +118,9 @@ export function createEarth(
   base.restore();
   let angle = 1.12,
     drag = 0,
-    previous = 0;
-  function draw(sweep?: number) {
+    previous: number | undefined,
+    routeTime = 0;
+  function draw(animateRoutes = false) {
     const sin = Math.sin(angle),
       cos = Math.cos(angle);
     function project([x, y, z]: Point): Point {
@@ -157,33 +158,43 @@ export function createEarth(
     }
     ctx.fillStyle = "#e4edf8d9";
     ctx.fill();
-    for (const arc of arcs) {
+
+    arcs.forEach((arc, index) => {
       ctx.lineWidth = 1.5;
       ctx.strokeStyle = "#ffc19787";
       stroke(arc);
-      if (sweep !== undefined && sweep < 1) {
-        const head = Math.floor((arc.length + 20) * sweep);
-        ctx.lineWidth = 2.6;
-        ctx.strokeStyle = "#ffbc91";
-        stroke(arc.slice(Math.max(0, head - 20), head));
-      }
-    }
-  }
-  function tick(now: number) {
-    const elapsed = previous ? Math.min(40, now - previous) : 0;
-    previous = now;
-    angle += elapsed * 0.000105;
-    draw((now % 5600) / 5600);
+      if (!animateRoutes) return;
+      const phase = (routeTime / 4800 + index / arcs.length) % 1;
+      const head = Math.ceil((arc.length + 18) * phase);
+      ctx.globalAlpha = Math.sin(Math.PI * phase) ** 2;
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = "#ffbc91";
+      stroke(arc.slice(Math.max(0, head - 18), head));
+      ctx.globalAlpha = 1;
+    });
   }
 
-  function seek(progress: number, sweep?: number) {
-    angle = 1.12 + drag + (progress - 0.5) * 1.65;
-    draw(sweep);
+  function resume() {
+    previous = undefined;
   }
+
+  function tick(now: number) {
+    const elapsed = previous === undefined ? 0 : Math.min(50, now - previous);
+    previous = now;
+    angle += elapsed * 0.000105;
+    routeTime = (routeTime + elapsed) % 4800;
+    draw(true);
+  }
+
+  function seek(progress: number) {
+    angle = 1.12 + drag + (progress - 0.5) * 1.65;
+    draw();
+  }
+
   function turn(delta: number) {
     drag += delta;
     angle += delta;
     draw();
   }
-  return { tick, turn, seek, draw };
+  return { tick, turn, seek, draw, resume };
 }

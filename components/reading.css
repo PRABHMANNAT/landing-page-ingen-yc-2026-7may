@@ -207,8 +207,81 @@
 }
 
 .waitlist + .reader-faq {
-  margin-top: clamp(52px, 6vw, 92px);
-  border-top: 1px solid #191a1d1c;
+  margin-top: clamp(44px, 6vw, 88px);
+  margin-bottom: clamp(54px, 7vw, 100px);
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid #e8dfd6;
+  border-radius: clamp(24px, 4vw, 46px);
+  background:
+    radial-gradient(ellipse at 6% 0%, #f8e9df, transparent 58%), #f7f5f1;
+}
+.waitlist + .reader-faq > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: clamp(22px, 4vw, 62px);
+  width: 100%;
+}
+.waitlist + .reader-faq h2 {
+  margin: 0;
+  max-width: 10ch;
+  font-size: clamp(38px, 4.2vw, 62px);
+  letter-spacing: -0.055em;
+}
+.waitlist + .reader-faq .questions {
+  border: 1px solid #e5e0db;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 12px 32px -25px #3b292567;
+}
+.waitlist + .reader-faq .question {
+  border-color: #e9e4df;
+  padding-inline: clamp(16px, 2.15vw, 27px);
+}
+.waitlist + .reader-faq .question:first-child {
+  border-radius: 21px 21px 0 0;
+}
+.waitlist + .reader-faq .question:last-child {
+  border: 0;
+  border-radius: 0 0 21px 21px;
+}
+.waitlist
+  + .reader-faq
+  .question:has(:is(button:hover, button[aria-expanded="true"])) {
+  background: #fffaf6;
+}
+.waitlist + .reader-faq .question button {
+  padding-block: clamp(12px, 1.6vw, 21px);
+}
+.waitlist + .reader-faq .question button svg {
+  border-radius: 11px;
+  background: #f3f0eb;
+  color: #474139;
+  box-shadow: none;
+}
+.waitlist + .reader-faq button[aria-expanded="true"] svg {
+  background: #fae1d2;
+  color: #71391c;
+}
+.waitlist + .reader-faq .answer p {
+  margin-right: min(38px, 4vw);
+}
+@media (max-width: 820px) {
+  .waitlist + .reader-faq > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .waitlist + .reader-faq h2 {
+    max-width: none;
+  }
+}
+@media (max-width: 480px) {
+  .waitlist + .reader-faq {
+    padding: 24px 12px 12px;
+  }
+  .waitlist + .reader-faq h2 {
+    font-size: clamp(29px, 8vw, 36px);
+    padding-inline: 6px;
+  }
 }
 .reader-faq + .related-reading {
   margin-top: 0;
