@@ -2,19 +2,35 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { reading } from "@/data/reading";
 import "./reading.css";
 
-export function Related({ student = false }: { student?: boolean }) {
+export function Related({
+  student = false,
+  pricing = false,
+}: {
+  student?: boolean;
+  pricing?: boolean;
+}) {
   return (
     <section className="related-reading">
-      <h2>Related content</h2>
+      <h2>
+        {pricing
+          ? "Before you choose a plan"
+          : student
+            ? "Your first job application"
+            : "Inside the hiring process"}
+      </h2>
       <p>
-        {student
-          ? "Practical guides for building a portfolio, sharing private work and preparing for interviews."
-          : "Practical guides on sourcing, recruiting workflows, and the technology behind modern talent teams."}
+        {pricing
+          ? "Work out seat costs and try a role with your team."
+          : student
+            ? "Choose a project, decide what to share and practise explaining your work."
+            : "Field guides for finding candidates and checking the work behind a résumé."}
       </p>
       <div>
         {Object.entries(reading)
           .filter(
-            ([, guide]) => !guide.pricing && Boolean(guide.student) === student,
+            ([, guide]) =>
+              Boolean(guide.pricing) === pricing &&
+              Boolean(guide.student) === student,
           )
           .map(([slug, guide]) => (
             <a href={"/resources/" + slug} key={slug}>
@@ -26,7 +42,13 @@ export function Related({ student = false }: { student?: boolean }) {
                 height="260"
               />
               <div>
-                <small>iNGEN Workspace</small>
+                <small>
+                  {pricing
+                    ? "Buying guide"
+                    : student
+                      ? "FORGE"
+                      : "Hiring guide"}
+                </small>
                 <ArrowUpRight size={19} aria-hidden />
               </div>
               <h3>{guide.title}</h3>

@@ -29,5 +29,5 @@ const FAQS = [
 ];
 
 export default function PricingFAQ() {
-  return <FAQ items={FAQS.map(({ q, a }) => [q, a])} />;
+  return <FAQ pricing items={FAQS.map(({ q, a }) => [q, a])} />;
 }

@@ -9,9 +9,11 @@ export default function FAQ({
   student = false,
   view,
   items,
+  pricing = false,
 }: {
   student?: boolean;
   view?: keyof typeof questions;
+  pricing?: boolean;
   items?: string[][];
 }) {
   const topic = view ?? (student ? "student" : "recruiter");
@@ -47,7 +49,7 @@ export default function FAQ({
           </nav>
         </div>
       </section>
-      <Related student={student} />
+      <Related student={student} pricing={pricing} />
     </>
   );
 }

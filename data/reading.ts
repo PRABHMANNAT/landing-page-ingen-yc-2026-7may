@@ -10,10 +10,10 @@ type Guide = {
 };
 export const reading: Record<string, Guide> = {
   "compare-sourcing-tools": {
-    title: "14 AI sourcing tools for recruiters in 2026, compared by team",
+    title: "14 sourcing tools to test on your next hire",
     description:
       "Use one open role to compare search quality, review time and the cost of a shortlist your team can actually use.",
-    cover: "audit",
+    cover: "shortlist",
     headings: ["Tool", "Team scenario", "Question to test"],
     rows: [
       [
@@ -107,10 +107,10 @@ export const reading: Record<string, Guide> = {
     ],
   },
   "sourcing-and-review": {
-    title: "Candidate sourcing and proof review, compared",
+    title: "What to check before you shortlist a candidate",
     description:
       "A search result gets a candidate into consideration. A review gives the interviewer a reason to ask about a specific piece of work.",
-    cover: "trust",
+    cover: "review-discussion",
     headings: ["Stage", "Question", "Output"],
     rows: [
       ["Search", "Who has worked on a similar problem?", "Potential matches"],
@@ -137,10 +137,10 @@ export const reading: Record<string, Guide> = {
     ],
   },
   "search-benchmark": {
-    title: "Build a benchmark for candidate search",
+    title: "How to measure the quality of a candidate search",
     description:
       "Test whether a change to your search helps your team find more relevant work, using a small set of examples you can review by hand.",
-    cover: "data",
+    cover: "analytics",
     headings: ["Measure", "How to count it", "Why it matters"],
     rows: [
       [
@@ -180,10 +180,10 @@ export const reading: Record<string, Guide> = {
   },
   "portfolio-guide": {
     student: true,
-    title: "A proof profile for your first role",
+    title: "Turn a class project into a portfolio piece",
     description:
       "Give a reviewer a short path from one skill in the job description to a project you can explain.",
-    cover: "workspace-preview",
+    cover: "portfolio-team",
     headings: ["Source", "Show", "Add context"],
     rows: [
       ["Demo", "One task from start to finish", "What you built"],
@@ -207,10 +207,10 @@ export const reading: Record<string, Guide> = {
   },
   "private-work": {
     student: true,
-    title: "How to explain a project you can’t publish",
+    title: "How to show work you can’t make public",
     description:
       "Show your reasoning with an independent example when the original work belongs to a team or employer.",
-    cover: "privacy",
+    cover: "private-code",
     headings: ["Private material", "Alternative", "Explain"],
     rows: [
       ["Customer records", "Invented test data", "What you checked"],
@@ -234,10 +234,10 @@ export const reading: Record<string, Guide> = {
   },
   "practice-interview": {
     student: true,
-    title: "Practise a project interview with a teammate",
+    title: "Rehearse a project interview with a classmate",
     description:
       "Use three questions to make your next project walkthrough easier to follow.",
-    cover: "audit",
+    cover: "practice-session",
     headings: ["Prompt", "Prepare", "Follow-up"],
     rows: [
       ["What broke?", "A reproducible example", "Who noticed?"],
