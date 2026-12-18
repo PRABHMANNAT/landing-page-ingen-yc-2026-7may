@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useEffect } from "react";
 import {
   BookMarked,
   FlaskConical,
@@ -14,8 +14,6 @@ import {
   FileText,
   GitPullRequest,
   Globe,
-  Pause,
-  Play,
   Presentation,
   Code2,
   PanelsTopLeft,
@@ -84,14 +82,28 @@ function Paths({ reverse = false }) {
               ? `M0 200 C40 200 40 ${y} 80 ${y}`
               : `M0 ${y} C40 ${y} 40 200 80 200`
           }
-          style={{ animationDelay: -i * 0.27 + "s" }}
+          style={{ animationDelay: (reverse ? 1.6 : 0.48) + i * 0.08 + "s" }}
         />
       ))}
     </svg>
   );
 }
 export default function SkillsMap() {
-  const [paused, setPaused] = useState(false);
+  const diagram = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = diagram.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          node.classList.add("flowing");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return (
     <section className="skill-map" aria-labelledby="skill-title">
       <header>
@@ -102,7 +114,7 @@ export default function SkillsMap() {
           share.
         </p>
       </header>
-      <div className="skill-graphic" data-paused={paused}>
+      <div className="skill-graphic" ref={diagram}>
         <div className="skill-inputs">
           <fieldset>
             <legend>
@@ -110,7 +122,7 @@ export default function SkillsMap() {
             </legend>
             <div className="skill-sources">
               {sources.map(([Icon, name], i) => (
-                <div key={name} style={{ animationDelay: i * 0.31 + "s" }}>
+                <div key={name} style={{ animationDelay: i * 0.045 + "s" }}>
                   {typeof Icon === "string" ? (
                     <img src={Icon} width="20" height="20" alt="" />
                   ) : (
@@ -183,19 +195,12 @@ export default function SkillsMap() {
         <Paths reverse />
         <ul className="skill-decisions">
           {decisions.map((text, i) => (
-            <li key={text} style={{ animationDelay: i * 0.68 + "s" }}>
+            <li key={text} style={{ animationDelay: 2.15 + i * 0.09 + "s" }}>
               <Check strokeWidth={3} aria-hidden />
               {text}
             </li>
           ))}
         </ul>
-        <button
-          type="button"
-          aria-label={paused ? "Play diagram" : "Pause diagram"}
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
       </div>
       <div className="skill-benefits">
         {benefits.map(([title, body]) => (
