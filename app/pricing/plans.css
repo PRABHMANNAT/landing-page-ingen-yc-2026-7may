@@ -377,3 +377,34 @@
     height: 10px;
   }
 }
+
+.pricing .tools.plan-tools {
+  width: min(92%, 1240px);
+  margin: auto;
+  padding: clamp(54px, 7vw, 96px) 0 0;
+}
+.plan-tools .track-mask {
+  margin: 28px auto 0;
+  border-block: 1px solid #14271d20;
+  padding: 18px 0;
+}
+.plan-tools .track li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(17px, 1.65vw, 22px);
+  color: #182a25;
+  letter-spacing: -0.035em;
+  padding: 8px 15px;
+  background: none;
+  border: 0;
+}
+.plan-tools .track svg {
+  color: #21634e;
+}
+.plan-tools .track {
+  animation-duration: 32s;
+}
+.plan-tools .track li:nth-child(even) svg {
+  color: #965133;
+}
