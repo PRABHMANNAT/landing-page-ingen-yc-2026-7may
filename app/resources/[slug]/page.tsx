@@ -1,12 +1,12 @@
 import { reading } from "@/data/reading";
-import {ReadingPage} from "@/components/Reading";
+import { ReadingPage } from "@/components/Reading";
 import FAQ from "@/components/FAQ";
-import {SherlockShowcase} from "@/components/features/HiringShowcase";
+import { SherlockShowcase } from "@/components/features/HiringShowcase";
 import EditorialCover from "@/components/EditorialCover";
 import { share } from "@/data/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect, permanentRedirect } from "next/navigation";
+import { redirect, notFound, permanentRedirect } from "next/navigation";
 import ArticlePage from "@/components/ArticlePage";
 import { merged, resources } from "@/data/resources";
 import ResourceGuide from "@/components/ResourceGuide";
@@ -22,12 +22,17 @@ export function generateStaticParams() {
 }
 
 function getResource(slug: string) {
-  if (!Object.prototype.hasOwnProperty.call(resources, slug)) redirect("/signup");
+  if (!Object.hasOwn(resources, slug)) {
+    if (slug.includes(".")) notFound();
+    redirect("/signup");
+  }
   return resources[slug];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const resource = getResource((await params).slug);
+  const { slug } = await params;
+  if (!Object.hasOwn(resources, slug)) return { robots: { index: false } };
+  const resource = resources[slug];
   return {
     openGraph: share(resource.title),
     title: `${resource.title} — iNGEN`,
@@ -39,7 +44,7 @@ export default async function ResourcePage({ params }: Props) {
   const { slug } = await params;
   if (merged.includes(slug))
     permanentRedirect(slug === "about" ? "/about" : "/resources#" + slug);
-  if (Object.hasOwn(reading,slug)) return <ReadingPage slug={slug}/>;
+  if (Object.hasOwn(reading, slug)) return <ReadingPage slug={slug} />;
   if (slug === "docs") return <ResourceGuide />;
   const { title, description, guidance, next } = getResource(slug);
   const guide = platformGuides[slug];
@@ -146,7 +151,12 @@ export default async function ResourcePage({ params }: Props) {
           </p>
         </section>
       </ArticlePage>
-      {slug === "sherlock" && <><SherlockShowcase guide/><FAQ view="sherlock"/></>}
+      {slug === "sherlock" && (
+        <>
+          <SherlockShowcase guide />
+          <FAQ view="sherlock" />
+        </>
+      )}
     </>
   );
 }
