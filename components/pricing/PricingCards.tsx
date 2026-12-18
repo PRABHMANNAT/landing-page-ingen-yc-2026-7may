@@ -165,9 +165,6 @@ export default function PricingCards({
         <a href="#estimate" className="product-link">
           Estimate your cost <ArrowDown size={16} aria-hidden />
         </a>
-        <a href="#compare" className="product-link">
-          Compare plans <ArrowDown size={16} aria-hidden />
-        </a>
       </nav>
     </section>
   );

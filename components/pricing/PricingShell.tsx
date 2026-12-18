@@ -6,7 +6,6 @@ import PricingCards from "./PricingCards";
 import AgentsAddOn from "./AgentsAddOn";
 import Platform from "./Platform";
 import TrustBar from "./TrustBar";
-import CompareTable from "./CompareTable";
 import PricingFAQ from "./PricingFAQ";
 import BillingGuide from "./BillingGuide";
 
@@ -29,7 +28,6 @@ export default function PricingShell() {
 
       <AgentsAddOn />
       <TrustBar />
-      <CompareTable />
       <PricingFAQ />
     </>
   );
