@@ -1,6 +1,6 @@
 import "./chapters.css";
 import { ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 const lessons = [
   [
     "roadmap",
@@ -52,15 +52,49 @@ export default function StudentChapters({
   features: { title: string; guide: string }[];
   preview: (i: number) => ReactNode;
 }) {
+  const scope = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const sections = Array.from(scope.current!.querySelectorAll("article"));
+    let frame = 0;
+    function refresh() {
+      frame = 0;
+      let current = 0;
+      sections.forEach((section, i) => {
+        if (
+          section.getBoundingClientRect().top <=
+          Math.max(164, window.innerHeight * 0.34)
+        )
+          current = i;
+      });
+      setActive(current);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(refresh);
+    }
+    refresh();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
   return (
     <section
+      ref={scope}
       className="product-wrap student-chapters"
       aria-label="Student features"
     >
       <nav aria-label="On this page">
         <h2>On this page</h2>
         {features.map(({ title }, i) => (
-          <a key={title} href={"#" + lessons[i][0]}>
+          <a
+            aria-current={active === i ? "location" : undefined}
+            key={title}
+            href={"#" + lessons[i][0]}
+          >
             {title}
           </a>
         ))}
