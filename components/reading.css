@@ -243,3 +243,18 @@
     aspect-ratio: 1.8;
   }
 }
+
+.waitlist + .reader-faq {
+  margin-top: clamp(52px, 6vw, 92px);
+  border-top: 1px solid #191a1d1c;
+}
+.reader-faq + .related-reading {
+  margin-top: 0;
+}
+.role-gallery:has(+ .related-reading),
+.interview-practice:has(+ .related-reading) {
+  padding-bottom: 0;
+}
+.reader-faq .question {
+  scroll-margin-block: 120px;
+}
