@@ -10,10 +10,12 @@ export default function FAQ({
   view,
   items,
   pricing = false,
+  showRelated = true,
 }: {
   student?: boolean;
   view?: keyof typeof questions;
   pricing?: boolean;
+  showRelated?: boolean;
   items?: string[][];
 }) {
   const topic = view ?? (student ? "student" : "recruiter");
@@ -49,7 +51,7 @@ export default function FAQ({
           </nav>
         </div>
       </section>
-      <Related student={student} pricing={pricing} />
+      {showRelated && <Related student={student} pricing={pricing} />}
     </>
   );
 }

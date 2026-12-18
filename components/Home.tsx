@@ -6,6 +6,7 @@ import WorkSample from "./sections/WorkSample";
 import WorkspaceShowcase from "./sections/WorkspaceShowcase";
 import SkillsMap from "./sections/SkillsMap";
 import { StudentProof, Practice, RoleGallery } from "./sections/ProofShowcases";
+import { Related } from "./Reading";
 import FAQ from "./FAQ";
 export default function Home({ student = false }: { student?: boolean }) {
   return (
@@ -16,8 +17,9 @@ export default function Home({ student = false }: { student?: boolean }) {
       <HowItWorks student={student} />
       <WorkSample student={student} />
       {student ? <Practice /> : <RoleGallery />}
+      <Related student={student} />
       <GlobeWaitlist student={student} />
-      <FAQ student={student} />
+      <FAQ student={student} showRelated={false} />
     </>
   );
 }
