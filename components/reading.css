@@ -73,52 +73,67 @@
   text-underline-offset: 4px;
 }
 .related-reading {
-  text-align: center;
+  background: #e9e8e3;
+  color: #171817;
+  border-radius: clamp(24px, 3vw, 42px);
+  padding: clamp(28px, 4.3vw, 74px);
+  margin-block: clamp(40px, 6vw, 88px);
 }
 .related-reading > p {
-  margin: 14px auto 40px;
-  color: #545860;
-  font-size: 18px;
+  margin: 14px 0 36px;
   max-width: 59ch;
-  text-wrap: balance;
+  color: #505354;
+  font-size: 18px;
+  text-wrap: pretty;
 }
 .related-reading > div {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(20px, 2.2vw, 40px);
 }
 .related-reading a {
   display: block;
   text-align: left;
-  padding: 12px 12px 28px;
-  border: 1px solid #14162512;
-  background: #ffffffbf;
-  border-radius: 22px;
 }
-.related-reading a:hover {
-  border-color: #9399a0;
+.related-reading a > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 0 10px;
+  font-weight: 560;
+  color: #515355;
+}
+.related-reading a svg {
+  color: #151717;
+}
+.related-reading h3 {
+  font-size: clamp(21px, 1.95vw, 30px);
+  line-height: 1.13;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
 }
 .related-reading img,
 .reading-page img {
-  display: block;
   width: 100%;
+  height: auto;
   object-fit: cover;
-  border-radius: 14px;
   aspect-ratio: 1.54;
+  display: block;
+  border-radius: 15px;
 }
-.related-reading a div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #54565c;
-  margin: 22px 9px 8px;
+.related-reading a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
-.related-reading h3 {
-  margin-inline: 9px;
-  font-size: clamp(21px, 1.8vw, 28px);
-  line-height: 1.16;
-  font-weight: 590;
-  letter-spacing: -0.032em;
+@media (max-width: 740px) {
+  .related-reading > div {
+    gap: 38px;
+  }
+  .related-reading a > div {
+    margin-top: 14px;
+  }
 }
 .reading-page {
   width: min(90%, 800px);
