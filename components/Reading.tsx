@@ -13,7 +13,9 @@ export function Related({ student = false }: { student?: boolean }) {
       </p>
       <div>
         {Object.entries(reading)
-          .filter(([, guide]) => Boolean(guide.student) === student)
+          .filter(
+            ([, guide]) => !guide.pricing && Boolean(guide.student) === student,
+          )
           .map(([slug, guide]) => (
             <a href={"/resources/" + slug} key={slug}>
               <img

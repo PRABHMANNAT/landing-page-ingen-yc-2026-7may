@@ -6,6 +6,7 @@ type Guide = {
   rows: string[][];
   sections: [string, string][];
   student?: boolean;
+  pricing?: boolean;
 };
 export const reading: Record<string, Guide> = {
   "compare-sourcing-tools": {
@@ -255,6 +256,76 @@ export const reading: Record<string, Guide> = {
       [
         "Try again with feedback",
         "Ask which part sounded vague. Repeat that part with a concrete example or a test result. Save the stronger explanation alongside the project for your next application.",
+      ],
+    ],
+  },
+  "plan-a-search": {
+    pricing: true,
+    title: "Which plan fits your next hire?",
+    description:
+      "Start with your open roles and the number of people who need access.",
+    cover: "planning",
+    headings: ["Hiring pattern", "Plan to explore", "What to check"],
+    rows: [
+      ["One open role", "Explorer", "25 searches per month"],
+      ["Several roles", "Starter", "Five active roles per seat"],
+      ["Shared shortlist", "Growth", "Seats for each reviewer"],
+      ["Custom requirements", "Business", "Security review and volume"],
+    ],
+    sections: [
+      [
+        "Count overlapping roles",
+        "A position stays open while you interview. If you start another search before an offer is accepted, you need room for both. List the roles you expect to run together in your busiest month.",
+      ],
+      [
+        "Check the handoff",
+        "Walk through a recent hire. Who drafted the brief, checked the sources and made the final call? If reviewers need to work together in a shared collection, check that workflow before comparing prices.",
+      ],
+    ],
+  },
+  "budget-seats": {
+    pricing: true,
+    title: "How to budget for recruiter seats",
+    description:
+      "Compare monthly and annual costs using your actual team size.",
+    cover: "budget",
+    headings: ["Example", "Monthly", "Annual equivalent per month"],
+    rows: [
+      ["One Starter seat", "$49", "$41"],
+      ["Two Starter seats", "$98", "$82"],
+      ["Two Growth seats", "$198", "$168"],
+    ],
+    sections: [
+      [
+        "Work out a baseline",
+        "Multiply the listed per-seat rate by the number of recruiters who will use the workspace. For two Growth seats, the yearly option works out to $168 a month. Over twelve months that comes to $2,016 before any add-ons.",
+      ],
+      [
+        "Allow for seasonal hiring",
+        "Compare your expected number of active months with the cost of a full year. Ask about adding a teammate mid-cycle, and budget separately for any Sherlock agent add-ons. Joining the early access list creates no subscription.",
+      ],
+    ],
+  },
+  "pilot-checklist": {
+    pricing: true,
+    title: "Run a hiring pilot with your team",
+    description:
+      "Test one role with a recruiter and a hiring manager before rolling out a new workflow.",
+    cover: "hiring-panel",
+    headings: ["Step", "Owner", "Record"],
+    rows: [
+      ["Brief", "Hiring manager", "One task for the first month"],
+      ["Search", "Recruiter", "Reasons for including each person"],
+      ["Review", "Panel", "One question per unclear claim"],
+    ],
+    sections: [
+      [
+        "Choose a real decision",
+        "Pick a role where the team disagreed about a shortlist. Use examples you have permission to review. Agree on the evidence that would change each person’s mind before anyone sees the projects.",
+      ],
+      [
+        "Look at the gaps",
+        "Ask each reviewer to explain their shortlist independently. Check whether they could open the same sources and distinguish individual work from team results. Bring the unresolved questions to your demo before deciding on seat count.",
       ],
     ],
   },
