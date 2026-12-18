@@ -19,12 +19,7 @@ import {
   ChevronRight,
   ClipboardList,
   FileCheck2,
-  FolderKanban,
   LayoutDashboard,
-  ListFilter,
-  MessagesSquare,
-  NotebookPen,
-  Route,
   ScanSearch,
   SlidersHorizontal,
   type LucideIcon,
@@ -123,81 +118,6 @@ const recruiterFeatures: Feature[] = [
   },
 ];
 
-const studentFeatures: Feature[] = [
-  {
-    icon: Route,
-    label: "Learning plan",
-    title: "Roadmap",
-    description:
-      "Tell Aristotle your target role and weekly study time. Turn the plan into milestones you can adjust as you go.",
-    details: [
-      "Plan around your experience and weekly hours",
-      "Track completed topics and project milestones",
-    ],
-    guide: "roadmap",
-  },
-  {
-    icon: ListFilter,
-    label: "Job discovery",
-    title: "Job search",
-    description:
-      "Use Columbus to find roles worth reading and see how they relate to your experience.",
-    details: [
-      "Filter by work type and location",
-      "Review why a role matches and check the source listing",
-    ],
-    guide: "jobs",
-  },
-  {
-    icon: FileCheck2,
-    label: "Work samples",
-    title: "Proof profile",
-    description:
-      "Bring projects, repositories, and certifications together so a reviewer can see what you contributed.",
-    details: [
-      "Add evidence and context to each project",
-      "Use work samples to prepare interview talking points",
-    ],
-    guide: "profile",
-  },
-  {
-    icon: FolderKanban,
-    label: "Application organisation",
-    title: "Collections",
-    description:
-      "Keep the jobs, roadmaps, and profile versions you need for each application in one place.",
-    details: [
-      "Group saved jobs and work samples by role",
-      "Keep tailored profiles alongside your shortlist",
-    ],
-    guide: "collections",
-  },
-  {
-    icon: MessagesSquare,
-    label: "Planning assistant",
-    title: "Aristotle chat",
-    description:
-      "Ask for help with the roadmap or profile you’re working on without leaving the workspace.",
-    details: [
-      "Start with a suggested prompt or your own question",
-      "Collapse the chat when you need more room",
-    ],
-    guide: "roadmap",
-  },
-  {
-    icon: NotebookPen,
-    label: "Workspace layout",
-    title: "Student workspace",
-    description:
-      "Move between your roadmap, profile, and applications from a single workspace.",
-    details: [
-      "Choose light or dark mode",
-      "Find project evidence and saved materials from the workspace",
-    ],
-    guide: "collections",
-  },
-];
-
 function Preview({ student, index }: { student: boolean; index: number }) {
   if (student) {
     switch (index) {
@@ -271,8 +191,8 @@ function Preview({ student, index }: { student: boolean; index: number }) {
     </Window>
   );
 }
-function Explorer({ student }: { student: boolean }) {
-  const features = student ? studentFeatures : recruiterFeatures;
+function Explorer() {
+  const features = recruiterFeatures;
   const [active, setActive] = useState(0);
   return (
     <section
@@ -281,11 +201,7 @@ function Explorer({ student }: { student: boolean }) {
     >
       <div className="product-heading">
         <span>Explore the workspace</span>
-        <h2 id="feature-overview">
-          {student
-            ? "Tools for planning and applying."
-            : "Tools for each stage of hiring."}
-        </h2>
+        <h2 id="feature-overview">Tools for each stage of hiring.</h2>
       </div>
       <div className="explore-grid">
         <div
@@ -317,7 +233,7 @@ function Explorer({ student }: { student: boolean }) {
               className="feature-view"
             >
               <div className="product-stage">
-                <Preview student={student} index={i} />
+                <Preview student={false} index={i} />
                 <span>Sample workspace</span>
               </div>
               <div className="feature-description">
@@ -359,20 +275,21 @@ function Explorer({ student }: { student: boolean }) {
   );
 }
 
-export default function FeaturesShell() {
-  const { audience, setAudience } = useAudience();
+export default function FeaturesShell({
+  initialStudent = false,
+}: {
+  initialStudent?: boolean;
+}) {
+  const { audience, setAudience } = useAudience(initialStudent);
   const isStudent = audience === "student";
   return (
     <>
       <FeatureHero key={audience} isStudent={isStudent} />
       {!isStudent && <Accelerate />}
       {isStudent ? (
-        <StudentChapters
-          features={studentFeatures}
-          preview={(i) => <Preview student index={i} />}
-        />
+        <StudentChapters preview={(i) => <Preview student index={i} />} />
       ) : (
-        <Explorer student={false} />
+        <Explorer />
       )}
       {!isStudent && <SherlockShowcase />}
       <section className="product-wrap proof-link">

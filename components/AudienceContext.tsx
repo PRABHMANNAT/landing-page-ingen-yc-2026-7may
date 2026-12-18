@@ -2,10 +2,10 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 export type Audience = "student" | "recruiter";
-export function useAudience() {
+export function useAudience(initialStudent = false) {
   const path = usePathname(),
     router = useRouter();
-  const [student, set] = useState(false);
+  const [student, set] = useState(initialStudent);
   useEffect(() => {
     const read = () =>
       set(new URLSearchParams(location.search).get("view") === "student");

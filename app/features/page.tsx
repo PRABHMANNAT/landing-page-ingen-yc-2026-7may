@@ -5,11 +5,16 @@ export const metadata = pageMeta(
   "Features",
   "Explore hiring workflows with Aristotle and Sherlock, or build your FORGE student profile.",
 );
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  const initialStudent = (await searchParams).view === "student";
   return (
     <main>
       <div className="features">
-        <FeaturesShell />
+        <FeaturesShell initialStudent={initialStudent} />
       </div>
     </main>
   );

@@ -1,6 +1,14 @@
 import "./chapters.css";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+const features = [
+  { title: "Roadmap", guide: "roadmap" },
+  { title: "Job search", guide: "jobs" },
+  { title: "Proof profile", guide: "profile" },
+  { title: "Collections", guide: "collections" },
+  { title: "Aristotle chat", guide: "roadmap" },
+  { title: "Student workspace", guide: "collections" },
+];
 const lessons = [
   [
     "roadmap",
@@ -46,10 +54,8 @@ const lessons = [
   ],
 ];
 export default function StudentChapters({
-  features,
   preview,
 }: {
-  features: { title: string; guide: string }[];
   preview: (i: number) => ReactNode;
 }) {
   const scope = useRef<HTMLElement>(null);
