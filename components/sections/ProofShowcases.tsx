@@ -11,8 +11,7 @@ import {
   Video,
   MessageCircle,
   GitPullRequest,
-  Mic,
-  Play,
+  Eye,
   RotateCcw,
 } from "lucide-react";
 import "./proof-showcases.css";
@@ -356,23 +355,29 @@ export function Practice() {
       </div>
       <div className="practice-scene">
         <div>
-          <Video size={18} /> {label} · Practice example
+          <Video size={18} /> {label} · Practice
         </div>
-        <div className="practice-screen" aria-live="polite">
-          <span key={label + show}>
-            <Mic />
-          </span>
-          <p>{show ? answer : prompt}</p>
+        <div className="practice-screen" aria-live="polite" aria-atomic="true">
           <img
-            src="/editorial/candidate.webp"
+            src={
+              show
+                ? "/editorial/candidate.webp"
+                : mode
+                  ? "/editorial/recruiter.webp"
+                  : "/editorial/development.webp"
+            }
             loading="lazy"
             alt=""
-            width="128"
-            height="72"
+            width="600"
+            height="380"
           />
+          <div key={label + show}>
+            <small>{show ? "Sample answer" : "Interviewer"}</small>
+            <p>{show ? answer : prompt}</p>
+          </div>
         </div>
         <button onClick={() => setShow(!show)}>
-          {show ? <RotateCcw /> : <Play />}
+          {show ? <RotateCcw /> : <Eye />}
           {show ? "Show question" : "Show sample answer"}
         </button>
       </div>
