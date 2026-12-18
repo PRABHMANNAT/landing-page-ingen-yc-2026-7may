@@ -11,7 +11,6 @@ import {
   Video,
   MessageCircle,
   GitPullRequest,
-  Users,
   Mic,
   Play,
   RotateCcw,
@@ -83,6 +82,17 @@ const roles = [
     "Which interview changed your roadmap?",
   ],
 ];
+const roleCovers = [
+  "build",
+  "development",
+  "analytics",
+  "hiring-panel",
+  "review-discussion",
+  "planning",
+  "coaching",
+  "shortlist",
+  "fieldwork",
+];
 export function RoleGallery() {
   const [index, setIndex] = useState(4);
   const [role, skill, summary, source, question] = roles[index];
@@ -120,28 +130,39 @@ export function RoleGallery() {
       </div>
       <div aria-live="polite" aria-atomic="true">
         <div className="role-fan" key={role}>
-          <div>
-            <small>
-              <FileText /> Work sample
-            </small>
-            <strong>{source}</strong>
-            <p>{skill}</p>
+          <div className="role-photo">
+            <img
+              src={"/editorial/" + roleCovers[index] + ".webp"}
+              loading="lazy"
+              alt=""
+              width={660}
+              height={470}
+            />
+            <div>
+              <small>Example project</small>
+              <strong>{skill}</strong>
+            </div>
           </div>
-          <div>
-            <small>
-              <Users /> Sample profile
-            </small>
-            <strong>{role}</strong>
+          <div className="role-review">
+            <h3>{role}</h3>
             <p>{summary}</p>
+            <div>
+              <small>
+                <FileText size={18} aria-hidden />
+                Review
+              </small>
+              <strong>{source}</strong>
+            </div>
+            <div>
+              <small>
+                <MessageCircle size={18} aria-hidden />
+                Ask
+              </small>
+              <strong>{question}</strong>
+            </div>
             <a href="/demo">
-              Explore the demo <ArrowRight size={16} />
+              Explore the demo <ArrowRight size={17} aria-hidden />
             </a>
-          </div>
-          <div>
-            <small>
-              <MessageCircle /> Interview
-            </small>
-            <strong>{question}</strong>
           </div>
         </div>
       </div>
