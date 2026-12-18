@@ -1,0 +1,7 @@
+# Editorial photographs
+
+These [Unsplash](https://unsplash.com/license) photographs illustrate workflows. The people shown are models or stock subjects.
+
+- [shortlist](https://images.unsplash.com/photo-1522071820081-009f0129c71c)
+- [review-discussion](https://images.unsplash.com/photo-1517245386807-bb43f82c33c4)
+- [analytics](https://images.unsplash.com/photo-1551288049-bebda4e38f71)
