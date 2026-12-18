@@ -5,7 +5,7 @@
 
 .banner {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   overflow: hidden;
   border-radius: clamp(22px, 3vw, 42px);
   background: #161719;
@@ -14,7 +14,7 @@
 
 .copy {
   align-self: center;
-  padding: clamp(32px, 5vw, 74px);
+  padding: clamp(30px, 4vw, 64px);
 }
 
 .brand {
@@ -25,22 +25,16 @@
 }
 
 .copy h2 {
-  font-size: clamp(40px, 4.65vw, 74px);
+  font-size: clamp(36px, 4.15vw, 64px);
   font-weight: 630;
   letter-spacing: -0.058em;
-  line-height: 0.99;
+  line-height: 1.03;
   text-wrap: balance;
 }
 
-.copy h2 em {
-  display: block;
-  color: #ffe6d8;
-  font-family: var(--news), Georgia, serif;
-  font-weight: 420;
-  letter-spacing: -0.045em;
-  line-height: 1.12;
+.description + .description {
+  margin-top: 14px;
 }
-
 .description {
   max-width: 40ch;
   margin-top: 22px;
