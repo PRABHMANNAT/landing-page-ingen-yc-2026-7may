@@ -6,7 +6,7 @@ import EditorialCover from "@/components/EditorialCover";
 import { share } from "@/data/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { redirect, permanentRedirect } from "next/navigation";
 import ArticlePage from "@/components/ArticlePage";
 import { merged, resources } from "@/data/resources";
 import ResourceGuide from "@/components/ResourceGuide";
@@ -17,14 +17,12 @@ import { studentDocumentation } from "@/data/studentDocumentation";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return Object.keys(resources).map((slug) => ({ slug }));
 }
 
 function getResource(slug: string) {
-  if (!Object.prototype.hasOwnProperty.call(resources, slug)) notFound();
+  if (!Object.prototype.hasOwnProperty.call(resources, slug)) redirect("/signup");
   return resources[slug];
 }
 
