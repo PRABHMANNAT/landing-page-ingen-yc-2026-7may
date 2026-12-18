@@ -4,15 +4,49 @@
   margin-inline: auto;
   padding: clamp(60px, 7.5vw, 110px) 0;
 }
-.reader-faq {
-  border-radius: clamp(22px, 4vw, 52px);
-  background:
-    radial-gradient(ellipse at bottom right, #d2e8fc, transparent 48%),
-    radial-gradient(ellipse at bottom left, #def5de, transparent 45%), #fff;
-}
 .reader-faq > div {
-  width: min(84%, 760px);
-  margin: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 6%;
+  align-items: start;
+}
+.reader-faq header {
+  position: sticky;
+  top: 120px;
+}
+.reader-faq nav {
+  display: grid;
+  justify-items: start;
+}
+.reader-faq nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  text-decoration: none;
+}
+.reader-faq nav a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 820px) {
+  .reader-faq > div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .reader-faq header {
+    display: contents;
+  }
+  .reader-faq .questions {
+    width: 100%;
+  }
+  .reader-faq nav {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
 }
 .reader-faq h2,
 .related-reading h2,
@@ -26,18 +60,18 @@
   text-wrap: balance;
 }
 .reader-faq h2 {
-  margin-bottom: 36px;
+  margin-bottom: 24px;
 }
 .reader-faq .questions {
-  border-top: 1px solid #1f262f20;
+  display: grid;
+  gap: 10px;
 }
 .reader-faq .question {
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #1f262f20;
-  border-radius: 0;
-  box-shadow: none;
+  padding: 0 clamp(16px, 2vw, 28px);
+  background: #ffffffbf;
+  border: 1px solid #18192412;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px #22232704;
   margin: 0;
 }
 .reader-faq .question button {
@@ -49,8 +83,20 @@
   gap: 16px;
 }
 .reader-faq .question button svg {
-  width: 19px;
-  color: #525456;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  padding: 6px;
+  color: #191a1e;
+  border-radius: 50%;
+  background: #ecedef;
+}
+.reader-faq button[aria-expanded="true"] svg {
+  background: #191a1e;
+  color: white;
+}
+.reader-faq .question:has([aria-expanded="true"]) {
+  background: #fff;
 }
 .reader-faq .answer p {
   margin: 0 30px 24px 0;
@@ -58,12 +104,6 @@
   font-size: 17px;
   line-height: 1.62;
   max-width: 68ch;
-}
-.reader-faq nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  margin-top: 32px;
 }
 .reader-faq a,
 .reading-page > a {
@@ -189,9 +229,7 @@
   .related-reading > div {
     grid-template-columns: 1fr;
   }
-  .reader-faq > div {
-    width: 88%;
-  }
+
   .reader-faq .answer p {
     margin-right: 0;
     font-size: 16px;
