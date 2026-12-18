@@ -1,4 +1,5 @@
 import { useState } from "react";
+import StudentFilm from "./StudentFilm";
 import InterviewHero from "./InterviewHero";
 import Link from "next/link";
 import {
@@ -9,34 +10,7 @@ import {
   ArrowUpRight,
   ClipboardList,
   FileCheck2,
-  Route,
 } from "lucide-react";
-
-const studentPreview = {
-  label: "Roadmap example",
-  title: "Frontend portfolio",
-  description: "From your first sketch to a shareable project.",
-  rows: [
-    {
-      title: "Pick a project",
-      detail: "A searchable product catalogue",
-      icon: Route,
-      done: true,
-    },
-    {
-      title: "Build and test",
-      detail: "Search, filters, and keyboard access",
-      icon: Check,
-      done: false,
-    },
-    {
-      title: "Publish your proof",
-      detail: "Link the demo and explain one tradeoff",
-      icon: FileCheck2,
-      done: false,
-    },
-  ],
-};
 
 const recruiterPreview = {
   label: "Hiring workflow example",
@@ -65,48 +39,31 @@ const recruiterPreview = {
 };
 
 export default function FeatureHero({ isStudent }: { isStudent: boolean }) {
-  const preview = isStudent ? studentPreview : recruiterPreview;
+  const preview = recruiterPreview;
   const [done, setDone] = useState(preview.rows.map((row) => row.done));
+  if (isStudent) return <StudentFilm />;
   const count = done.filter(Boolean).length;
   return (
     <>
-      {!isStudent && <InterviewHero />}
-      <section
-        aria-labelledby={isStudent ? "features-title" : "brief-title"}
-        className={isStudent ? "workspace-hero" : "brief-workspace"}
-      >
+      <InterviewHero />
+      <section aria-labelledby="brief-title" className="brief-workspace">
         <div className="product-wrap feature-lead">
           <div>
             <span className="status-pill glass">
               <span />
-              {isStudent ? "FORGE for students" : "iNGEN for recruiters"}
+              iNGEN for recruiters
             </span>
-            {isStudent ? (
-              <h1 id="features-title">
-                From project
-                <br />
-                to portfolio.
-              </h1>
-            ) : (
-              <h2 id="brief-title">From brief to interview.</h2>
-            )}
+            <h2 id="brief-title">From brief to interview.</h2>
             <p>
-              {isStudent
-                ? "Plan what to learn, document the work you ship and find jobs that fit your projects."
-                : "Write the role brief, check the work behind each claim and turn it into interview questions."}
+              Write the role brief, check the work behind each claim and turn it
+              into interview questions.
             </p>
             <div className="hero-buttons">
-              <Link
-                href="/signup"
-                className="btn primary"
-              >
-                {isStudent ? "Join early access" : "Book a demo"}
+              <Link href="/signup" className="btn primary">
+                Book a demo
                 <ArrowUpRight aria-hidden />
               </Link>
-              <Link
-                href={isStudent ? "/demo?view=student" : "/demo"}
-                className="btn glass"
-              >
+              <Link href="/demo" className="btn glass">
                 See the live preview
                 <ArrowRight aria-hidden />
               </Link>

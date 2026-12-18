@@ -18,7 +18,7 @@ import {
   Check,
   ChevronRight,
   ClipboardList,
-  FileCheck2,
+  ListFilter,
   LayoutDashboard,
   ScanSearch,
   SlidersHorizontal,

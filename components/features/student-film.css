@@ -1,0 +1,132 @@
+.student-film {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  background: #162029 url("/editorial/collaboration.webp") center / cover;
+  color: white;
+  overflow: hidden;
+}
+.student-film:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #070c12d9, #0d131857 86%),
+    linear-gradient(transparent 50%, #06080d99);
+}
+.film-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  container-type: size;
+}
+.film-frame[data-playing="true"] {
+  opacity: 1;
+}
+.film-frame iframe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100cqw, 177.8cqh);
+  height: max(56.25cqw, 100cqh);
+  border: none;
+  max-width: none;
+}
+.student-film .product-wrap {
+  min-height: clamp(620px, 94svh, 880px);
+  padding: clamp(140px, 12vw, 184px) 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.film-copy {
+  margin-block: auto;
+  max-width: 740px;
+  text-shadow: 0 2px 10px #0004;
+}
+.film-copy span {
+  font-size: 18px;
+  font-weight: 550;
+}
+.film-copy h1 {
+  font-size: clamp(58px, 7.7vw, 122px);
+  line-height: 0.96;
+  letter-spacing: -0.06em;
+  font-weight: 560;
+  max-width: 10ch;
+  margin: 22px 0;
+}
+.film-copy p {
+  font-size: clamp(18px, 1.6vw, 23px);
+  max-width: 43ch;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.film-copy > div,
+.film-tools,
+.student-film a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-weight: 570;
+}
+.film-copy > div {
+  margin-top: 30px;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+  text-shadow: none;
+}
+.film-tools {
+  align-self: end;
+  font-size: 14px;
+}
+.film-tools button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: #1012186e;
+  border: 1px solid #ffffff78;
+}
+.student-film :focus-visible {
+  outline-color: white;
+}
+.student-film a:not(.btn):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 560px) {
+  .film-copy > div {
+    gap: 12px;
+  }
+  .film-tools {
+    font-size: 13px;
+  }
+  .student-film .product-wrap {
+    padding-top: 124px;
+    width: 89%;
+  }
+  .film-tools button {
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-frame {
+    transition: opacity 0.68s var(--ease-out);
+  }
+  .film-copy h1 {
+    animation: headline-into-view 0.65s var(--ease-out);
+  }
+  @keyframes headline-into-view {
+    from {
+      transform: translateY(14px);
+      opacity: 0.3;
+    }
+  }
+}
