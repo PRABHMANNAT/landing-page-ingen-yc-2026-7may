@@ -9,6 +9,7 @@ if (!sitemap.ok)
 const queue = new Set([
   "/",
   "/login",
+  "/features?view=student",
   ...Array.from(
     (await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g),
     (m) => new URL(m[1]).pathname,
@@ -32,6 +33,9 @@ for (const page of queue) {
     if (!response.headers.get("content-type")?.includes("text/html")) continue;
     const dom = parse(await response.text());
     documents.set(page, dom);
+    // A fallback should never silently turn a published guide into a signup page.
+    if (response.redirected && new URL(response.url).pathname === "/signup")
+      errors.push(page + " unexpectedly fell through to signup");
     if (!response.redirected && !page.includes("?")) {
       for (const [value, seen, label] of [
         [dom.querySelector("title")?.text, titles, "title"],
@@ -62,6 +66,12 @@ for (const page of queue) {
       )
         continue;
       const target = url.pathname + url.search;
+      const label = link.text.trim().toLowerCase();
+      if (
+        ["book a demo", "join early access"].includes(label) &&
+        url.pathname !== "/signup"
+      )
+        errors.push(page + " " + label + " should open the waitlist");
       queue.add(target);
       if (url.hash)
         anchors.push([page, target, decodeURIComponent(url.hash.slice(1))]);
@@ -69,6 +79,28 @@ for (const page of queue) {
   } catch (error) {
     errors.push(page + " " + error.message);
   }
+}
+for (const [path, expected] of [
+  ["/articles/check-unpublished", 307],
+  ["/resources/check-unpublished", 307],
+  ["/unpublished-check", 307],
+  ["/missing-check.webp", 404],
+  ["/api/check-unpublished", 404],
+]) {
+  const res = await fetch(new URL(path, origin), { redirect: "manual" });
+  if (
+    res.status !== expected ||
+    (expected === 307 &&
+      new URL(res.headers.get("location") ?? "", origin).pathname !== "/signup")
+  )
+    errors.push(
+      path +
+        " unexpected fallback " +
+        res.status +
+        " " +
+        res.headers.get("location"),
+    );
+  await res.body?.cancel();
 }
 for (const [from, path, id] of anchors) {
   if (!documents.get(path)?.getElementById(id))
