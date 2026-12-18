@@ -1,10 +1,30 @@
+import {
+  ClipboardList,
+  Search,
+  Files,
+  ScanLine,
+  MessagesSquare,
+  ListChecks,
+  Users,
+  PanelsTopLeft,
+} from "lucide-react";
 import { SHOW_UNVERIFIED } from "@/data/flags";
 import { Track } from "../ToolMarquee";
 export default function TrustBar() {
   return (
-    <section className="tools">
-      <h2>Proof-first hiring for startup teams</h2>
+    <section className="tools plan-tools">
+      <h2>From opening a role to reviewing a shortlist</h2>
       <Track
+        icons={[
+          ClipboardList,
+          Search,
+          Files,
+          ScanLine,
+          MessagesSquare,
+          ListChecks,
+          Users,
+          PanelsTopLeft,
+        ]}
         items={[
           "Role planning",
           "Candidate search",

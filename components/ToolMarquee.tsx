@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { SHOW_UNVERIFIED } from "@/data/flags";
 export const tools = [
   "LinkedIn",
@@ -13,7 +14,13 @@ export const tools = [
   "Calendly",
   "Coursera",
 ];
-export function Track({ items = tools }: { items?: string[] }) {
+export function Track({
+  items = tools,
+  icons,
+}: {
+  items?: string[];
+  icons?: LucideIcon[];
+}) {
   const branded = items === tools;
   return (
     <div
@@ -25,27 +32,31 @@ export function Track({ items = tools }: { items?: string[] }) {
       <div className="track">
         {[0, 1].map((copy) => (
           <ul aria-hidden={!!copy} key={copy}>
-            {items.map((item) => (
-              <li key={item}>
-                {branded && (
-                  <img
-                    width={34}
-                    height={34}
-                    alt=""
-                    decoding="async"
-                    fetchPriority="low"
-                    src={
-                      "/brands/" +
-                      item.toLowerCase() +
-                      (["Workday", "Lever", "Coursera"].includes(item)
-                        ? ".png"
-                        : ".svg")
-                    }
-                  />
-                )}
-                {item}
-              </li>
-            ))}
+            {items.map((item, index) => {
+              const Icon = icons?.[index];
+              return (
+                <li key={item}>
+                  {Icon && <Icon aria-hidden size={22} strokeWidth={1.7} />}
+                  {branded && (
+                    <img
+                      width={34}
+                      height={34}
+                      alt=""
+                      decoding="async"
+                      fetchPriority="low"
+                      src={
+                        "/brands/" +
+                        item.toLowerCase() +
+                        (["Workday", "Lever", "Coursera"].includes(item)
+                          ? ".png"
+                          : ".svg")
+                      }
+                    />
+                  )}
+                  {item}
+                </li>
+              );
+            })}
           </ul>
         ))}
       </div>
