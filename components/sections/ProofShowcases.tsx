@@ -24,7 +24,7 @@ const roles = [
     "Prototype to launch",
     "Shipped a working checkout with a small team.",
     "Release notes",
-    "What did you cut from the first release?",
+    "Which part of checkout did you leave out to meet the launch date?",
   ],
   [
     "Backend engineer",
@@ -50,9 +50,9 @@ const roles = [
   [
     "Product designer",
     "Design systems",
-    "Made checkout accessible across devices.",
+    "Reworked the payment form so customers could finish checkout using only a keyboard.",
     "Interactive prototype",
-    "What changed after user testing?",
+    "Where did keyboard users get stuck, and how did you test the fix?",
   ],
   [
     "Growth marketer",
@@ -93,11 +93,18 @@ export function RoleGallery() {
     >
       <header>
         <h2 id="roles-title">
-          Hire for the work <em>ahead.</em>
+          What would you ask{" "}
+          {["AI & ML engineer", "Account executive"].includes(role)
+            ? "an"
+            : "a"}{" "}
+          {role === "AI & ML engineer" || role === "GTM engineer"
+            ? role
+            : role.toLowerCase()}
+          ?
         </h2>
         <p>
-          What would you look for in your next hire? Choose a role to see a
-          sample profile, a source to check and a question for the interview.
+          Choose a role. See the work sample Sherlock would flag for review and
+          the question it raises for your first call.
         </p>
       </header>
       <div className="role-options" role="group" aria-label="Example roles">
